@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #000;
+  --color-panel: #0d0d12;
+  --color-line: #2a2a36;
+  --color-text: #f4f4f8;
+  --color-dim: #9a9aac;
+  --color-accent: #ffd400;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg: var(--color-bg);
+    --panel: var(--color-panel);
+    --line: var(--color-line);
+    --text: var(--color-text);
+    --dim: var(--color-dim);
+    --accent: var(--color-accent);
+  }
+
+  body { @apply bg-bg text-text leading-[1.6]; }
+  main { @apply mx-auto max-w-[1200px] p-6; }
+
+  h1 {
+    @apply font-extrabold tracking-[-0.06em] text-accent;
+    font-size: clamp(2.6rem, 9vw, 6.5rem);
+    line-height: 0.95;
+  }
+
+  h2 { @apply mt-12 mb-3 text-[1.4rem]; font-weight: bold; }
+  p { @apply max-w-[65ch]; }
+
+  button {
+    @apply cursor-pointer border-2 border-line bg-panel px-4 py-2 font-bold text-text;
+  }
+
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  button:disabled { @apply cursor-default opacity-40; }
+
+  textarea, input[type="text"] {
+    @apply border-2 border-line bg-panel text-text;
+  }
+
+  textarea { @apply min-h-[240px] w-full p-3.5; tab-size: 4; }
+  input[type="text"] { @apply p-2; }
+  input[type="range"] { accent-color: var(--accent); }
+}
+
+@layer components {
+  .dim { @apply text-dim; }
+  .row { @apply my-4 flex flex-wrap items-center gap-2; }
+  button.on, button.go { @apply border-accent bg-accent text-black; }
+
+  .split {
+    @apply grid gap-6;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  }
+
+  .split > * { @apply min-w-0; }
+  .code { @apply overflow-x-auto border-t-[6px] border-accent bg-panel py-2; }
+  .ln { @apply px-3.5 py-1.5; }
+  .ln pre { font: inherit; }
+  .ln small { @apply text-dim; }
+  .ln.hot { @apply bg-accent text-black; }
+  .ln.hot small { @apply text-black; }
+
+  .stack { @apply flex min-h-[340px] flex-col-reverse gap-1; }
+  .frame {
+    @apply bg-accent px-4 py-2 font-extrabold text-black;
+    box-shadow: 6px 6px 0 #fff;
+    animation: drop 0.25s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame { animation: none; }
+  }
+
+  pre.out { @apply mt-3 bg-panel p-3.5 whitespace-pre-wrap; }
+}
+
+@keyframes drop {
+  from { transform: translateY(-24px); opacity: 0; }
+}

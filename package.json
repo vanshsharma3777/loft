@@ -9,16 +9,24 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@types/axios": "^0.9.36",
+    "axios": "^1.23.0",
     "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react": "19.3.0-canary-89d7b2b4-20261123",
+    "react-dom": "19.3.0-canary-89d7b2b4-20261123",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "autoprefixer": "^10.7.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/turbopack": "4.3.3",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }
 }
