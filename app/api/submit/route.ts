@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { body, fail } from "../../lib/api";
-import { read, update, user } from "../../lib/store";
-import { COMBINED, findTopic, LANGS } from "../../lib/content";
-import { run } from "../../lib/run";
+import { body, fail } from "../../../lib/api";
+import { read, update, user } from "../../../lib/store";
+import { COMBINED, findTopic, LANGS } from "../../../lib/content";
+import { run } from "../../../lib/run";
 
 // Checks "break it, fix it" tasks and the combined exercise.
 const S = z.object({ userId: z.uuid(), topic: z.string(), language: z.enum(LANGS), code: z.string().max(20000) });
@@ -24,3 +24,4 @@ export async function POST(req: Request) {
     return Response.json({ passed, ...result });
   } catch { return fail("Code runner is unavailable", 502); }
 }
+

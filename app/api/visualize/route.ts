@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { body, fail } from "../../lib/api";
+import { body, fail } from "../../../lib/api";
 // Returns animation frames. Users customise the inputs; the frontend only draws.
 const S = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("recursion"), n: z.number().int().min(1).max(12) }),
@@ -34,3 +34,4 @@ export async function POST(req: Request) {
   }
   return Response.json({ frames });
 }
+

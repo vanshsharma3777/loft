@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { schedule, update } from "../../lib/store";
-import { body, fail } from "../../lib/api";
-import { findTopic } from "../../lib/content";
+import { schedule, update } from "../../../lib/store";
+import { body, fail } from "../../../lib/api";
+import { findTopic } from "../../../lib/content";
 
 const S = z.object({ userId: z.uuid(), topic: z.string(), answer: z.string().max(200) });
 export async function POST(req: Request) {
@@ -12,3 +12,4 @@ export async function POST(req: Request) {
   await update((db) => schedule(db, b.userId, t.id, correct));
   return Response.json({ correct });
 }
+

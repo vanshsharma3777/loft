@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { randomUUID } from "crypto";
-import { update } from "../../lib/store";
-import { body, fail } from "../../lib/api";
-import { LANGS } from "../../lib/content";
+import { update } from "../../../lib/store";
+import { body, fail } from "../../../lib/api";
+import { LANGS } from "../../../lib/content";
 
 const S = z.object({ language: z.enum(LANGS), code: z.string().max(20000), visual: z.record(z.string(), z.unknown()).optional() });
 export async function POST(req: Request) {
@@ -12,3 +12,4 @@ export async function POST(req: Request) {
   await update((db) => { db.shares[id] = b; });
   return Response.json({ id }, { status: 201 });
 }
+

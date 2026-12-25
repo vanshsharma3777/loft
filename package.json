@@ -9,7 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@types/axios": "^0.9.36",
     "axios": "^1.23.0",
     "next": "16.5.3",
     "react": "19.3.0-canary-89d7b2b4-20261123",
