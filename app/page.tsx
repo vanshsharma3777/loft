@@ -5,19 +5,18 @@ import { Jump } from "./_ui/common";
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <small className="badge">Interactive programming lessons</small>
-        <h1>
-          Don’t just read code.
-          <br />
-          <span>Watch it run.</span>
-        </h1>
-        <p>
-          Learn Python, Go, Rust and Java in plain English. Change a number and
-          see what happens.
-        </p>
-      </section>
-      <Demo />
+      <Demo>
+        <section className="hero bg-red-500">
+          <h1 className="">
+            <strong ><span>L</span>earn. <span>O</span>bserve.</strong>{" "}
+            <strong><span>F</span>eel. <span>T</span>ry.</strong>
+          </h1>
+          <p>
+            At loft, you learn one idea and watch the code run line by line.
+            Change a number to get a feel for how it works. Then try a challenge on your own.
+          </p>
+        </section>
+      </Demo>
       <section className="band">
         <small>How it works</small>
         <h2>Five steps to learn a new idea.</h2>

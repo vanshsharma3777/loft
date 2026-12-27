@@ -267,7 +267,7 @@ export default function Lesson({lang,index}:{lang:Lang,index:number}) {
     <>
       <header>
         <nav>
-          <Link href="/"><strong><b>❯_</b> LearnStack</strong></Link>
+          <Link href="/"><strong><b>❯_</b> LOFT</strong></Link>
           <Link href={"/"+lang}>← {names[lang]}</Link>
           <button className={!review ? "on" : ""} onClick={() => R(false)}>
             Lessons

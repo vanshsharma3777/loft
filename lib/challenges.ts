@@ -19,15 +19,192 @@ type Example = [broken: string, mistake: string, replacement: string, notes?: Pa
 
 function challenge(
   goal: string, expected: string, notes: Explanation,
-  examples: Record<Lang, Example>,
+  examples: Partial<Record<Lang, Example>>,
 ) {
-  return (language: Lang): Challenge => {
-    const [broken, mistake, replacement, details] = examples[language];
+  return (language: Lang): Challenge | undefined => {
+    const example = examples[language];
+    if (!example) return undefined;
+    const [broken, mistake, replacement, details] = example;
     return { goal, expected, ...notes, ...details, broken, fixed: broken.replace(mistake, replacement) };
   };
 }
 
-const challenges: Record<string, (language: Lang) => Challenge> = {
+const challenges: Record<string, (language: Lang) => Challenge | undefined> = {
+  "functions": challenge(
+    "Write a function that doubles a price of 7.", "14",
+    {
+      "meaning": "The function gives back 9.",
+      "cause": "Adding two increases the price by two instead of doubling it.",
+      "hint": "Look at the operator inside the function.",
+      "avoid": "Try the function with zero. Doubling zero should give zero.",
+      "steps": [
+        "Look at the operator inside doublePrice.",
+        "Replace n + 2 with n * 2.",
+        "Run the program and check that it prints 14."
+      ]
+    },
+    {
+      python: [`def doublePrice(n):
+    return n + 2
+
+print(doublePrice(7))`, "n + 2", "n * 2"],
+      go: [`package main
+import "fmt"
+func doublePrice(n int) int { return n + 2 }
+func main() { fmt.Println(doublePrice(7)) }`, "n + 2", "n * 2"],
+      rust: [`fn double_price(n: i32) -> i32 { n + 2 }
+fn main() { println!("{}", double_price(7)); }`, "n + 2", "n * 2"],
+      java: [`public class Main {
+    static int doublePrice(int n) { return n + 2; }
+    public static void main(String[] args) { System.out.println(doublePrice(7)); }
+}`, "n + 2", "n * 2"],
+    }),
+  "lists-and-dictionaries": challenge(
+    "Print the price of the first fruit.", "4",
+    {
+      "meaning": "The program prints the price of a pear.",
+      "cause": "Position 1 selects the second fruit.",
+      "hint": "Check the position used to choose a fruit. Counting starts at zero.",
+      "avoid": "Check the first and last positions before looking up a price.",
+      "steps": [
+        "Check the position used to choose a fruit. Counting starts at zero.",
+        "Replace fruits[1] with fruits[0].",
+        "Run the program and check that it prints 4."
+      ]
+    },
+    {
+      python: [`fruits = ["apple", "pear"]
+prices = {"apple": 4, "pear": 7}
+print(prices[fruits[1]])`, "fruits[1]", "fruits[0]"],
+      go: [`package main
+import "fmt"
+func main() {
+    fruits := []string{"apple", "pear"}
+    prices := map[string]int{"apple": 4, "pear": 7}
+    fmt.Println(prices[fruits[1]])
+}`, "fruits[1]", "fruits[0]"],
+      rust: [`use std::collections::HashMap;
+fn main() {
+    let fruits = vec!["apple", "pear"];
+    let prices = HashMap::from([("apple", 4), ("pear", 7)]);
+    println!("{}", prices[fruits[1]]);
+}`, "fruits[1]", "fruits[0]"],
+      java: [`import java.util.Map;
+public class Main {
+    public static void main(String[] args) {
+        String[] fruits = {"apple", "pear"};
+        var prices = Map.of("apple", 4, "pear", 7);
+        System.out.println(prices.get(fruits[1]));
+    }
+}`, "fruits[1]", "fruits[0]"],
+    }),
+  "switch": challenge(
+    "Print Stop for a red light.", "Stop",
+    {
+      "meaning": "The light is red but the program prints Wait.",
+      "cause": "The stop rule checks for blue.",
+      "hint": "Check which color selects Stop.",
+      "avoid": "Test each light color with its own input.",
+      "steps": [
+        "Check which color selects Stop.",
+        "Replace \"blue\" with \"red\".",
+        "Run the program and check that it prints Stop."
+      ]
+    },
+    {
+      go: [`package main
+import "fmt"
+func main() {
+    light := "red"
+    switch light {
+    case "blue": fmt.Println("Stop")
+    default: fmt.Println("Wait")
+    }
+}`, "\"blue\"", "\"red\""],
+      java: [`public class Main {
+    public static void main(String[] args) {
+        String light = "red";
+        switch (light) {
+            case "blue": System.out.println("Stop"); break;
+            default: System.out.println("Wait");
+        }
+    }
+}`, "\"blue\"", "\"red\""],
+    }),
+  "match": challenge(
+    "Print Stop for a red light.", "Stop",
+    {
+      "meaning": "The light is red but the program prints Wait.",
+      "cause": "The stop rule checks for blue.",
+      "hint": "Check which color selects Stop.",
+      "avoid": "Test each light color with its own input.",
+      "steps": [
+        "Check which color selects Stop.",
+        "Replace \"blue\" with \"red\".",
+        "Run the program and check that it prints Stop."
+      ]
+    },
+    {
+      rust: [`fn main() {
+    let light = "red";
+    match light {
+        "blue" => println!("Stop"),
+        _ => println!("Wait"),
+    }
+}`, "\"blue\"", "\"red\""],
+      python: [`light = "red"
+match light:
+    case "blue": print("Stop")
+    case _: print("Wait")`, "\"blue\"", "\"red\""],
+    }),
+  "structs": challenge(
+    "Use the square’s side of 5 to print its area.", "25",
+    {
+      "meaning": "The program prints 10.",
+      "cause": "The area method adds two sides.",
+      "hint": "Check the calculation in the area method. A square covers five rows of five units.",
+      "avoid": "Test a square with a side of one. Its area should be one.",
+      "steps": [
+        "Check the calculation in the area method. A square covers five rows of five units.",
+        "Replace side + with side *.",
+        "Run the program and check that it prints 25."
+      ]
+    },
+    {
+      rust: [`trait Shape { fn area(&self) -> i32; }
+struct Square { side: i32 }
+impl Shape for Square {
+    fn area(&self) -> i32 { self.side + self.side }
+}
+fn main() {
+    let tile = Square { side: 5 };
+    println!("{}", tile.area());
+}`, "side +", "side *"],
+    }),
+  "structs-and-interfaces": challenge(
+    "Use the square’s side of 5 to print its area.", "25",
+    {
+      "meaning": "The program prints 10.",
+      "cause": "The area method adds two sides.",
+      "hint": "Check the calculation in the area method. A square covers five rows of five units.",
+      "avoid": "Test a square with a side of one. Its area should be one.",
+      "steps": [
+        "Check the calculation in the area method. A square covers five rows of five units.",
+        "Replace side + with side *.",
+        "Run the program and check that it prints 25."
+      ]
+    },
+    {
+      go: [`package main
+import "fmt"
+type Shape interface { Area() int }
+type Square struct { side int }
+func (s Square) Area() int { return s.side + s.side }
+func main() {
+    var tile Shape = Square{side: 5}
+    fmt.Println(tile.Area())
+}`, "side +", "side *"],
+    }),
   variables: challenge(
     "A bus has 36 seats. Nine are taken. Print how many seats are still free.", "27",
     {

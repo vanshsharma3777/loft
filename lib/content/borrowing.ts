@@ -70,11 +70,8 @@ export const borrowing: Topic = {
     "In Python, multiple variables can refer to the same mutable object, and changes made through one reference can be visible through another. Rust takes a stricter approach: it checks how data is borrowed and prevents conflicting access at compile time. This helps prevent problems such as modifying data while another part of the program is reading it.",
 
   predict: {
-    question:
-      "After creating view = &s, what does println!(\"{}\", view) display? Does view contain a separate copy of the String or refer to the original value?",
-
-    answer:
-      "The output is hi!. The variable view contains a reference to the original String owned by s. It does not create a separate copy or take ownership. Both variables provide access to the same underlying text."
+    question: "What text does the program print through view?",
+    answer: "hi!"
   },
 
   fix: {

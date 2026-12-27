@@ -6,7 +6,7 @@ import { user, account, verification, session } from "./schema";
 const clientId = process.env.GOOGLE_CLIENT_ID;
 const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
 export const auth = betterAuth({
-  appName: "LearnStack",
+  appName: "loft",
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, {

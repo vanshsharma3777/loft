@@ -1,3 +1,9 @@
+import { functions } from "./content/functions";
+import { listsDictionaries } from "./content/listsDictionaries";
+import { switchCase } from "./content/switch";
+import { match } from "./content/match";
+import { structsInterfaces } from "./content/structsInterfaces";
+import { structsTraits } from "./content/structsTraits";
 import { variables } from "./content/variables";
 import { loops, javaLoops } from "./content/loops";
 import { recursion } from "./content/recursion";
@@ -15,7 +21,8 @@ export interface Topic {
   realWorld: string;
   idea?: string;
   fixTask?: string;
-  differences?: Record<Lang, string>;
+  differences?: Partial<Record<Lang, string>>;
+  guides?: Partial<Record<Lang, Topic["guide"]>>;
   code: Partial<Record<Lang, Line[]>>;
   bridge: string; // "I know Python, teach me Go"
   predict: { question: string; answer: string };
@@ -23,7 +30,8 @@ export interface Topic {
   expected: string;
 }
 
-export const TOPICS: Topic[] = [variables, loops, recursion, concurrency, borrowing, oop, conditions];
+export const TOPICS: Topic[] = [variables, loops, recursion, concurrency, borrowing, oop, conditions,
+  functions, listsDictionaries, match, switchCase, structsInterfaces, structsTraits];
 export const COMBINED = {
   needs: 4,
   task: "Write fact(n), loop from 1 to 4, and print the sum of the factorials.",

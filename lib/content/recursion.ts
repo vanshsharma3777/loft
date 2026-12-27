@@ -46,11 +46,8 @@ export const recursion: Topic = {
     "The idea of recursion is the same in Python, Go, Rust, and Java: a function calls itself with a smaller input until it reaches a base case. The syntax differs slightly. Python does not require explicit type declarations for function parameters or return values. Go and Java declare parameter and return types in the function or method signature. Rust also declares types and uses an arrow to specify the return type. In Rust, the final expression can be returned without writing the return keyword or a semicolon.",
 
   predict: {
-    question:
-      "The program calls fact(4). Each recursive call reduces n by one until n reaches 1, where the function returns 1. What value will the program print?",
-
-    answer:
-      "24. The calls go from fact(4) to fact(3), then fact(2), and finally fact(1). The base case returns 1. The waiting calls then calculate 2 × 1 = 2, 3 × 2 = 6, and 4 × 6 = 24."
+    question: "The program calls fact(4). Each recursive call reduces n by one until n reaches 1, where the function returns 1. What value will the program print?",
+    answer: "24"
   },
 
   expected: "24",

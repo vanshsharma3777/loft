@@ -17,7 +17,7 @@ export default function Catalog({ compact = false }: { compact?: boolean }) {
   ]), [lang, userId]);
   return (
     <>
-      <small>LearnStack / {names[lang]}</small>
+      <small>loft / {names[lang]}</small>
       {compact ? <h2>Explore topics</h2> : <h1>Choose a topic<span>.</span></h1>}
       <Load key={lang + userId} load={load}>
         {([topics, done]) => {
@@ -71,6 +71,12 @@ export default function Catalog({ compact = false }: { compact?: boolean }) {
 }
 // Editorial estimates for reading the example and completing the exercises.
 export const info: Record<string, [string, number, string]> = {
+  functions: ["Beginner", 15, "Write a calculation once and call it with different numbers."],
+  "lists-and-dictionaries": ["Beginner", 15, "Keep students in order and look up scores by name."],
+  match: ["Intermediate", 15, "Choose a response for each web status code."],
+  switch: ["Beginner", 10, "Turn a day number into a weekday."],
+  "structs-and-interfaces": ["Intermediate", 20, "Send email and text messages through one Go interface."],
+  structs: ["Intermediate", 20, "Give different Rust structs a shared way to send messages."],
   recursion: [
     "Intermediate",
     15,

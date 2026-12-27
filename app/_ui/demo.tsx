@@ -9,7 +9,7 @@ import Editor from "./editor";
 import Code from "./code";
 
 const load = () => api.lesson("recursion");
-export default function Demo() {
+export default function Demo({ children }: { children: React.ReactNode }) {
   const lang = useLang(),
     router = useRouter();
   return (
@@ -32,11 +32,14 @@ export default function Demo() {
         );
         return (
           <>
-            <Player lines={lines} home />
-            <div className="start">
-              <Jump to="/learn" className="primary">
-                Start learning →
-              </Jump>
+            <div className="homeIntro">
+              {children}
+              <Player lines={lines} home />
+              <div className="start">
+                <Jump to="/learn" className="primary">
+                  Start learning →
+                </Jump>
+              </div>
             </div>
             <section className="band">
               <small>01 / Compare</small>
@@ -76,7 +79,7 @@ export default function Demo() {
               <p>
                 Output is what the program shows you. What number will you see?
               </p>
-              <Predict key={lang} lesson={lesson} lines={lines} />
+              <Predict showExpandButton={false} key={lang} lesson={lesson} lines={lines} />
             </section>
             <section className="band">
               <small>03 / Break it</small>

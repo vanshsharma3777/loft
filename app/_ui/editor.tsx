@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, names, outcomeText, type Challenge, type Result, type Lang } from "./api";
 import { Jump, Load } from "./common";
+import Expand from "./expand";
 import Scroll, { useEdges } from "./scroll";
 
 type Props = {
@@ -34,6 +35,7 @@ function Workspace({
   const [result, setResult] = useState<Result>();
   const [attempt, setAttempt] = useState(task?.attempt);
   const area = useEdges<HTMLTextAreaElement>();
+  const expandedArea = useEdges<HTMLTextAreaElement>();
   const open = attempt?.outcome === "open";
 
   useEffect(() => {
@@ -92,7 +94,8 @@ function Workspace({
       setBusy(false);
     }
   }
-  return (
+  function workspace(large: boolean) {
+    return (
     <>
       {task && attempt && <>
         <p><b>Goal</b> {task.goal}</p>
@@ -105,7 +108,7 @@ function Workspace({
       <div className="workspace">
         <div>
           <small>{names[language]} / Editor</small>
-          <textarea ref={area} className="scrollArea" wrap="off"
+          <textarea ref={large ? expandedArea : area} className="scrollArea" wrap="off"
             maxLength={20000} aria-label={task ? "Fix code" : "Code"}
             autoCapitalize="off" autoCorrect="off" spellCheck={false}
             readOnly={busy} value={code} onChange={e => edit(e.target.value)}/>
@@ -157,5 +160,11 @@ function Workspace({
       </div>}
       <p>Runs on Wandbox. Leave out secrets.</p>
     </>
+    );
+  }
+  return (
+    <Expand editor title={names[language] + (task ? " / Fix it" : " / Practice")} large={workspace(true)}>
+      {workspace(false)}
+    </Expand>
   );
 }

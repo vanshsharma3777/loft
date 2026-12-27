@@ -47,11 +47,8 @@ export const loops: Topic = {
     "All four languages support loops, but their syntax differs slightly. Python uses range(1, 4), which produces 1, 2, and 3 because the ending value is excluded. Go and Java commonly use a traditional for loop with initialization, condition, and update sections. Rust uses 1..=3 to include both endpoints. Although the syntax differs, each loop performs the same job: process values one at a time and stop when all intended iterations are complete.",
 
   predict: {
-    question:
-      "The loop processes the numbers 1, 2, and 3. It starts with total = 0 and adds each number to total. What will the final total be after the loop finishes?",
-
-    answer:
-      "6. The first iteration adds 1, making total equal to 1. The second adds 2, making total equal to 3. The third adds 3, making total equal to 6. After processing all three values, the loop stops and prints 6."
+    question: "The loop processes the numbers 1, 2, and 3. It starts with total = 0 and adds each number to total. What will the final total be after the loop finishes?",
+    answer: "6"
   },
 
   expected: "6",

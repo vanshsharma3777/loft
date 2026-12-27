@@ -46,11 +46,8 @@ export const oop: Topic = {
     "The main OOP ideas are shared across languages such as Java, Python, Go, and Rust, but each language implements them differently. Java and Python support classes and objects directly. Go commonly uses structs with methods and interfaces rather than traditional classes. Rust uses structs and impl blocks to define data and associated behavior. Regardless of the syntax, the central idea is to organize related data and behavior while controlling how that data is accessed and changed.",
 
   predict: {
-    question:
-      "The program creates an account, deposits 50, and then tries to deposit -10. The deposit method accepts only amounts greater than zero. What balance will be printed, and why?",
-
-    answer:
-      "50. The first deposit adds 50 because the amount is greater than zero. The second deposit is -10, which fails the condition amount > 0. Therefore, the method does not change the balance, and getBalance() returns 50."
+    question: "What balance is printed after the two deposits?",
+    answer: "50"
   },
 
   expected: "50",

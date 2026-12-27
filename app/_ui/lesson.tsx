@@ -10,6 +10,7 @@ import {
   type Lang,
 } from "./api";
 import { Load, Jump, useLang } from "./common";
+import Expand, { ChapterRow } from "./expand";
 import Editor from "./editor";
 import { visualizerFor } from "@/lib/visualizers";
 import Player from "./player";
@@ -28,9 +29,9 @@ export const differences = {
 export default function LessonPage({ compare = false }: { compare?: boolean }) {
   const { topic } = useParams<{ topic: string }>();
   const lang = useLang();
-  const load = useCallback(() => api.lesson(topic), [topic]);
+  const load = useCallback(() => api.lesson(topic, lang), [topic, lang]);
   return (
-    <Load key={topic} load={load}>
+    <Load key={topic + lang} load={load}>
       {(lesson) =>
         compare ? (
           <Compare key={lang} lesson={lesson} lang={lang} />
@@ -105,10 +106,12 @@ function LessonView({ lesson, lang }: Props) {
       window.removeEventListener("hashchange", update);
     };
   }, [id, lang]);
-  if (!lines?.length) return <><h1>{title}</h1><p>For the full lesson, choose a language below. You can still try the {names[lang]} challenge here.</p>
+  if (!lines?.length) return <><h1>{title}</h1><p>For the full lesson, choose a language below. </p>
     <div className="controls">{languages.filter(l => code[l]).map(l =>
-      <Link className="primary" key={l} href={"/learn/"+id+"?lang="+l}>{names[l]}</Link>)}</div><section id="fix" className="chapter"><h2>Fix it</h2><Challenge topic={id} language={lang}/></section></>;
+      <Link className="primary" key={l} href={"/learn/"+id+"?lang="+l}>{names[l]}</Link>)}</div></>;
   const full = lines.map(([s]) => s).join("\n");
+  const listing = <Code lines={lines} active={line} choose={choose}/>;
+  const note = <aside aria-live="polite"><small>Line {line+1} / {names[lang]}</small>{lines[line][1]}</aside>;
   const content: Record<string, React.ReactNode> = {
     overview: <>
       <p>{guide.overview}</p>
@@ -122,10 +125,12 @@ function LessonView({ lesson, lang }: Props) {
     visualize: visual && <Player lines={lines} topic={id}/>,
     understand: <>
       <p>Choose a line to see what it does.</p>
-      <div className="split"><Code lines={lines} active={line} choose={choose}/>
-        <aside aria-live="polite"><small>Line {line+1} / {names[lang]}</small>{lines[line][1]}</aside></div>
+      <div className="split">
+        {listing}
+        {note}
+      </div>
       {lang !== "python" && lesson.bridge && <><h3>Coming from Python?</h3><p>{lesson.bridge}</p></>}
-      <Jump to={"/compare/"+id}>Compare languages →</Jump>
+      {Object.keys(code).length > 1 && <Jump to={"/compare/"+id}>Compare languages →</Jump>}
     </>,
     practice: <Editor topic={id} language={lang} initial={full}/>,
     fix: <Challenge topic={id} language={lang}/>,
@@ -153,7 +158,9 @@ function LessonView({ lesson, lang }: Props) {
       </div>
       <article>
         {sections.map(([key,label],i)=><section className="chapter" id={key} tabIndex={-1} key={key}>
-          <h2><span>{number(i)}</span>{label}</h2>{content[key]}
+          <ChapterRow heading={<h2><span>{number(i)}</span>{label}</h2>}>
+            {content[key]}
+          </ChapterRow>
         </section>)}
         <MarkButton topic={id} lang={lang} />
         <footer><Jump to="/learn">← All topics</Jump><Jump to="/progress">Progress →</Jump></footer>
@@ -164,14 +171,16 @@ function LessonView({ lesson, lang }: Props) {
 function number(index: number) {
   return String(index + 1).padStart(2,"0");
 }
-export function Predict({ lesson, lines }: { lesson: Lesson; lines: Lines }) {
+export function Predict({ lesson, lines, showExpandButton = true }: { lesson: Lesson; lines: Lines; showExpandButton?: boolean }) {
   const lang = useLang();
   const [answer, set] = useState(""),
     [message, show] = useState(""),
     [busy, wait] = useState(false);
   return (
     <div className="split">
-      <Code lines={lines} />
+      <Expand showButton={showExpandButton} title={names[lang] + " / Predict"} large={<><Code lines={lines}/><p>{lesson.predict.question}</p></>}>
+        <Code lines={lines}/>
+      </Expand>
       <form
         onSubmit={async (e) => {
           e.preventDefault();

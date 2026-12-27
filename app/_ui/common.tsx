@@ -1,5 +1,6 @@
 "use client";
 import { Account } from "./account";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
@@ -36,19 +37,8 @@ export function Shell({ children }: { children: ReactNode }) {
       <header>
         <nav>
           <Jump to="/" className="brand">
-            <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden>
-              {[0, 1, 2, 3].map((i) => (
-                <path
-                  key={i}
-                  fill="var(--primary)"
-                  fillOpacity={0.55 + i * 0.15}
-                  transform={"translate(0 " + (18 - i * 6) + ")"}
-                  d="M1 7 16 0 31 7 16 14Z"
-                  stroke="black"
-                />
-              ))}
-            </svg>
-            LearnStack
+            <Image src="/loft-icon.png" alt="" width={30} height={34} unoptimized />
+            loft
           </Jump>
           <div className="links">
             {Object.entries({
@@ -68,29 +58,31 @@ export function Shell({ children }: { children: ReactNode }) {
               </Jump>
             ))}
           </div>
-          <label className="switch">
-            <select
-              aria-label="Language"
-              value={lang}
-              onChange={async (e) => {
-                const next = e.target.value;
-                await fetch("/api/preference", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ language: next }),
-                }).catch(() => {});
-                router.push(path + "?lang=" + next + location.hash, { scroll: false });
-                router.refresh();
-              }}
-            >
-              {languages.map((l) => (
-                <option key={l} value={l}>
-                  {names[l]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <Account/>
+          <div className="navActions">
+            <label className="switch">
+              <select
+                aria-label="Language"
+                value={lang}
+                onChange={async (e) => {
+                  const next = e.target.value;
+                  await fetch("/api/preference", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ language: next }),
+                  }).catch(() => {});
+                  router.push(path + "?lang=" + next + location.hash, { scroll: false });
+                  router.refresh();
+                }}
+              >
+                {languages.map((l) => (
+                  <option key={l} value={l}>
+                    {names[l]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Account />
+          </div>
         </nav>
       </header>
       <main>{children}</main>

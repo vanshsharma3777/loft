@@ -55,7 +55,7 @@ export const api = {
     request<{ id: string; title: string; languages: Lang[] }[]>("lessons"),
   track: (language: Lang) =>
     request<{ id: string; title: string; available: boolean }[]>("lessons?lang=" + language),
-  lesson: (id: string) => request<Lesson>("lessons/" + encodeURIComponent(id)),
+  lesson: (id: string, lang?: Lang) => request<Lesson>("lessons/" + encodeURIComponent(id) + (lang ? "?lang=" + lang : "")),
   progress: (language: Lang) => request<Progress>("progress?lang=" + language),
   predict: (topic: string, language: Lang, answer: string) =>
     request<{ correct: boolean }>("predict", {

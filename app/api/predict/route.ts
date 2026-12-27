@@ -10,7 +10,7 @@ const schema = z.object({
 export async function POST(req: Request) {
   const b = await body(req, schema);
   const t = b && findTopic(b.topic);
-  if (!b || !t) return fail("Invalid request");
+  if (!b || !t?.code[b.language]?.length) return fail("Invalid request");
   const correct = b.answer.trim() === t.predict.answer;
   await schedule(await identity(), b.language, b.topic, correct);
   return Response.json({ correct });

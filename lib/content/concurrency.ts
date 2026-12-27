@@ -153,11 +153,8 @@ export const concurrency: Topic = {
     "Python uses Thread objects to run separate threads of execution, while Go uses lightweight goroutines. Both allow tasks to make progress independently. Python commonly uses join() to wait for a thread, whereas Go provides channels for communication and sync.WaitGroup for coordinating multiple goroutines.",
 
   predict: {
-    question:
-      "Both programs start a background task that waits for two seconds. The main program prints its own message before waiting for the background task. What messages will eventually appear, and why doesn't the main program have to wait immediately after starting the task?",
-
-    answer:
-      "Both programs eventually display the background task's started and finished messages, the main program's working message and a final completion message. The exact order of the first three messages can vary because the operating system or Go runtime schedules the tasks. The main program can continue working because starting a thread or goroutine does not immediately block it. Python's join() and Go's channel receive ensure that the background task has completed before the final message is printed."
+    question: "How many seconds does the background task wait?",
+    answer: "2"
   },
 
   fix: {

@@ -60,11 +60,8 @@ export const conditions: Topic = {
   },
 
   predict: {
-    question:
-      "The order amount is exactly $50. The shop offers free delivery for orders of $50 or more. Which message will the program display: Free or Paid? Why?",
-
-    answer:
-      "Free. The condition uses >=, which means greater than or equal to. Since 50 is equal to 50, the condition evaluates to true. Therefore, the if branch executes and the else branch is skipped."
+    question: "Does the program print Free or Paid for an order of $50?",
+    answer: "Free"
   },
 
   expected: "Free",

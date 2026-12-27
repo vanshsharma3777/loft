@@ -46,11 +46,8 @@ export const variables: Topic = {
     "The basic idea is the same in Python, Go, Java, and Rust: give a value a name and use that name later. The syntax differs. Python uses simple assignment and determines the type at runtime. Go uses := to declare and initialize variables inside functions, while Java declares the type explicitly using keywords such as int. Rust uses let to create a variable and infers its type from the assigned value. Rust variables are immutable by default, so changing their values requires the mut keyword.",
 
   predict: {
-    question:
-      "The variable price stores 40 and qty stores 2. The program prints price * qty. What does it print?",
-
-    answer:
-      "80. The * operator means multiplication. The program calculates 40 × 2, which equals 80."
+    question: "The variable price stores 40 and qty stores 2. The program prints price * qty. What does it print?",
+    answer: "80"
   },
 
   expected: "80",

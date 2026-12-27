@@ -20,7 +20,9 @@ const mono = localFont({
   display: "swap",
 });
 export const metadata = {
-  title: "LearnStack — Interactive programming lessons",
+  title: "loft — Learn, Observe, Feel, Try",
+  description: "Interactive programming lessons in Python, Go, Rust and Java.",
+  icons: { icon: "/loft-icon.png", apple: "/loft-icon.png" },
 };
 // Reads cookies and the session, so it must stay inside Suspense.
 async function Preferred({ children }: { children: React.ReactNode }) {
@@ -32,7 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body
         className={[mono.variable, sans.variable, display.variable].join(" ")}
       >
-        <Suspense fallback={<main>Loading LearnStack…</main>}>
+        <Suspense fallback={<main>Loading loft…</main>}>
           <Preferred><Shell>{children}</Shell></Preferred>
         </Suspense>
       </body>
