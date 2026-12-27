@@ -24,6 +24,12 @@ function statement(lines: Lines, pattern: RegExp) {
   return index;
 }
 
+export function recursionLine(lines: Lines, call: boolean, n: number) {
+  return statement(lines, call
+    ? /\bfact\(n[: )]|fact\(int n/
+    : n <= 1 ? /\bif\s*\(?n\s*<=\s*1/ : /n \* fact/);
+}
+
 const loops: Experiment = {
   inputs: [
     { label: "Start", initial: 1, max: 12 },

@@ -1,7 +1,6 @@
 "use client";
-import { buildTrace, visualizerFor, type Experiment, type ValueFrame } from "@/lib/visualizers";
-import { isBaseCase } from "./api";
-import { useCallback, useEffect, useState } from "react";
+import { buildTrace, recursionLine, visualizerFor, type Experiment, type ValueFrame } from "@/lib/visualizers";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "./common";
 import { names, api, type Lines, type Frame } from "./api";
 import { Load } from "./common";
@@ -94,13 +93,7 @@ function RecursionPlayback({
       const { action, state } = frames[index];
       const [n, value] = action.match(/\d+/g)?.map(Number) ?? [];
       const call = action.startsWith("call");
-      const active = lines.findIndex(([line]) =>
-        call
-          ? /\bfact\(n[: )]|fact\(int n/.test(line)
-          : n <= 1
-            ? isBaseCase(line)
-            : line.includes("n * fact"),
-      );
+      const active = recursionLine(lines, call, n);
       const text = call
         ? "Start fact(" + n + ") and put it on top."
         : n <= 1
@@ -169,10 +162,21 @@ function Playback({ home = false, initial = 0, count, lines, speed, setSpeed, re
     setIndex(i);
   }
   const step = renderStep(index);
+  const source = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const panel = source.current?.querySelector(".code");
+    const row = panel?.querySelector(".selected");
+    if (!panel || !row) return;
+    const bounds = panel.getBoundingClientRect();
+    const active = row.getBoundingClientRect();
+    // Keep the highlight clear of the scroll fades without moving the page.
+    if (active.top < bounds.top + 16) panel.scrollTop += active.top - bounds.top - 16;
+    else if (active.bottom > bounds.bottom - 16) panel.scrollTop += active.bottom - bounds.bottom + 16;
+  }, [step.line]);
   return (
     <>
       <div className="bench">
-        <div className="source">
+        <div className="source" ref={source}>
           <div className="meter">
             <span>{names[lang]} / Code</span>
             <span>{step.label}</span>

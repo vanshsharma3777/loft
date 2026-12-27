@@ -3,7 +3,7 @@ import { useState, type ComponentType, type ReactNode } from "react";
 import type { Lines } from "../api";
 import Tabs from "../components/tabs";
 
-type Frame = { at: RegExp; text: string; scene: ReactNode };
+type Frame = { at: RegExp; occurrence?: number; text: string; scene: ReactNode };
 type Flow = {
   input?: { label: string; min: number; max: number; initial: number };
   guide: string;
@@ -48,8 +48,8 @@ const oop: Flow = {
     </>;
     return [
       { at: /new Account/, text: "Create an account. Its balance starts at 0.", scene: scene("new Account()", 0) },
-      { at: /a\.deposit\((?!-10)/, text: n > 0 ? `${n} is more than 0, so add it.` : `${n} is not more than 0, so the rule rejects it.`, scene: scene(`deposit(${n})`, first) },
-      { at: /deposit\(-10\)/, text: "-10 is rejected. The balance does not change.", scene: scene("deposit(-10) ✕", first) },
+      { at: /a\.deposit\(/, text: n > 0 ? `${n} is more than 0, so add it.` : `${n} is not more than 0, so the rule rejects it.`, scene: scene(`deposit(${n})`, first) },
+      { at: /a\.deposit\(/, occurrence: 2, text: "-10 is rejected. The balance does not change.", scene: scene("deposit(-10) ✕", first) },
       { at: /println/, text: `Ask the object for its balance and print ${first}.`, scene: scene("getBalance()", first) },
     ];
   },
@@ -59,21 +59,37 @@ const concurrency: Flow = {
   input: { label: "Workers", min: 1, max: 5, initial: 2 },
   guide: "Add or remove workers. The code shows one worker; the picture shows many doing the same job. Real finishing order can differ.",
   frames: (n, python) => {
-    const scene = (stage: number) => <>
-      <Node on={stage === 0 || stage === 3} label="Main program" value={stage === 3 ? "continues" : stage ? "waiting" : "running"} />
-      {Array.from({ length: n }, (_, i) =>
-        <div className="lane" data-stage={stage} key={i}>
-          <span>{python ? "thread" : "goroutine"} {i + 1}</span><i style={{ animationDelay: i * 0.15 + "s" }} />
-          <span>{stage === 0 ? "ready" : stage === 1 ? "running" : "done"}</span>
-        </div>)}
-    </>;
-    const at = python ? [/Thread\(/, /\.start\(/, /\.start\(/, /\.join\(/] : [/make\(chan/, /go func/, /go func/, /<-ch\)/];
+    // One possible order. The slider repeats the worker in the picture only.
+    function step(at: RegExp, text: string, stage: number, main = "running") {
+      const worker = stage === 0 ? "ready" : stage === 1 ? "running" : "done";
+      return { at, text, scene: <>
+        <Node on={stage === 0 || stage === 3 || main === "waiting"} label="Main program" value={main} />
+        {Array.from({ length: n }, (_, i) =>
+          <div className="lane" data-stage={stage} key={i}>
+            <span>{python ? "thread" : "goroutine"} {i + 1}</span><i style={{ animationDelay: i * 0.15 + "s" }} />
+            <span>{worker}</span>
+          </div>)}
+      </> };
+    }
     return [
-      "Get ready. No worker is running yet.",
-      "Start the workers. They run alongside the main program.",
-      "Each worker finishes its job.",
-      python ? "join waits for the thread, then main continues." : "Main receives from the channel, then continues.",
-    ].map((text, i) => ({ at: at[i], text, scene: scene(i) }));
+      python
+        ? step(/t\s*=\s*Thread\(/, "Create a thread for the background job. It has not started yet.", 0)
+        : step(/ch\s*:=\s*make\(chan string\)/, "Create a channel named ch. It carries text between parts of the program.", 0),
+      python
+        ? step(/t\.start\(\)/, "Start the thread. The main program can keep working.", 1)
+        : step(/go func\(\)/, "Start the background job in a goroutine. The main program can keep working.", 1),
+      step(/Background job started/, "The worker prints that it has started.", 1),
+      step(/time\.sleep\(2/i, "The worker pauses for two seconds. The main program can still run.", 1),
+      step(/Main program is working/, "The main program prints its own message.", 1),
+      python
+        ? step(/t\.join\(\)/, "The main program waits for the thread to finish.", 1, "waiting")
+        : step(/result\s*:=\s*<-\s*ch/, "The main program waits for a message from ch. It will save the message in result.", 1, "waiting"),
+      step(/Background job finished/, "The worker prints that its job is finished.", python ? 2 : 1, "waiting"),
+      ...(python ? [] : [step(/ch\s*<-\s*"done"/, 'The worker sends "done" through ch. The main program receives it in result.', 2, "received")]),
+      python
+        ? step(/Main program finished/, "The thread has ended. The main program prints its final message.", 3, "continues")
+        : step(/Background result:/, 'The main program prints "Background result: done".', 3, "continues"),
+    ];
   },
 };
 
@@ -95,6 +111,11 @@ const borrowing: Flow = {
 };
 
 export const flows: Record<string, Flow> = { conditions, oop, concurrency, borrowing };
+
+export function flowLine(lines: Lines, frame: Frame) {
+  let remaining = frame.occurrence ?? 1;
+  return lines.findIndex(([source]) => frame.at.test(source) && --remaining === 0);
+}
 
 type PlaybackProps = {
   count: number; lines: Lines; speed: number; setSpeed: (speed: number) => void;
@@ -119,7 +140,7 @@ export default function FlowPlayer({ topic, lines, Playback }: { topic: string; 
     <Tabs items={[
       { label: "Animation", content: <Playback key={n + String(python)} count={frames.length} lines={shown} speed={speed} setSpeed={setSpeed}
         renderStep={i => {
-          const line = shown.findIndex(([s]) => frames[i].at.test(s));
+          const line = flowLine(shown, frames[i]);
           return { line, label: "Line " + (line + 1), text: frames[i].text, scene: <div className="flow">{frames[i].scene}</div> };
         }} /> },
       { label: "How to read", content: <p className="flowGuide">{flow.guide}</p> },
