@@ -1406,3 +1406,47 @@ html:has(.largeCode[open]) { overflow: hidden; }
   .largeCode .workspace { grid-template-columns: 100%; grid-template-rows: max(48dvh, 240px) max(20dvh, 130px); }
   .largeCode .line { padding-inline: 8px; gap: 8px; }
 }
+
+/* Function calls and case selection */
+.labhead label select { margin-left: 10px; padding: 6px 14px; color: var(--primary); }
+.callDiagram, .caseDiagram {
+  width: min(92%, 380px);
+  margin: 18px auto;
+  font: 14px/1.5 var(--mono);
+  text-align: center;
+}
+.traceBox, .caseRow {
+  border: 1px solid #ffffff29;
+  background: #ffffff09;
+  border-radius: 12px;
+  padding: 12px;
+}
+.traceBox small { margin-bottom: 6px; color: var(--primary); }
+.openFrame { border-color: var(--purple); background: #8b7cff17; }
+.openFrame div { display: flex; justify-content: space-evenly; }
+.transfer, .caseInput { color: var(--primary); padding: 14px 0; }
+.transfer span { display: inline-block; }
+.caseList { position: relative; padding-left: 68px; }
+.caseProbe {
+  position: absolute;
+  left: 0;
+  height: 25%;
+  display: grid;
+  align-items: center;
+  color: var(--primary);
+}
+.caseRow { display: flex; justify-content: space-between; padding: 8px 12px; }
+.caseRow + .caseRow { margin-top: 4px; }
+.caseRow[data-state="miss"] { opacity: .52; }
+.caseRow[data-state="hit"] { color: var(--green); border-color: currentColor; background: #00e08a12; }
+.caseOutput { padding-top: 14px; }
+.caseOutput strong, .traceBox strong { color: var(--green); }
+@media (prefers-reduced-motion: no-preference) {
+  .caseProbe { transition: top .28s ease; }
+  .caseRow { transition: opacity .22s, border-color .22s; }
+  .inbound { animation: parameterTrip .45s ease-out; }
+  .outbound { animation: parameterTrip .45s ease-in reverse; }
+  .openFrame { animation: frameOpen .3s ease-out; }
+}
+@keyframes parameterTrip { from { transform: translateY(-30px); } to { transform: translateY(20px); } }
+@keyframes frameOpen { from { opacity: .3; transform: scale(.94); } }

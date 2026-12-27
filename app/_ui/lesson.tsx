@@ -53,7 +53,7 @@ function LessonView({ lesson, lang }: Props) {
   const lines = code[lang];
   const [level] = info[id];
   const [line, choose] = useState(0);
-  const visual = visualizerFor(id);
+  const visual = visualizerFor(id, lang);
   const sections = [
     ["overview", "Overview"], ["why", "Why it exists"], ["how", "How it works"],
     ["predict", "Predict"], ...(visual ? [["visualize", "Visualizer"]] : []),
@@ -217,7 +217,7 @@ export function Predict({ lesson, lines, showExpandButton = true }: { lesson: Le
         <p role="status" className={message === "Correct!" ? "success" : message ? "error" : ""}>{message}</p>
         {message === "Not quite." && (
           <div className="controls">
-            {visualizerFor(lesson.id) ? <Jump to={"/learn/" + lesson.id + "#visualize"}>Watch it run</Jump> : <a href="#understand">Review the code</a>}
+            {visualizerFor(lesson.id, lang) ? <Jump to={"/learn/" + lesson.id + "#visualize"}>Watch it run</Jump> : <a href="#understand">Review the code</a>}
             <button
               type="button"
               onClick={(e) => {

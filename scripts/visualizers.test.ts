@@ -13,15 +13,38 @@ for (const topic of TOPICS) {
     test(topic.id + " / " + language, () => {
       if (visual === "flow") {
         const flow = flows[topic.id];
-        for (let n = flow.input?.min ?? 0; n <= (flow.input?.max ?? 0); n++) {
-          const lines = flow.lines?.(source, n) ?? source;
-          const frames = flow.frames(n, language === "python");
+        const input = flow.input;
+        const values = !input ? [0] : input.options ?? Array.from(
+          { length: input.max - input.min + 1 }, (_, i) => input.min + i);
+        assert.equal(visualizerFor(topic.id, language), "flow");
+        for (const n of values) {
+          const lines: typeof source = flow.lines?.(source, n) ?? source;
+          const frames = flow.frames(n, language);
           assert.ok(frames.length);
           const hits = frames.map((frame, i) => {
             const line = flowLine(lines, frame);
             assert.ok(lines[line]?.[0].trim(), "Input " + n + ", step " + (i + 1) + ": " + frame.text);
             return line;
           });
+          if (topic.id === "functions") {
+            assert.ok(lines[hits[0]][0].includes("add(" + n + ", 20)"));
+            assert.match(lines[hits[1]][0], /add\(.*a.*b/);
+            assert.match(lines[hits[2]][0], /a \+ b/);
+            assert.equal(hits[3], hits[0]);
+            assert.equal(frames.at(-1)?.output, (language === "python" ? "" : "Sum: ") + (n + 20));
+          }
+          if (topic.id === "switch" || topic.id === "match") {
+            const expected = topic.id === "switch"
+              ? ["Invalid day", "Monday", "Tuesday", "Wednesday"][n] ?? "Invalid day"
+              : n === 200 ? "Request successful" : n === 404 ? "Resource not found"
+                : n === 500 ? "Internal server error" : "Unknown status code";
+            assert.ok(lines[hits[0]][0].includes(String(n)));
+            assert.equal(frames.at(-1)?.output, expected);
+            assert.equal(new Set(hits.filter(i => /[Pp]rint/.test(lines[i][0]) &&
+              (language !== "rust" || lines[i][0].includes(expected)))).size, 1);
+            const action = frames.findIndex(f => f.output !== undefined);
+            assert.ok(lines[hits[action]][0].includes('"' + expected + '"'));
+          }
           if (topic.id === "oop") assert.ok(hits[1] < hits[2]);
           if (topic.id === "concurrency") {
             assert.equal(new Set(hits).size, hits.length);
@@ -47,3 +70,15 @@ for (const topic of TOPICS) {
     });
   }
 }
+
+test("flow coverage and input limits", () => {
+  for (const lang of LANGS) {
+    assert.equal(visualizerFor("functions", lang), "flow");
+    const usesSwitch = lang === "java" || lang === "go";
+    assert.equal(visualizerFor("switch", lang), usesSwitch ? "flow" : null);
+    assert.equal(visualizerFor("match", lang), usesSwitch ? null : "flow");
+  }
+  assert.deepEqual(flows.switch.input?.options, [1, 2, 3, 4]);
+  assert.deepEqual(flows.match.input?.options, [200, 404, 500, 418]);
+  assert.deepEqual(flows.functions.input, { label: "First number", min: 0, max: 99, initial: 10 });
+});

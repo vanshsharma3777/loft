@@ -122,9 +122,15 @@ const variables: Experiment = {
 
 const visualizers = {
   recursion: "recursion", loops, variables,
+  functions: "flow", switch: "flow", match: "flow",
   conditions: "flow", oop: "flow", concurrency: "flow", borrowing: "flow",
 } as const;
-export function visualizerFor(topic: string) {
+const supported: Record<string, Lang[]> = {
+  switch: ["go", "java"], match: ["python", "rust"], oop: ["java"],
+  concurrency: ["python", "go"], borrowing: ["rust"],
+};
+export function visualizerFor(topic: string, language?: Lang) {
+  if (language && Object.hasOwn(supported, topic) && !supported[topic].includes(language)) return null;
   return Object.hasOwn(visualizers, topic) ? visualizers[topic as keyof typeof visualizers] : null;
 }
 

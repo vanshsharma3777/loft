@@ -1,14 +1,16 @@
 "use client";
 import { useState, type ComponentType, type ReactNode } from "react";
-import type { Lines } from "../api";
+import { cases, functions } from "./calls-and-cases";
+import type { Lang, Lines } from "../api";
 import Tabs from "../components/tabs";
 
-type Frame = { at: RegExp; occurrence?: number; text: string; scene: ReactNode };
-type Flow = {
-  input?: { label: string; min: number; max: number; initial: number };
+export type Frame = { output?: string; at: RegExp; occurrence?: number; text: string; scene: ReactNode };
+export type Flow = {
+  input?: { label: string; min: number; max: number; initial: number; options?: never }
+    | { label: string; options: number[]; initial: number };
   guide: string;
   lines?: (lines: Lines, n: number) => Lines;
-  frames: (n: number, python: boolean) => Frame[];
+  frames: (n: number, language: Lang) => Frame[];
 };
 
 const Node = ({ on, label, value }: { on?: boolean; label: string; value?: ReactNode }) =>
@@ -58,7 +60,8 @@ const oop: Flow = {
 const concurrency: Flow = {
   input: { label: "Workers", min: 1, max: 5, initial: 2 },
   guide: "Add or remove workers. The code shows one worker; the picture shows many doing the same job. Real finishing order can differ.",
-  frames: (n, python) => {
+  frames: (n, language) => {
+    const python = language === "python";
     // One possible order. The slider repeats the worker in the picture only.
     function step(at: RegExp, text: string, stage: number, main = "running") {
       const worker = stage === 0 ? "ready" : stage === 1 ? "running" : "done";
@@ -110,7 +113,7 @@ const borrowing: Flow = {
   },
 };
 
-export const flows: Record<string, Flow> = { conditions, oop, concurrency, borrowing };
+export const flows: Record<string, Flow> = { conditions, oop, concurrency, borrowing, functions, switch: cases("switch"), match: cases("match") };
 
 export function flowLine(lines: Lines, frame: Frame) {
   let remaining = frame.occurrence ?? 1;
@@ -122,23 +125,26 @@ type PlaybackProps = {
   renderStep: (index: number) => { line: number; text: string; label: string; scene: ReactNode };
 };
 
-export default function FlowPlayer({ topic, lines, Playback }: { topic: string; lines: Lines; Playback: ComponentType<PlaybackProps> }) {
+export default function FlowPlayer({ topic, lines, language, Playback }: { language: Lang; topic: string; lines: Lines; Playback: ComponentType<PlaybackProps> }) {
   const flow = flows[topic];
   const [n, setN] = useState(flow.input?.initial ?? 0);
   const [speed, setSpeed] = useState(1);
-  const python = lines.some(([s]) => s.includes("Thread"));
-  const frames = flow.frames(n, python);
+  const frames = flow.frames(n, language);
   const shown = flow.lines?.(lines, n) ?? lines;
 
   return <section className="lab">
     <div className="labhead">
       <small><i /> Live experiment</small>
-      {flow.input && <label>{flow.input.label} = <b>{n}</b>{" "}
+      {flow.input?.options ? <label>{flow.input.label}
+        <select value={n} onChange={e => setN(Number(e.target.value))}>
+          {flow.input.options.map(value => <option key={value}>{value}</option>)}
+        </select>
+      </label> : flow.input && <label>{flow.input.label} = <b>{n}</b>{" "}
         <input type="range" min={flow.input.min} max={flow.input.max} value={n} aria-label={flow.input.label} onChange={e => setN(Number(e.target.value))} />
       </label>}
     </div>
     <Tabs items={[
-      { label: "Animation", content: <Playback key={n + String(python)} count={frames.length} lines={shown} speed={speed} setSpeed={setSpeed}
+      { label: "Animation", content: <Playback key={n + language} count={frames.length} lines={shown} speed={speed} setSpeed={setSpeed}
         renderStep={i => {
           const line = flowLine(shown, frames[i]);
           return { line, label: "Line " + (line + 1), text: frames[i].text, scene: <div className="flow">{frames[i].scene}</div> };

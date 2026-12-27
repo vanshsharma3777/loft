@@ -232,9 +232,10 @@ export default function Player({ lines, topic = "recursion", home = false }: {
   topic?: string;
   home?: boolean;
 }) {
-  const experiment = visualizerFor(topic);
+  const language = useLang();
+  const experiment = visualizerFor(topic, language);
   if (!experiment) return null;
-  if (experiment === "flow") return <FlowPlayer key={topic} topic={topic} lines={lines} Playback={Playback}/>;
+  if (experiment === "flow") return <FlowPlayer key={topic + language} language={language} topic={topic} lines={lines} Playback={Playback}/>;
   if (experiment === "recursion") return <RecursionPlayer lines={lines} home={home}/>;
   return <ValuePlayer key={topic} lines={lines} experiment={experiment}/>;
 }
