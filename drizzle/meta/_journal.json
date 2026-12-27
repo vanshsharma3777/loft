@@ -15,6 +15,13 @@
       "when": 1798393992911,
       "tag": "0001_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798408879343,
+      "tag": "0002_heavy_stranger",
+      "breakpoints": true
     }
   ]
 }

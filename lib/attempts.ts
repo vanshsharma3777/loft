@@ -60,3 +60,13 @@ export function finish(key: Key, receipt?: string) {
     return visible(row);
   });
 }
+
+export async function saveBill(userId: string, language: Lang, outcome: "gave-up" | "solved") {
+  const key = { userId, actor: "account:" + userId, language, topic: "shop-bill" };
+  await db.transaction(async tx => {
+    const current = await lock(tx, key);
+    if (current.outcome !== "solved" && current.outcome !== outcome) {
+      await tx.update(attempts).set({ outcome }).where(match(key));
+    }
+  });
+}

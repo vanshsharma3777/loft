@@ -28,7 +28,7 @@ type Source = { language: Lang; code: string };
 type Progress = {
   done: string[];
   dueForReview: string[];
-  combined: { unlocked: boolean; task?: string };
+  combined: { unlocked: boolean; task?: string; verified: number; needs: number; completed: boolean; gaveUp: boolean };
 };
 
 export class Missing extends Error {}
@@ -44,6 +44,11 @@ async function request<T>(path: string, data?: object): Promise<T> {
       : {},
   );
   if (r.status === 404) throw new Missing();
+  if (r.status === 429) {
+    const seconds = Number(r.headers.get("Retry-After"));
+    const wait = seconds > 0 ? "in " + seconds + (seconds === 1 ? " second" : " seconds") : "shortly";
+    throw Error("You reached the minute limit. Please try again " + wait + ".");
+  }
   if (r.status === 502)
     throw Error("The code runner is unavailable (502). Try again shortly.");
   const value = await r.json();
@@ -73,7 +78,9 @@ export const api = {
     request<Attempt>("challenge", {
       topic, language, receipt, action: receipt ? "confirm" : "give-up",
     }),
-  run: (source: Source, topic?: string) => request<Result>("run", { ...source, topic }),
+  bill: (language: Lang, action: "open" | "give-up" | "solution") =>
+    request<{ code: string }>("combined", { language, action }),
+  run: (source: Source, topic?: string, stdin?: string) => request<Result>("run", { ...source, topic, stdin }),
   submit: (topic: string, source: Source) =>
     request<Result>("submit", { ...source, topic }),
   share: (source: Source) => request<{ id: string }>("share", source),

@@ -43,7 +43,7 @@ export default function Demo({ children }: { children: React.ReactNode }) {
             </div>
             <section className="band">
               <small>01 / Compare</small>
-              <h2>One problem, four languages.</h2>
+              <h2>One problem, different languages.</h2>
               <p>
                 Multiply 4 × 3 × 2 × 1. This is called the factorial of 4. Try
                 another language to see what changes.

@@ -34,8 +34,7 @@ export const TOPICS: Topic[] = [variables, loops, recursion, concurrency, borrow
   functions, listsDictionaries, match, switchCase, structsInterfaces, structsTraits];
 export const COMBINED = {
   needs: 4,
-  task: "Write fact(n), loop from 1 to 4, and print the sum of the factorials.",
-  expected: "33",
+  task: "Read the number of items first, then one whole-number price per line. Add the prices. If the total is over 500, subtract one tenth of the total, dropping the remainder. Print only the final amount.",
 };
 export const findTopic = (id: string) => TOPICS.find((t) => t.id === id);
 export const names = {java:"Java",go:"Go",python:"Python",rust:"Rust"};

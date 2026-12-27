@@ -53,8 +53,10 @@ async function Dashboard({ searchParams }: Props) {
           ? status.dueForReview.map(id => <p key={id}><Link href={link("/learn/" + id)}>{topics.find(t => t.id === id)?.title ?? id}</Link></p>)
           : <p>No reviews due.</p>}
         <h2>Combined exercise</h2>
+        <p>Shop bill calculator · {status.combined.verified} of {status.combined.needs} required topics verified</p>
+        {status.combined.completed && <p className="success">✓ Shop bill completed</p>}
         {status.combined.unlocked
-          ? <Link href={link("/practice/combined")}>Open the exercise</Link>
+          ? <Link href={link("/practice/combined")}>{status.combined.completed ? "Practice again" : "Open the exercise"}</Link>
           : <p>Locked. Pass the “Fix it” task in four topics to unlock it.</p>}
       </section>
       <ol className="path">

@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   if (!req.headers.get("content-type")?.startsWith("application/json")) return fail("Expected JSON");
   const user = await currentUser();
   if (!user) return fail("Sign in to save your progress.", 401);
-  const input = await body(req, z.object({ language: z.enum(LANGS), topic: z.string(), done: z.boolean() }));
+  const input = await body(req, z.object({ language: z.enum(LANGS), topic: z.string().min(1).max(80), done: z.boolean() }));
   if (!input || !available(input.language, input.topic)) return fail("Unknown topic");
   await setMark(user.id, input.language, input.topic, input.done, zoneFor(req));
   return Response.json(input);

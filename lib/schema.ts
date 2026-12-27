@@ -124,3 +124,9 @@ export const resume = pgTable("lesson_resume", {
   language: language().notNull(),
   topic: text().notNull(),
 }, t => [primaryKey({ columns: [t.userId, t.language] })]);
+
+// Keep only the most recent minute of timestamps when a bucket is used.
+export const rateLimits = pgTable("runner_rate_limit", {
+  bucket: text().primaryKey(),
+  hits: jsonb().$type<number[]>().notNull().default([]),
+});

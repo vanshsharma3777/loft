@@ -5,7 +5,7 @@ import { body, fail } from "@/lib/api";
 import { findTopic, LANGS } from "@/lib/content";
 
 const schema = z.object({
-  topic: z.string(), language: z.enum(LANGS).default("python"), answer: z.string().max(200),
+  topic: z.string().min(1).max(80), language: z.enum(LANGS).default("python"), answer: z.string().max(200),
 });
 export async function POST(req: Request) {
   const b = await body(req, schema);

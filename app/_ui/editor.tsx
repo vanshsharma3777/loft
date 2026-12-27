@@ -11,11 +11,11 @@ type Props = {
   topic: string;
   task?: Challenge;
   restored?: string;
-  combined?: boolean;
+  combined?: { onPass: () => void };
 };
 
 export default function Editor(props: Props) {
-  const key = ["learnstack", props.topic, props.language, props.task ? "challenge-v1" : "practice"].join(".");
+  const key = ["learnstack", props.topic, props.language, props.combined ? "shop-bill-v1" : props.task ? "challenge-v1" : "practice"].join(".");
   const load = useCallback(
     async () => ({ code: localStorage.getItem(key) ?? props.initial }),
     [key, props.initial],
@@ -28,6 +28,7 @@ export default function Editor(props: Props) {
 function Workspace({
   language, topic, initial, task, restored, draft, storage, combined,
 }: Props & { draft: string; storage: string }) {
+  const [stdin, setStdin] = useState("3\n120\n180\n300");
   const [code, setCode] = useState(draft);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -81,11 +82,12 @@ function Workspace({
           setMessage("Copy this link.");
         }
       } else if (action === "run") {
-        setResult(await api.run(source, task ? topic : undefined));
+        setResult(await api.run(source, task ? topic : undefined, combined ? stdin : undefined));
       } else {
         const check = await api.submit(topic, source);
         if (check.receipt) setAttempt(await api.finish(topic, language, check.receipt));
         else if (check.attempt) setAttempt(check.attempt);
+        if (combined && check.passed) combined.onPass();
         setResult(check);
       }
     } catch (error) {
@@ -105,6 +107,11 @@ function Workspace({
         </div>
         <p className="checkNote">Run as often as you like. Only “Check my fix” uses a chance.</p>
       </>}
+      {combined && <label className="billInput">
+        <small>Input for Run · one number per line</small>
+        <textarea rows={4} maxLength={5000} value={stdin} spellCheck={false} readOnly={busy}
+          onChange={e => { clear(); setStdin(e.target.value); }} />
+      </label>}
       <div className="workspace">
         <div>
           <small>{names[language]} / Editor</small>
@@ -127,7 +134,7 @@ function Workspace({
                     ? "There is no stopping rule. Restore the base case to stop at 1."
                     : result.hint}
                 </p>}
-                <pre>{result.stdout || (result.ok ? "No output." : "")}</pre>
+                <pre>{result.stdout || (result.ok && result.passed !== false ? "No output." : "")}</pre>
                 {result.stderr && <details><summary>Raw error</summary><pre>{result.stderr}</pre></details>}
               </>}
             </div>

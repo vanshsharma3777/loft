@@ -12,6 +12,15 @@ Use Node 22.13+ or Node 24 and npm. Install with `npm ci --legacy-peer-deps` for
 
 The import checks each row inside a transaction. Repeating it with unchanged input is safe. Keep the original file as a private backup. Share links keep their IDs. Old exercise attempts use a separate legacy namespace. The old profiles lack authenticated identities and language information, so their completions and review schedules are retained in `legacy_profile` without linking them to Google accounts. The running app never reads the backup.
 
+### Deploy to Vercel
+
+1. Import the Next.js project. Use Node 24 and the install command `npm ci --legacy-peer-deps`.
+2. Set server-side environment variables in Vercel. Use a pooled PostgreSQL `DATABASE_URL`, a random `BETTER_AUTH_SECRET` of at least 32 bytes shared across instances, the production HTTPS origin as `BETTER_AUTH_URL`, and `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Keep preview databases separate. Never prefix secrets with `NEXT_PUBLIC_`.
+3. In Google Cloud, add `https://your-domain.example/api/auth/callback/google` as an authorized redirect URI for the Web client. Replace the example origin with the exact production origin.
+4. Before promoting the deployment, run `npm run db:migrate` once from a trusted release environment with the production database URL (use a direct connection for migrations if required). Deploy, then check Google sign-in and a sample run.
+
+Each Wandbox execution counts toward a rolling minute limit of 10 per guest IP or 30 per account. A combined submission can run five tests. Challenge actions have a separate budget at the same thresholds. Vercel supplies [x-vercel-forwarded-for](https://vercel.com/docs/headers/request-headers#x-vercel-forwarded-for). Keep Vercel system environment variables enabled. Outside Vercel, set `TRUSTED_IP_HEADER` only behind a proxy that replaces that header and prevents direct access. Otherwise guests share a fallback bucket.
+
 ### Local Windows database used for this workspace
 
 This workspace uses a private PostgreSQL 18 cluster in the ignored `.local-postgres` directory. It listens only on loopback. It does not install a service. After a restart, run these commands in PowerShell from the project root if the server is stopped.

@@ -1,3 +1,4 @@
+import { available } from "./tracks";
 import { and, eq } from "drizzle-orm";
 import { db } from "./db";
 import { progress, reviews, attempts } from "./schema";
@@ -20,16 +21,23 @@ export async function schedule(owner: Identity, language: Lang, topic: string, c
 }
 
 export async function getProgress(userId: string, language: Lang) {
-  const [topics, schedule] = await Promise.all([
+  const [topics, schedule, [bill]] = await Promise.all([
     db.select().from(progress).where(and(eq(progress.userId, userId), eq(progress.language, language))),
     db.select().from(reviews).where(and(eq(reviews.userId, userId), eq(reviews.language, language))),
+    db.select({ outcome: attempts.outcome }).from(attempts).where(and(
+      eq(attempts.actor, "account:" + userId), eq(attempts.language, language), eq(attempts.topic, "shop-bill"),
+    )),
   ]);
-  const unlocked = topics.filter(t => t.verified).length >= COMBINED.needs;
+  const verified = topics.filter(t => (t.verifiedAt || t.verified) && available(language, t.topic)).length;
+  const unlocked = verified >= COMBINED.needs;
   return {
     done: topics.filter(t => t.markedAt || t.verified).map(t => t.topic),
     review: Object.fromEntries(schedule.map(t => [t.topic, { box: t.box, due: t.due.getTime() }])),
     dueForReview: schedule.filter(t => t.due.getTime() <= Date.now()).map(t => t.topic),
-    combined: unlocked ? { unlocked, task: COMBINED.task } : { unlocked },
+    combined: {
+      unlocked, verified, needs: COMBINED.needs, completed: bill?.outcome === "solved",
+      gaveUp: bill?.outcome === "gave-up", task: unlocked ? COMBINED.task : undefined,
+    },
   };
 }
 
