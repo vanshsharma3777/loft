@@ -1,5 +1,5 @@
 
-import type { Topic } from "../content";
+import type { Topic } from "../../content";
 
 export const loops: Topic = {
   guide: {

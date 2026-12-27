@@ -1,25 +1,3 @@
-import { pythonOop } from "./content/python/oop";
-import { pythonConstructors } from "./content/python/constructors";
-import { pythonInheritance } from "./content/python/inheritance";
-import { pythonMethodOverriding } from "./content/python/method-overriding";
-import { pythonPolymorphism } from "./content/python/polymorphism";
-import { pythonModules } from "./content/python/modules";
-import { pythonExceptions } from "./content/python/exceptions";
-import { pythonGenerators } from "./content/python/generators";
-import { pythonDecorators } from "./content/python/decorators";
-import { pythonThreads } from "./content/python/threads";
-import { javaConstructors } from "./content/java/constructors";
-import { javaEncapsulation } from "./content/java/encapsulation";
-import { javaStatic } from "./content/java/static";
-import { javaMethodOverloading } from "./content/java/method-overloading";
-import { javaInheritance } from "./content/java/inheritance";
-import { javaMethodOverriding } from "./content/java/method-overriding";
-import { javaPolymorphism } from "./content/java/polymorphism";
-import { javaAbstraction } from "./content/java/abstraction";
-import { javaInterfaces } from "./content/java/interfaces";
-import { javaExceptions } from "./content/java/exceptions";
-import { javaThreads } from "./content/java/threads";
-import { concurrency as pythonConcurrency } from "./content/python/concurrency";
 import { functions } from "./content/common/functions";
 import { listsDictionaries } from "./content/common/lists-and-dictionaries";
 import { switchCase } from "./content/common/switch";
@@ -52,29 +30,8 @@ export interface Topic {
   expected: string;
 }
 
-export const lessonSources: Topic[] = [variables, loops, recursion, pythonConcurrency, concurrency, borrowing, oop, conditions,
+export const lessonSources: Topic[] = [variables, loops, recursion, concurrency, borrowing, oop, conditions,
   functions, listsDictionaries, match, switchCase, structsInterfaces, structsTraits,
-  javaConstructors,
-  javaEncapsulation,
-  javaStatic,
-  javaMethodOverloading,
-  javaInheritance,
-  javaMethodOverriding,
-  javaPolymorphism,
-  javaAbstraction,
-  javaInterfaces,
-  javaExceptions,
-  javaThreads,
-  pythonOop,
-  pythonConstructors,
-  pythonInheritance,
-  pythonMethodOverriding,
-  pythonPolymorphism,
-  pythonModules,
-  pythonExceptions,
-  pythonGenerators,
-  pythonDecorators,
-  pythonThreads,
 ];
 
 // Preserve the topic order and combined code used by comparison and old shares.
