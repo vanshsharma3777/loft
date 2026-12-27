@@ -38,10 +38,10 @@ export function grade(key: Key, passed: boolean) {
     }).where(match(key)).returning();
     if (key.userId) {
       const { userId, language, topic } = key;
-      await tx.insert(progress).values({ userId, language, topic, verified: true })
+      await tx.insert(progress).values({ userId, language, topic, verified: true, verifiedAt: new Date() })
         .onConflictDoUpdate({
           target: [progress.userId, progress.language, progress.topic],
-          set: { verified: true },
+          set: { verified: true, verifiedAt: new Date() },
         });
     }
     return { attempt: visible(row) };

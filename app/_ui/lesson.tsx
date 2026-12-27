@@ -14,6 +14,7 @@ import Editor from "./editor";
 import { visualizerFor } from "@/lib/visualizers";
 import Player from "./player";
 import { info } from "./catalog";
+import MarkButton from "./mark";
 import Link from "next/link";
 import Challenge from "./challenge";
 import Code from "./code";
@@ -49,7 +50,7 @@ type Props = { lesson: Lesson; lang: Lang };
 function LessonView({ lesson, lang }: Props) {
   const { id, title, code, guide } = lesson;
   const lines = code[lang];
-  const [level, time] = info[id];
+  const [level] = info[id];
   const [line, choose] = useState(0);
   const visual = visualizerFor(id);
   const sections = [
@@ -133,7 +134,7 @@ function LessonView({ lesson, lang }: Props) {
   };
   return <>
     <div className="intro">
-      <div className="meta"><Jump to="/learn">{guide.category}</Jump> / <span>{level}</span> / {time} min</div>
+      <div className="meta"><Jump to="/learn">{guide.category}</Jump> / <span>{level}</span></div>
       <h1>{title}</h1>
       <p>{guide.description}</p>
       <div className="tags">{guide.tags.split(",").map(tag=><span key={tag}>{tag}</span>)}</div>
@@ -154,6 +155,7 @@ function LessonView({ lesson, lang }: Props) {
         {sections.map(([key,label],i)=><section className="chapter" id={key} tabIndex={-1} key={key}>
           <h2><span>{number(i)}</span>{label}</h2>{content[key]}
         </section>)}
+        <MarkButton topic={id} lang={lang} />
         <footer><Jump to="/learn">← All topics</Jump><Jump to="/progress">Progress →</Jump></footer>
       </article>
     </div>

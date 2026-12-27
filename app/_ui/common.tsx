@@ -2,11 +2,13 @@
 import { Account } from "./account";
 import Link from "next/link";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { languages, names, Missing, type Lang } from "./api";
+export const PreferredLang = createContext<Lang>("python");
 export function useLang() {
+  const saved = useContext(PreferredLang);
   const lang = useSearchParams().get("lang") as Lang;
-  return languages.includes(lang) ? lang : "python";
+  return languages.includes(lang) ? lang : saved;
 }
 export function Jump({
   to,
@@ -70,9 +72,16 @@ export function Shell({ children }: { children: ReactNode }) {
             <select
               aria-label="Language"
               value={lang}
-              onChange={(e) =>
-                router.push(path + "?lang=" + e.target.value + location.hash, { scroll: false })
-              }
+              onChange={async (e) => {
+                const next = e.target.value;
+                await fetch("/api/preference", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ language: next }),
+                }).catch(() => {});
+                router.push(path + "?lang=" + next + location.hash, { scroll: false });
+                router.refresh();
+              }}
             >
               {languages.map((l) => (
                 <option key={l} value={l}>

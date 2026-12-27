@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "./db";
 import { progress, reviews, attempts } from "./schema";
+import { recordDay } from "./activity";
 import type { Identity } from "./identity";
 import { COMBINED, type Lang } from "./content";
 
@@ -25,9 +26,17 @@ export async function getProgress(userId: string, language: Lang) {
   ]);
   const unlocked = topics.filter(t => t.verified).length >= COMBINED.needs;
   return {
-    done: topics.map(t => t.topic),
+    done: topics.filter(t => t.markedAt || t.verified).map(t => t.topic),
     review: Object.fromEntries(schedule.map(t => [t.topic, { box: t.box, due: t.due.getTime() }])),
     dueForReview: schedule.filter(t => t.due.getTime() <= Date.now()).map(t => t.topic),
     combined: unlocked ? { unlocked, task: COMBINED.task } : { unlocked },
   };
+}
+
+// Unmarking clears only the manual mark. A verified topic stays verified.
+export async function setMark(userId: string, language: Lang, topic: string, done: boolean, zone: string) {
+  const markedAt = done ? new Date() : null;
+  await db.insert(progress).values({ userId, language, topic, markedAt })
+    .onConflictDoUpdate({ target: [progress.userId, progress.language, progress.topic], set: { markedAt } });
+  if (done) await recordDay(db, userId, zone);
 }

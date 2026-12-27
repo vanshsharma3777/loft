@@ -1,0 +1,48 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { authClient, SignIn } from "./account";
+import type { Lang } from "./api";
+
+export default function MarkButton({ topic, lang, initial }: { topic: string; lang: Lang; initial?: boolean }) {
+  const { data } = authClient.useSession();
+  const userId = data?.user.id;
+  const [done, setDone] = useState(initial ?? false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (initial !== undefined || !userId) return;
+    fetch("/api/progress?lang=" + lang)
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(p => setDone(p.done.includes(topic)))
+      .catch(() => setError(true));
+  }, [initial, userId, lang, topic]);
+
+  async function toggle() {
+    if (!userId) return dialog.current?.showModal();
+    const next = !done;
+    setDone(next); setBusy(true); setError(false);
+    try {
+      const res = await fetch("/api/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-time-zone": Intl.DateTimeFormat().resolvedOptions().timeZone },
+        body: JSON.stringify({ language: lang, topic, done: next }),
+      });
+      if (!res.ok) throw new Error();
+    } catch { setDone(!next); setError(true); }
+    setBusy(false);
+  }
+
+  return <div className="mark">
+    <button type="button" role="checkbox" aria-checked={done} disabled={busy} onClick={toggle}>
+      <span aria-hidden>{done ? "✓" : ""}</span>{done ? "Done" : "Mark as done"}
+    </button>
+    {error && <small role="alert" className="error">Could not save. Try again.</small>}
+    <dialog ref={dialog}>
+      <p>Sign in to save your progress.</p>
+      <SignIn />
+      <button type="button" onClick={() => dialog.current?.close()}>Not now</button>
+    </dialog>
+  </div>;
+}

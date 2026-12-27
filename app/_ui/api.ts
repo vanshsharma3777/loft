@@ -53,6 +53,8 @@ async function request<T>(path: string, data?: object): Promise<T> {
 export const api = {
   topics: () =>
     request<{ id: string; title: string; languages: Lang[] }[]>("lessons"),
+  track: (language: Lang) =>
+    request<{ id: string; title: string; available: boolean }[]>("lessons?lang=" + language),
   lesson: (id: string) => request<Lesson>("lessons/" + encodeURIComponent(id)),
   progress: (language: Lang) => request<Progress>("progress?lang=" + language),
   predict: (topic: string, language: Lang, answer: string) =>
@@ -84,4 +86,3 @@ export const outcomeText: Record<Attempt["outcome"], string> = {
   "gave-up": "You gave up. This attempt did not earn completion.",
   exhausted: "You used all three chances. This attempt did not earn completion.",
 };
-

@@ -1006,3 +1006,218 @@ main:has(.compare) > small { color: var(--yellow) }
   .switch select { min-width: 0; padding-inline: 6px; font-size: 12px }
   .brand { gap: 5px; font-size: 16px }
 }
+
+.topicCard { display: flex; flex-direction: column; gap: 8px; }
+.topicCard > .topic { flex: 1; }
+.soon { opacity: .55; }
+.mark button[aria-checked] { display: inline-flex; align-items: center; gap: 8px; }
+.mark button span { width: 20px; height: 20px; border: 2px solid currentColor; border-radius: 50%; line-height: 16px; text-align: center; }
+.mark button[aria-checked="true"] { color: var(--green); border-color: var(--green); }
+.mark dialog { margin: auto; padding: 24px; background: #121215; color: #fff; border: 1px solid var(--primary); }
+.mark dialog::backdrop { background: rgb(0 0 0 / .75); }
+.dash { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; margin-top: 32px; }
+.ring { width: 180px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; margin-bottom: 24px; position: relative; isolation: isolate; font-size: 2rem; }
+.ring::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: #09090b; z-index: -1; }
+.week { display: flex; gap: 8px; }
+.week span { width: 24px; height: 24px; border: 1px solid #444; }
+.week span.on { background: var(--yellow); }
+.path { list-style: none; padding: 0; margin: 0; }
+.path li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-left: 3px solid #333; }
+.path li.on { border-color: var(--green); }
+
+/* Mark as done sits in the card corner, outside the card link. */
+.topicCard { position: relative; }
+.topicCard > .mark { position: absolute; top: 21px; right: 24px; }
+.topicCard > .mark button { font-size: 11px; padding: 4px 8px; min-height: 0; gap: 6px; }
+.topicCard > .mark button span { width: 12px; height: 12px; border-width: 1px; line-height: 10px; font-size: 9px; }
+
+/* Home page motion. Off for people who ask for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * { animation: rise .7s ease-out both; }
+  .hero > :nth-child(2) { animation-delay: .12s; }
+  .hero > :nth-child(3) { animation-delay: .24s; }
+  .hero h1 span { background: linear-gradient(90deg, var(--primary), var(--green), var(--yellow), var(--primary)) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
+  .loop > a { transition: transform .2s, border-color .2s; animation: step 7.5s infinite; }
+  .loop > a:nth-child(2) { animation-delay: 1.5s; }
+  .loop > a:nth-child(3) { animation-delay: 3s; }
+  .loop > a:nth-child(4) { animation-delay: 4.5s; }
+  .loop > a:nth-child(5) { animation-delay: 6s; }
+  .loop > a:hover, .topicCard:hover { transform: translateY(-6px); }
+  .topicCard { transition: transform .2s; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes shine { to { background-position: -300% 0; } }
+@keyframes step { 0%, 20%, 100% { box-shadow: inset 0 0 0 transparent; } 8% { box-shadow: inset 0 -4px 0 var(--primary); } }
+/* Glass dropdowns: header language switch and level filter */
+@supports (appearance: base-select) {
+  .switch select,
+  .filters select,
+  .switch select::picker(select),
+  .filters select::picker(select) {
+    appearance: base-select;
+  }
+
+  .switch select,
+  .filters select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 150px;
+    padding: 10px 16px;
+    color: #fff;
+    cursor: pointer;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 14px;
+    background: linear-gradient(135deg,
+      rgb(255 255 255 / 0.12),
+      rgb(0 213 245 / 0.06) 50%,
+      rgb(255 255 255 / 0.03));
+    backdrop-filter: blur(18px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      inset 0 -8px 16px rgb(0 213 245 / 0.07),
+      0 8px 24px rgb(0 0 0 / 0.4);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .switch select:hover,
+  .filters select:hover,
+  .switch select:open,
+  .filters select:open {
+    border-color: rgb(0 213 245 / 0.6);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 0 24px rgb(0 213 245 / 0.25);
+  }
+
+  .switch select::picker-icon,
+  .filters select::picker-icon {
+    color: var(--primary);
+    transition: rotate 0.25s;
+  }
+
+  .switch select:open::picker-icon,
+  .filters select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .switch select::picker(select),
+  .filters select::picker(select) {
+    min-width: anchor-size(width);
+    margin-top: 8px;
+    padding: 6px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 18px;
+    background: linear-gradient(160deg,
+      rgb(45 55 65 / 0.65),
+      rgb(12 14 18 / 0.75));
+    backdrop-filter: blur(24px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 20px 48px rgb(0 0 0 / 0.55);
+    opacity: 0;
+    translate: 0 -8px;
+    transition: opacity 0.2s, translate 0.2s,
+      display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+  }
+
+  .switch select:open::picker(select),
+  .filters select:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .switch select:open::picker(select),
+    .filters select:open::picker(select) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+
+  .switch select option,
+  .filters select option {
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: #e8e8ee;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .switch select option::checkmark,
+  .filters select option::checkmark {
+    display: none;
+  }
+
+  .switch select option:hover,
+  .switch select option:focus-visible,
+  .filters select option:hover,
+  .filters select option:focus-visible {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .switch select option:checked,
+  .filters select option:checked {
+    color: var(--primary);
+    background: linear-gradient(135deg,
+      rgb(0 213 245 / 0.25),
+      rgb(0 224 138 / 0.12));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+  }
+}
+/* Glass search bar */
+.filters input[type="search"] {
+  padding: 12px 18px;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 14px;
+  background: linear-gradient(135deg,
+    rgb(255 255 255 / 0.1),
+    rgb(0 213 245 / 0.05) 50%,
+    rgb(255 255 255 / 0.03));
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 8px 24px rgb(0 0 0 / 0.4);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filters input[type="search"]:hover,
+.filters input[type="search"]:focus-visible {
+  border-color: rgb(0 213 245 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 0 24px rgb(0 213 245 / 0.25);
+}
+
+/* Glass topic cards */
+.topicCard > .topic {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(0 213 245 / 0.14), transparent 60%),
+    radial-gradient(100% 80% at 100% 100%, rgb(0 224 138 / 0.09), transparent 60%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 16px 36px rgb(0 0 0 / 0.4);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.topicCard:hover > a.topic,
+.topicCard > a.topic:focus-visible {
+  border-color: rgb(0 213 245 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 20px 44px rgb(0 0 0 / 0.5),
+    0 0 30px rgb(0 213 245 / 0.18);
+}
+
+.topicCard > .mark button {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+}

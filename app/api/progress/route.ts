@@ -1,6 +1,8 @@
-import { fail } from "@/lib/api";
+import { body, fail } from "@/lib/api";
 import { currentUser } from "@/lib/identity";
-import { getProgress } from "@/lib/store";
+import { available } from "@/lib/tracks";
+import { zoneFor } from "@/lib/activity";
+import { getProgress, setMark } from "@/lib/store";
 import { LANGS } from "@/lib/content";
 import { z } from "zod";
 
@@ -12,4 +14,14 @@ export async function GET(req: Request) {
   return Response.json(await getProgress(user.id, language.data), {
     headers: { "Cache-Control": "private, no-store" },
   });
+}
+
+export async function POST(req: Request) {
+  if (!req.headers.get("content-type")?.startsWith("application/json")) return fail("Expected JSON");
+  const user = await currentUser();
+  if (!user) return fail("Sign in to save your progress.", 401);
+  const input = await body(req, z.object({ language: z.enum(LANGS), topic: z.string(), done: z.boolean() }));
+  if (!input || !available(input.language, input.topic)) return fail("Unknown topic");
+  await setMark(user.id, input.language, input.topic, input.done, zoneFor(req));
+  return Response.json(input);
 }
