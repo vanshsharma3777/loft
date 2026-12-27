@@ -1,16 +1,42 @@
-import Link from "next/link";
-import {languages,names,TOPICS} from "../lib/content";
-import Legacy from "./Legacy";
-const icons=[
-["     # # ","    # #  ","     # # ","  #######  ","  #     ###","  #     # #","  #     ###","   ##### "," #########"],
-[" ##     ## ","#  #####  #"," ######### "," ##  ##  # "," ## # # ## "," ###   ### "," ## # # ## "," ######### ","  ##   ##  "],
-["   #####   ","   # ###   ","      ##   "," ####### ##","###     ###","## ####### ","   ##      ","   ### #   ","   #####   "],
-[" # #   # # "," ###   ### ","  # ### #  "," ######### ","### ### ###","# ####### #","  #######  "," ## # # ## "," #  # #  # "]
-];
-export default function Home(){return <><Legacy/><header><nav><strong><b>❯_</b> LearnStack</strong><span className="grow"/><label>01 / LANGUAGES</label></nav></header>
-<main className="home"><label>● &nbsp; INTERACTIVE CODE LAB</label><h1>Pick a language<span>.</span></h1><p>Read the code. Run a block. Watch each step.</p>
-<div className="cards">{languages.map((l,i)=><Link key={l} href={'/'+l}>
-<div>0{i+1} <span>↗</span></div>
-<svg viewBox="0 0 11 9" aria-hidden>{icons[i].map((r,y)=>r.split('').map((c,x)=>c==='#'?<rect fill="currentColor" key={x} x={x} y={y} width="1.02" height="1.02"/>:null))}</svg>
-<h2>{names[l]}</h2>{TOPICS.filter(t=>t.code[l]).length} topics</Link>)}</div>
-</main></>}
+import Demo from "./_ui/demo";
+import Catalog from "./_ui/catalog";
+import { Jump } from "./_ui/common";
+
+export default function Home() {
+  return (
+    <>
+      <section className="hero">
+        <small className="badge">Interactive programming lessons</small>
+        <h1>
+          Don’t just read code.
+          <br />
+          <span>Watch it run.</span>
+        </h1>
+        <p>
+          Learn Python, Go, Rust and Java in plain English. Change a number and
+          see what happens.
+        </p>
+      </section>
+      <Demo />
+      <section className="band">
+        <small>How it works</small>
+        <h2>Five steps to learn a new idea.</h2>
+        <div className="loop">
+          {["Problem", "Predict", "Watch", "Change", "Fix"].map((label, i) => (
+            <Jump
+              key={label}
+              to={
+                "/learn/recursion/" +
+                ["understand", "predict", "visualize", "practice", "fix"][i]
+              }
+            >
+              <small>0{i + 1}</small>
+              {label} ↗
+            </Jump>
+          ))}
+        </div>
+      </section>
+      <Catalog compact />
+    </>
+  );
+}

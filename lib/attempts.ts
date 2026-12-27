@@ -1,0 +1,62 @@
+import { randomUUID } from "node:crypto";
+import { and, eq } from "drizzle-orm";
+import { db } from "./db";
+import { attempts, progress } from "./schema";
+import type { Identity } from "./identity";
+import type { Attempt } from "./store";
+import type { Lang } from "./content";
+
+type Key = Identity & { topic: string; language: Lang };
+type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+function match(key: Key) {
+  return and(eq(attempts.actor, key.actor), eq(attempts.language, key.language), eq(attempts.topic, key.topic));
+}
+async function lock(tx: Transaction, key: Key) {
+  await tx.insert(attempts).values(key).onConflictDoNothing();
+  const [row] = await tx.select().from(attempts).where(match(key)).for("update");
+  return row;
+}
+function visible({ left, outcome }: Attempt): Attempt {
+  return { left, outcome };
+}
+export async function status(key: Key): Promise<Attempt> {
+  const [row] = await db.select().from(attempts).where(match(key));
+  return row ? visible(row) : { left: 3, outcome: "open" };
+}
+
+export function grade(key: Key, passed: boolean) {
+  return db.transaction(async tx => {
+    const current = await lock(tx, key);
+    if (current.outcome !== "open") return null;
+    if (!passed) {
+      const receipt = current.pending ?? randomUUID();
+      await tx.update(attempts).set({ pending: receipt }).where(match(key));
+      return { receipt, attempt: visible(current) };
+    }
+    const [row] = await tx.update(attempts).set({
+      left: current.left - 1, pending: null, outcome: "solved",
+    }).where(match(key)).returning();
+    if (key.userId) {
+      const { userId, language, topic } = key;
+      await tx.insert(progress).values({ userId, language, topic, verified: true })
+        .onConflictDoUpdate({
+          target: [progress.userId, progress.language, progress.topic],
+          set: { verified: true },
+        });
+    }
+    return { attempt: visible(row) };
+  });
+}
+
+// Spend a failed check only when the browser acknowledges its receipt.
+export function finish(key: Key, receipt?: string) {
+  return db.transaction(async tx => {
+    const current = await lock(tx, key);
+    if (current.outcome !== "open" || (receipt && receipt !== current.pending)) return visible(current);
+    const left = receipt ? current.left - 1 : current.left;
+    const [row] = await tx.update(attempts).set({
+      left, pending: null, outcome: !receipt ? "gave-up" : left === 0 ? "exhausted" : "open",
+    }).where(match(key)).returning();
+    return visible(row);
+  });
+}

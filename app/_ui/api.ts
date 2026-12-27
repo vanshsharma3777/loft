@@ -1,0 +1,87 @@
+import type { Lang, Topic } from "@/lib/content";
+export type { Lang };
+export const names = { python: "Python", go: "Go", rust: "Rust", java: "Java" };
+export const languages = Object.keys(names) as Lang[];
+export type Lesson = Omit<Topic, "predict" | "expected"> & {
+  predict: { question: string };
+};
+export const isBaseCase = (line: string) => /\bif\s*\(?n\s*<=\s*1/.test(line);
+export type Lines = [string, string][];
+export type Frame = { action: string; state: string[] };
+export type Attempt = import("@/lib/store").Attempt;
+export type Challenge = { goal: string; broken: string; displayOutput: string; attempt: Attempt };
+type Solution = { locked: true } | {
+  locked: false; attempt: Attempt; goal: string; broken: string; fixed: string;
+  meaning: string; cause: string; steps: string[]; avoid: string;
+};
+export type Result = {
+  receipt?: string;
+  attempt?: Attempt;
+  ok: boolean;
+  stdout: string;
+  stderr: string;
+  line: number | null;
+  hint: string | null;
+  passed?: boolean;
+};
+type Source = { language: Lang; code: string };
+type Progress = {
+  done: string[];
+  dueForReview: string[];
+  combined: { unlocked: boolean; task?: string };
+};
+
+export class Missing extends Error {}
+async function request<T>(path: string, data?: object): Promise<T> {
+  const r = await fetch(
+    "/api/" + path,
+    data
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        }
+      : {},
+  );
+  if (r.status === 404) throw new Missing();
+  if (r.status === 502)
+    throw Error("The code runner is unavailable (502). Try again shortly.");
+  const value = await r.json();
+  if (!r.ok) throw Error(value.error || "Request failed. Try again.");
+  return value as T;
+}
+export const api = {
+  topics: () =>
+    request<{ id: string; title: string; languages: Lang[] }[]>("lessons"),
+  lesson: (id: string) => request<Lesson>("lessons/" + encodeURIComponent(id)),
+  progress: (language: Lang) => request<Progress>("progress?lang=" + language),
+  predict: (topic: string, language: Lang, answer: string) =>
+    request<{ correct: boolean }>("predict", {
+      topic,
+      answer,
+      language,
+    }),
+  visualize: (n: number) =>
+    request<{ frames: Frame[] }>("visualize", { kind: "recursion", n }),
+  challenge: (topic: string, language: Lang) =>
+    request<Challenge>("challenge", { topic, language, action: "open" }),
+  solution: (topic: string, language: Lang) =>
+    request<Solution>("challenge", { topic, language, action: "solution" }),
+  finish: (topic: string, language: Lang, receipt?: string) =>
+    request<Attempt>("challenge", {
+      topic, language, receipt, action: receipt ? "confirm" : "give-up",
+    }),
+  run: (source: Source, topic?: string) => request<Result>("run", { ...source, topic }),
+  submit: (topic: string, source: Source) =>
+    request<Result>("submit", { ...source, topic }),
+  share: (source: Source) => request<{ id: string }>("share", source),
+  shared: (id: string) => request<Source>("share/" + encodeURIComponent(id)),
+};
+
+export const outcomeText: Record<Attempt["outcome"], string> = {
+  open: "",
+  solved: "You solved it!",
+  "gave-up": "You gave up. This attempt did not earn completion.",
+  exhausted: "You used all three chances. This attempt did not earn completion.",
+};
+

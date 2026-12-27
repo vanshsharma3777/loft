@@ -1,17 +1,15 @@
-import { fail } from "../../../lib/api";
-import { COMBINED } from "../../../lib/content";
-import { read } from "../../../lib/store";
+import { fail } from "@/lib/api";
+import { currentUser } from "@/lib/identity";
+import { getProgress } from "@/lib/store";
+import { LANGS } from "@/lib/content";
+import { z } from "zod";
 
 export async function GET(req: Request) {
-  const id = new URL(req.url).searchParams.get("userId");
-  if (!id) return fail("userId required");
-  const u = (await read()).users[id] ?? { done: [], review: {} };
-  const unlocked = u.done.length >= COMBINED.needs;
-  return Response.json({
-    done: u.done, review: u.review,
-    dueForReview: Object.entries(u.review).filter(([, r]) => r.due <= Date.now()).map(([t]) => t),
-    combined: unlocked ? { unlocked, task: COMBINED.task } : { unlocked },
+  const user = await currentUser();
+  if (!user) return fail("Sign in to see your progress.", 401);
+  const language = z.enum(LANGS).safeParse(new URL(req.url).searchParams.get("lang") ?? "python");
+  if (!language.success) return fail("Unknown language");
+  return Response.json(await getProgress(user.id, language.data), {
+    headers: { "Cache-Control": "private, no-store" },
   });
 }
-
-

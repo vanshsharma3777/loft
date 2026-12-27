@@ -1,15 +1,17 @@
 import { z } from "zod";
-import { schedule, update } from "../../../lib/store";
-import { body, fail } from "../../../lib/api";
-import { findTopic } from "../../../lib/content";
+import { schedule } from "@/lib/store";
+import { identity } from "@/lib/identity";
+import { body, fail } from "@/lib/api";
+import { findTopic, LANGS } from "@/lib/content";
 
-const S = z.object({ userId: z.uuid(), topic: z.string(), answer: z.string().max(200) });
+const schema = z.object({
+  topic: z.string(), language: z.enum(LANGS).default("python"), answer: z.string().max(200),
+});
 export async function POST(req: Request) {
-  const b = await body(req, S);
+  const b = await body(req, schema);
   const t = b && findTopic(b.topic);
   if (!b || !t) return fail("Invalid request");
   const correct = b.answer.trim() === t.predict.answer;
-  await update((db) => schedule(db, b.userId, t.id, correct));
+  await schedule(await identity(), b.language, b.topic, correct);
   return Response.json({ correct });
 }
-

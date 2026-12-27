@@ -1,0 +1,269 @@
+"use client";
+import { useParams, useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import {
+  api,
+  type Lesson,
+  type Lines,
+  languages,
+  names,
+  type Lang,
+} from "./api";
+import { Load, Jump, useLang } from "./common";
+import Editor from "./editor";
+import { visualizerFor } from "@/lib/visualizers";
+import Player from "./player";
+import { info } from "./catalog";
+import Link from "next/link";
+import Challenge from "./challenge";
+import Code from "./code";
+
+export const differences = {
+  python: "Python uses spaces to show which lines belong together.",
+  go: "Go writes int after n to say it takes a whole number.",
+  rust: "Rust sends back the last value without writing return.",
+  java: "Java puts fact inside Main. A class is a group of related code.",
+};
+export default function LessonPage({ compare = false }: { compare?: boolean }) {
+  const { topic } = useParams<{ topic: string }>();
+  const lang = useLang();
+  const load = useCallback(() => api.lesson(topic), [topic]);
+  return (
+    <Load key={topic} load={load}>
+      {(lesson) =>
+        compare ? (
+          <Compare key={lang} lesson={lesson} lang={lang} />
+        ) : (
+          <LessonView
+            key={lang}
+            lesson={lesson}
+            lang={lang}
+
+          />
+        )
+      }
+    </Load>
+  );
+}
+type Props = { lesson: Lesson; lang: Lang };
+function LessonView({ lesson, lang }: Props) {
+  const { id, title, code, guide } = lesson;
+  const lines = code[lang];
+  const [level, time] = info[id];
+  const [line, choose] = useState(0);
+  const visual = visualizerFor(id);
+  const sections = [
+    ["overview", "Overview"], ["why", "Why it exists"], ["how", "How it works"],
+    ["predict", "Predict"], ...(visual ? [["visualize", "Visualizer"]] : []),
+    ["understand", "Code line by line"], ["practice", "Practice"],
+    ["fix", "Fix it"], ["mistakes", "Common mistakes"], ["uses", "Where it is used"],
+  ];
+  const [active, setActive] = useState("overview");
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>(".chapter"));
+    function update() {
+      const bar = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+      const menu = document.querySelector(".contents select")?.getBoundingClientRect();
+      const top = Math.max(bar, menu?.height && menu.top < bar + 20 ? menu.bottom + 10 : 0);
+      const bottom = window.innerHeight;
+      const visible = nodes.map(node => {
+        const rect = node.getBoundingClientRect();
+        return { id: node.id, start: rect.top, height: Math.max(0, Math.min(bottom, rect.bottom) - Math.max(top, rect.top)) };
+      });
+      const anchor = visible.find(v => "#" + v.id === location.hash && v.height > 0 &&
+        (Math.abs(v.start - top) < 55 || (v.start >= top && window.scrollY + bottom >= document.documentElement.scrollHeight - 2)));
+      const largest = visible.sort((a,b) => b.height - a.height)[0];
+      const end = window.scrollY + bottom >= document.documentElement.scrollHeight - 2;
+      setActive(anchor?.id ?? (end ? nodes.at(-1)?.id : largest?.height ? largest.id : undefined) ?? "overview");
+    }
+    const hash = location.hash.slice(1);
+    // Practice and the player can finish loading after a deep link is opened.
+    // Follow the target through those size changes until the reader takes over.
+    let target = nodes.find(node => node.id === hash);
+    function release() { target = undefined; }
+    function align() {
+      if (target && location.hash === "#" + hash) {
+        target.scrollIntoView({ block: "start" });
+        if (!nodes.some(node => node.querySelector('.loadingData'))) release();
+      }
+      update();
+    }
+    const gestures = ["wheel", "touchstart", "pointerdown", "keydown"];
+    gestures.forEach(event => window.addEventListener(event, release, { passive: true }));
+    const observer = new ResizeObserver(align);
+    nodes.forEach(node => observer.observe(node));
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("hashchange", update);
+    return () => {
+      gestures.forEach(event => window.removeEventListener(event, release));
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("hashchange", update);
+    };
+  }, [id, lang]);
+  if (!lines?.length) return <><h1>{title}</h1><p>For the full lesson, choose a language below. You can still try the {names[lang]} challenge here.</p>
+    <div className="controls">{languages.filter(l => code[l]).map(l =>
+      <Link className="primary" key={l} href={"/learn/"+id+"?lang="+l}>{names[l]}</Link>)}</div><section id="fix" className="chapter"><h2>Fix it</h2><Challenge topic={id} language={lang}/></section></>;
+  const full = lines.map(([s]) => s).join("\n");
+  const content: Record<string, React.ReactNode> = {
+    overview: <>
+      <p>{guide.overview}</p>
+      <div className="rule"><small>Key rule</small>{guide.rule}</div>
+      <div className="choices"><div><h3>When to use</h3><p>{guide.use}</p></div>
+        <div><h3>When not to use</h3><p>{guide.avoid}</p></div></div>
+    </>,
+    why: <p>{guide.why}</p>,
+    how: <p>{guide.how}</p>,
+    predict: <Predict lesson={lesson} lines={lines}/>,
+    visualize: visual && <Player lines={lines} topic={id}/>,
+    understand: <>
+      <p>Choose a line to see what it does.</p>
+      <div className="split"><Code lines={lines} active={line} choose={choose}/>
+        <aside aria-live="polite"><small>Line {line+1} / {names[lang]}</small>{lines[line][1]}</aside></div>
+      {lang !== "python" && lesson.bridge && <><h3>Coming from Python?</h3><p>{lesson.bridge}</p></>}
+      <Jump to={"/compare/"+id}>Compare languages →</Jump>
+    </>,
+    practice: <Editor topic={id} language={lang} initial={full}/>,
+    fix: <Challenge topic={id} language={lang}/>,
+    mistakes: <p>{guide.mistakes}</p>,
+    uses: <p>{guide.uses}</p>,
+  };
+  return <>
+    <div className="intro">
+      <div className="meta"><Jump to="/learn">{guide.category}</Jump> / <span>{level}</span> / {time} min</div>
+      <h1>{title}</h1>
+      <p>{guide.description}</p>
+      <div className="tags">{guide.tags.split(",").map(tag=><span key={tag}>{tag}</span>)}</div>
+    </div>
+    <div className="reader">
+      <div className="contents" role="navigation" aria-label="Lesson sections">
+        <small>On this page</small>
+        <select aria-label="Jump to section" value={active} onChange={e=>{
+          location.hash=e.target.value;
+          document.getElementById(e.target.value)?.focus();
+        }}>
+          {sections.map(([key,label],i)=><option key={key} value={key}>{number(i)} / {label}</option>)}
+        </select>
+        {sections.map(([key,label],i)=><a href={"#"+key} key={key} aria-current={active===key?"location":undefined}>
+          <span>{number(i)}</span>{label}</a>)}
+      </div>
+      <article>
+        {sections.map(([key,label],i)=><section className="chapter" id={key} tabIndex={-1} key={key}>
+          <h2><span>{number(i)}</span>{label}</h2>{content[key]}
+        </section>)}
+        <footer><Jump to="/learn">← All topics</Jump><Jump to="/progress">Progress →</Jump></footer>
+      </article>
+    </div>
+  </>;
+}
+function number(index: number) {
+  return String(index + 1).padStart(2,"0");
+}
+export function Predict({ lesson, lines }: { lesson: Lesson; lines: Lines }) {
+  const lang = useLang();
+  const [answer, set] = useState(""),
+    [message, show] = useState(""),
+    [busy, wait] = useState(false);
+  return (
+    <div className="split">
+      <Code lines={lines} />
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          wait(true);
+          try {
+            show(
+              (await api.predict(lesson.id, lang, answer)).correct
+                ? "Correct!"
+                : "Not quite.",
+            );
+          } catch (err) {
+            show(String(err));
+          } finally {
+            wait(false);
+          }
+        }}
+      >
+        <label>
+          {lesson.predict.question}
+          <input
+            readOnly={busy}
+            required
+            maxLength={200}
+            value={answer}
+            onChange={(e) => {
+              set(e.target.value);
+              show("");
+            }}
+          />
+        </label>
+        <button className="primary" disabled={busy || !answer.trim()}>
+          {busy ? "Checking…" : "Check answer"}
+        </button>
+        <p role="status" className={message === "Correct!" ? "success" : message ? "error" : ""}>{message}</p>
+        {message === "Not quite." && (
+          <div className="controls">
+            {visualizerFor(lesson.id) ? <Jump to={"/learn/" + lesson.id + "#visualize"}>Watch it run</Jump> : <a href="#understand">Review the code</a>}
+            <button
+              type="button"
+              onClick={(e) => {
+                show("");
+                set("");
+                e.currentTarget.form?.querySelector("input")?.focus();
+              }}
+            >
+              Try again
+            </button>
+          </div>
+        )}
+      </form>
+    </div>
+  );
+}
+function Compare({ lesson, lang }: Props) {
+  const available = languages.filter((l) => lesson.code[l]?.length);
+  const router = useRouter();
+  const tab = available.includes(lang) ? lang : available[0];
+  return (
+    <>
+      <small>Compare</small>
+      <h1>
+        {lesson.title}
+        <span>.</span>
+      </h1>
+      {!available.length && <p>No code available.</p>}
+      <div className="tabs">
+        {available.map((l) => (
+          <button
+            key={l}
+            data-lang={l}
+            aria-pressed={tab === l}
+            onClick={() =>
+              router.replace("/compare/" + lesson.id + "?lang=" + l, {
+                scroll: false,
+              })
+            }
+          >
+            {names[l]}
+          </button>
+        ))}
+      </div>
+      <div className="compare">
+        {available.map((l) => (
+          <section key={l} className={tab === l ? "current" : ""} data-lang={l}>
+            <small>{names[l]}</small>
+            <Code lines={lesson.code[l]!} />
+            <p>
+              {lesson.id === "recursion"
+                ? differences[l]
+                : lesson.differences?.[l] ?? lesson.code[l]?.[0][1]}
+            </p>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}

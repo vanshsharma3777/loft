@@ -32,12 +32,12 @@ function Stack({ topic, active }: { topic: number; active: number }) {
     <svg viewBox="0 0 420 240" aria-label="Lesson diagram">
       <defs>
         <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r=".8" fill="#100d1a" opacity=".45" />
+          <circle cx="2" cy="2" r=".8" fill="var(--panel)" opacity=".45" />
         </pattern>
       </defs>
       <path
         d="M165 4V235 M58 50V184 M272 50V184"
-        stroke="#797488"
+        stroke="var(--muted)"
         strokeDasharray="4 5"
       />
       {[3, 2, 1, 0].map((i) => {
@@ -52,15 +52,15 @@ function Stack({ topic, active }: { topic: number; active: number }) {
           >
             <path
               d="M58 0v16l107 50 107-50V0"
-              fill={hot ? "#78af19" : "#5024ba"}
-              stroke="#090810"
+              fill={hot ? "var(--green)" : "var(--primary)"}
+              stroke="var(--panel)"
               strokeWidth="2"
             />
-            <path d="M165 50v16l107-50V0" fill={hot ? "#a5e32c" : "#7742ef"} />
+            <path d="M165 50v16l107-50V0" fill={hot ? "var(--green)" : "var(--primary)"} />
             <path
               d="M58 0l107-50 107 50-107 50Z"
-              fill={hot ? "#c2ff46" : "#9c76ff"}
-              stroke={hot ? "#e0ff95" : "#c5aeff"}
+              fill={hot ? "var(--green)" : "var(--primary)"}
+              stroke={hot ? "var(--green)" : "var(--primary)"}
               strokeWidth="1.5"
             />
             <path d="M58 0l107-50 107 50-107 50Z" fill="url(#dots)" />
@@ -71,7 +71,7 @@ function Stack({ topic, active }: { topic: number; active: number }) {
               x="326"
               y="5"
               fontSize="14"
-              fill={hot ? "#bcff43" : "#c1bace"}
+              fill={hot ? "var(--green)" : "var(--muted)"}
             >
               {labels[topic][i]}
             </text>
@@ -96,9 +96,7 @@ async function api(path: string, data?: object) {
   if (!r.ok) throw Error(value.error || "Request failed");
   return value;
 }
-function uid() {
-  return (localStorage.learnId ||= crypto.randomUUID());
-}
+
 function highlight(line: string) {
   return line
     .split(
@@ -112,12 +110,12 @@ function highlight(line: string) {
             i % 2 === 0
               ? ""
               : /^\d/.test(s)
-                ? "#ffab68"
+                ? "var(--yellow)"
                 : s.startsWith('"')
-                  ? "#bcf863"
+                  ? "var(--green)"
                   : line.includes(s + "(")
-                    ? "#78deff"
-                    : "#c295ff",
+                    ? "var(--primary)"
+                    : "var(--primary)",
         }}
       >
         {s}
@@ -167,11 +165,11 @@ export default function Lesson({lang,index}:{lang:Lang,index:number}) {
  catch(e){D(String(e))}finally{B(false)}
  }
   async function refresh() {
-    G(await api("progress?userId=" + uid()));
+    G(await api("progress?lang=" + lang));
   }
   useEffect(() => {
     const id = new URLSearchParams(location.search).get("share");
-    api("progress?userId=" + uid())
+    api("progress?lang=" + lang)
       .then(G)
       .catch(() => N("Could not load progress"));
     if (id && /^[a-f0-9]{12}$/.test(id))
@@ -223,7 +221,6 @@ export default function Lesson({lang,index}:{lang:Lang,index:number}) {
         }
       } else if (!mode) {
         const result = await api("predict", {
-          userId: uid(),
           topic: t.id,
           answer,
         });
@@ -241,7 +238,6 @@ export default function Lesson({lang,index}:{lang:Lang,index:number}) {
       } else {
         const r = await api(mode === 2 ? "run" : "submit", {
           ...source,
-          userId: uid(),
           topic: t.id,
         });
         N(

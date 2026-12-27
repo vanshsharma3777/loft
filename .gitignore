@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 .data.json
+
+!.env.example
+.env.local
+/.local-postgres/

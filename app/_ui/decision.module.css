@@ -1,0 +1,47 @@
+.diagram {
+  text-align: center;
+  min-width: 0;
+}
+.diagram input[type="range"] {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 12px auto 24px;
+  accent-color: var(--primary);
+}
+.test {
+  padding: 14px;
+  border: 1px solid var(--primary);
+}
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 32px;
+}
+.paths div {
+  position: relative;
+  border: 1px solid currentColor;
+  padding: 12px;
+  line-height: 1.7;
+}
+.paths div::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -33px;
+  height: 32px;
+  border-left: 2px dashed currentColor;
+}
+.paths [data-taken="true"] {
+  background: var(--primary);
+  color: #080808;
+  font-weight: bold;
+  border-color: var(--primary);
+}
+.paths [data-taken="true"]::before {
+  border-left: 4px solid var(--primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paths div { transition: background-color 160ms, color 160ms; }
+}
