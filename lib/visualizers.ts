@@ -114,7 +114,10 @@ const variables: Experiment = {
   },
 };
 
-const visualizers = { recursion: "recursion", loops, variables } as const;
+const visualizers = {
+  recursion: "recursion", loops, variables,
+  conditions: "flow", oop: "flow", concurrency: "flow", borrowing: "flow",
+} as const;
 export function visualizerFor(topic: string) {
   return Object.hasOwn(visualizers, topic) ? visualizers[topic as keyof typeof visualizers] : null;
 }

@@ -6,6 +6,7 @@ import { useLang } from "./common";
 import { names, api, type Lines, type Frame } from "./api";
 import { Load } from "./common";
 import Code from "./code";
+import FlowPlayer from "./visuals/flows";
 function RecursionPlayer({
   lines,
   home = false,
@@ -229,6 +230,7 @@ export default function Player({ lines, topic = "recursion", home = false }: {
 }) {
   const experiment = visualizerFor(topic);
   if (!experiment) return null;
+  if (experiment === "flow") return <FlowPlayer key={topic} topic={topic} lines={lines} Playback={Playback}/>;
   if (experiment === "recursion") return <RecursionPlayer lines={lines} home={home}/>;
   return <ValuePlayer key={topic} lines={lines} experiment={experiment}/>;
 }
