@@ -1,5 +1,7 @@
 "use client";
 import { useState, type ComponentType, type ReactNode } from "react";
+import { generators, decorators } from "./python";
+import { staticMembers, polymorphism, threads } from "./java";
 import { cases, functions } from "./calls-and-cases";
 import type { Lang, Lines } from "../api";
 import Tabs from "../components/tabs";
@@ -40,19 +42,20 @@ const conditions: Flow = {
 
 const oop: Flow = {
   input: { label: "Deposit", min: -20, max: 100, initial: 50 },
-  guide: "An object keeps its data and rules together. Only its methods change the balance.",
+  guide: "An object keeps its data and rules together. In this example, deposits go through a method that checks the amount.",
   lines: (lines, n) => lines.map(([s, why]) => [s.replace("deposit(50)", `deposit(${n})`), why]),
-  frames: n => {
+  frames: (n, lang) => {
+    const python = lang === "python";
     const first = Math.max(n, 0);
     const scene = (call: string, balance: number) => <>
       <div className="chip" key={call}>{call}</div>
-      <div className="object"><b>Account object</b><Node on label="private balance" value={balance} /></div>
+      <div className="object"><b>Account object</b><Node on label={python ? "balance" : "private balance"} value={balance} /></div>
     </>;
     return [
-      { at: /new Account/, text: "Create an account. Its balance starts at 0.", scene: scene("new Account()", 0) },
+      { at: /(?:new |a = )Account/, text: "Create an account. Its balance starts at 0.", scene: scene(python ? "Account()" : "new Account()", 0) },
       { at: /a\.deposit\(/, text: n > 0 ? `${n} is more than 0, so add it.` : `${n} is not more than 0, so the rule rejects it.`, scene: scene(`deposit(${n})`, first) },
       { at: /a\.deposit\(/, occurrence: 2, text: "-10 is rejected. The balance does not change.", scene: scene("deposit(-10) ✕", first) },
-      { at: /println/, text: `Ask the object for its balance and print ${first}.`, scene: scene("getBalance()", first) },
+      { at: /print(?:ln)?\(/, text: `Read the balance and print ${first}.`, scene: scene(python ? "a.balance" : "getBalance()", first), output: String(first) },
     ];
   },
 };
@@ -113,7 +116,7 @@ const borrowing: Flow = {
   },
 };
 
-export const flows: Record<string, Flow> = { conditions, oop, concurrency, borrowing, functions, switch: cases("switch"), match: cases("match") };
+export const flows: Record<string, Flow> = { generators, decorators, static: staticMembers, polymorphism, threads, conditions, oop, concurrency, borrowing, functions, switch: cases("switch"), match: cases("match") };
 
 export function flowLine(lines: Lines, frame: Frame) {
   let remaining = frame.occurrence ?? 1;

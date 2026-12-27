@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { flows, flowLine } from "../app/_ui/visuals/flows";
+import { lessonFor } from "../lib/registry";
 import { LANGS, TOPICS } from "../lib/content";
 import { buildTrace, recursionLine, visualizerFor } from "../lib/visualizers";
 
@@ -8,7 +9,7 @@ for (const topic of TOPICS) {
   const visual = visualizerFor(topic.id);
   if (!visual) continue;
   for (const language of LANGS) {
-    const source = topic.code[language];
+    const source = lessonFor(language, topic.id)?.code[language];
     if (!source) continue;
     test(topic.id + " / " + language, () => {
       if (visual === "flow") {
@@ -45,6 +46,11 @@ for (const topic of TOPICS) {
             const action = frames.findIndex(f => f.output !== undefined);
             assert.ok(lines[hits[action]][0].includes('"' + expected + '"'));
           }
+          if (topic.id === "generators") assert.equal(frames.at(-1)?.output, n + "\n" + (n + 1));
+          if (topic.id === "decorators") assert.equal(frames.at(-1)?.output, "Total: " + n * 4);
+          if (topic.id === "static") assert.equal(frames.at(-1)?.output, String(n + 2));
+          if (topic.id === "polymorphism") assert.equal(frames.at(-1)?.output, String(n));
+          if (topic.id === "threads") assert.equal(frames.at(-1)?.output, "Saved\nDone");
           if (topic.id === "oop") assert.ok(hits[1] < hits[2]);
           if (topic.id === "concurrency") {
             assert.equal(new Set(hits).size, hits.length);

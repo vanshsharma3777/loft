@@ -50,7 +50,9 @@ export default function Catalog({ compact = false }: { compact?: boolean }) {
                           <Jump className="topic" to={"/learn/" + t.id}>
                             <div className="meter"><b>{meta?.[0]}</b></div>
                             <h3>{t.title}</h3>
-                            <p>{meta?.[2]}</p>
+                            <p>{lang === "python" && t.id === "polymorphism"
+                              ? "Let one checkout function calculate delivery fees for different orders."
+                              : meta?.[2]}</p>
                             <div className="meter">Open lesson <b>→</b></div>
                           </Jump>
                           <MarkButton topic={t.id} lang={lang} initial={done.includes(t.id)} />
@@ -71,6 +73,20 @@ export default function Catalog({ compact = false }: { compact?: boolean }) {
 }
 // Editorial estimates for reading the example and completing the exercises.
 export const info: Record<string, [string, number, string]> = {
+  "constructors": ["Intermediate", 15, "Give each new train ticket a seat number."],
+  "encapsulation": ["Intermediate", 15, "Keep a vending machine from selling more cans than it has."],
+  "static": ["Intermediate", 15, "Count how many tickets a desk has issued."],
+  "method-overloading": ["Intermediate", 15, "Calculate the area of a square or a rectangle with one method name."],
+  "inheritance": ["Intermediate", 15, "Give a delivery van the same mileage counter as other vehicles."],
+  "method-overriding": ["Intermediate", 15, "Change the sound of a doorbell without changing the button."],
+  "polymorphism": ["Intermediate", 15, "Let one checkout method calculate delivery fees for different orders."],
+  "abstraction": ["Intermediate", 15, "Print a shipping label while letting each parcel choose its postage."],
+  "interfaces": ["Intermediate", 15, "Let a bakery send a pickup notice through a phone."],
+  "exceptions": ["Intermediate", 15, "Keep a ticket machine running when someone types a word."],
+  "threads": ["Intermediate", 15, "Wait for a photo to finish saving before showing a confirmation."],
+  modules: ["Beginner", 15, "Work out how many boxes will hold a shipment."],
+  generators: ["Intermediate", 15, "Hand out numbered tokens one at a time."],
+  decorators: ["Intermediate", 15, "Add a label to a receipt without changing its calculation."],
   functions: ["Beginner", 15, "Write a calculation once and call it with different numbers."],
   "lists-and-dictionaries": ["Beginner", 15, "Keep students in order and look up scores by name."],
   match: ["Intermediate", 15, "Choose a response for each web status code."],

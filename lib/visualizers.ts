@@ -122,11 +122,14 @@ const variables: Experiment = {
 
 const visualizers = {
   recursion: "recursion", loops, variables,
+  generators: "flow", decorators: "flow", static: "flow", polymorphism: "flow", threads: "flow",
   functions: "flow", switch: "flow", match: "flow",
   conditions: "flow", oop: "flow", concurrency: "flow", borrowing: "flow",
 } as const;
 const supported: Record<string, Lang[]> = {
-  switch: ["go", "java"], match: ["python", "rust"], oop: ["java"],
+  generators: ["python"], decorators: ["python"],
+  static: ["java"], polymorphism: ["java", "python"], threads: ["java", "python"],
+  switch: ["go", "java"], match: ["python", "rust"], oop: ["java", "python"],
   concurrency: ["python", "go"], borrowing: ["rust"],
 };
 export function visualizerFor(topic: string, language?: Lang) {
