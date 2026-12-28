@@ -684,9 +684,6 @@ pre {
   .steps span {
     display: none;
   }
-  .compare section:not(.current) {
-    display: none;
-  }
   .tabs {
     display: flex;
   }
@@ -901,6 +898,7 @@ main:has(.compare) > small { color: var(--yellow) }
 .scrollArea[data-edges~="top"] { --fade-top: 16px }
 .scrollArea[data-edges~="bottom"] { --fade-bottom: 16px }
 .scrollArea:focus-visible { outline-offset: -2px }
+.compare .code.scrollArea { max-height: none; }
 .code.scrollArea { max-height: 320px; min-width: 0 }
 .code.scrollArea .line { width: max-content; min-width: 100% }
 .code.scrollArea code, .console pre, textarea.scrollArea { white-space: pre; overflow-wrap: normal }
@@ -1036,20 +1034,37 @@ main:has(.compare) > small { color: var(--yellow) }
 
 /* Home page motion. Off for people who ask for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero > * { animation: rise .7s ease-out both; }
-  .hero > :nth-child(2) { animation-delay: .12s; }
-  .hero h1 span { -webkit-text-fill-color: transparent; background: linear-gradient(90deg, var(--primary), var(--purple), var(--primary), var(--purple), var(--primary)) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
-  .loop > a { transition: transform .2s, border-color .2s; animation: step 7.5s infinite; }
-  .loop > a:nth-child(2) { animation-delay: 1.5s; }
-  .loop > a:nth-child(3) { animation-delay: 3s; }
-  .loop > a:nth-child(4) { animation-delay: 4.5s; }
-  .loop > a:nth-child(5) { animation-delay: 6s; }
-  .loop > a:hover, .topicCard:hover { transform: translateY(-6px); }
+  .hero > * { animation: rise .46s ease-out backwards; }
+  .hero > :nth-child(2) { animation-delay: .06s; }
+  .hero > small, .hero > .switcher { animation-delay: .12s; }
+  .hero > p:last-child { animation-delay: .18s; }
+  .hero > .switcher:focus-within { animation: none; }
+  .hero h1 span { -webkit-text-fill-color: transparent; background: linear-gradient(90deg, var(--primary), var(--purple), var(--primary), var(--purple), var(--primary)) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 3.2s ease-in-out 1; }
+  .loop > a { position: relative; transition: transform .2s, border-color .2s; }
+  .loop > a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--purple));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s ease-out;
+  }
+  .loop > a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  .loop > a:is(:hover, :focus-visible) { transform: translateY(-3px); }
+  .topicCard:hover { transform: translateY(-6px); }
+  @supports (animation-timeline: view()) {
+    .homeIntro ~ .band > :is(small, h2) {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
   .topicCard { transition: transform .2s; }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 @keyframes shine { to { background-position: -300% 0; } }
-@keyframes step { 0%, 20%, 100% { box-shadow: inset 0 0 0 transparent; } 8% { box-shadow: inset 0 -4px 0 var(--primary); } }
 /* Glass dropdowns: header language switch and level filter */
 @supports (appearance: base-select) {
   .switch select,
@@ -1260,8 +1275,8 @@ h1 span { background: none; -webkit-text-fill-color: currentColor; color: var(--
   background: radial-gradient(circle at 1px 1px, var(--primary) 2px, rgb(0 213 245 / .35) 3px, transparent 7px) 0 0 / 144px 96px,
     radial-gradient(circle at 1px 1px, var(--purple) 2px, rgb(139 124 255 / .35) 3px, transparent 7px) 48px 48px / 192px 144px;
  }
-@media (prefers-reduced-motion: no-preference) { .homeIntro::after { animation: sparkle 3.6s ease-in-out both; } }
-@keyframes sparkle { 0%, 100% { opacity: 0; } 10%, 40%, 70% { opacity: 1; } 25%, 55% { opacity: .15; } }
+@media (prefers-reduced-motion: no-preference) { .homeIntro::after { animation: sparkle 1.6s ease-out both; } }
+@keyframes sparkle { 0%, 100% { opacity: 0; } 30% { opacity: .8; } }
 
 
 /* Loft masthead */

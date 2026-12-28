@@ -1,4 +1,67 @@
-import LessonPage from "@/app/_ui/lesson";
-export default function Page() {
-  return <LessonPage compare />;
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import Code from "@/app/_ui/code";
+import Loader from "@/app/_ui/components/Loader";
+import { LANGS, names } from "@/lib/content";
+import { preferredLanguage } from "@/lib/preference";
+import { lessonFor } from "@/lib/registry";
+import { available, collectionNames } from "@/lib/tracks";
+
+import ComparisonStudy from "@/app/_ui/compare/ComparisonStudy";
+import { recursionStudy } from "@/lib/comparisons/recursion";
+
+type Props = PageProps<"/compare/[topic]">;
+
+async function Comparison({ params, searchParams }: Props) {
+  const { topic } = await params;
+  const query = await searchParams;
+  const supported = LANGS.filter(l => available(l, topic) && lessonFor(l, topic)?.code[l]?.length);
+  if (!supported.length) notFound();
+
+  const requested = LANGS.find(l => l === query.lang);
+  const preferred = requested ?? await preferredLanguage();
+  const lang = !requested && !supported.includes(preferred) ? supported[0] : preferred;
+  const other = supported.find(l => l === query.with && l !== lang);
+  const back = "/learn/" + topic + "?lang=" + lang;
+  if (!supported.includes(lang)) redirect(back);
+  if (!other) {
+    const reason = query.with === undefined ? "choose" : "invalid";
+    redirect(back + "&compare=" + reason + "#compare");
+  }
+  if (query.lang !== lang) redirect("/compare/" + topic + "?lang=" + lang + "&with=" + other);
+
+  const selected = lessonFor(lang, topic)!;
+  if (topic === "recursion") return (
+    <div style={{ maxWidth: 1080, marginInline: "auto" }}>
+      <Link className="primary" href={back}>← Back to topic</Link>
+      <ComparisonStudy key={lang + other} study={recursionStudy(lang, other)} title={selected.title} />
+    </div>
+  );
+  return (
+    <>
+      <Link className="primary" href={back}>← Back to topic</Link>
+      <h1>{topic === "lists-and-dictionaries" ? collectionNames[lang] : selected.title}<span>.</span></h1>
+      <div className="compare">
+        {[lang, other].map(language => {
+          const lesson = lessonFor(language, topic)!;
+          const lines = lesson.code[language]!;
+          const note = lesson.differences?.[language] ?? lines[0][1];
+          return (
+            <section key={language} data-lang={language}>
+              <small>{names[language]}</small>
+              <Code lines={lines} />
+              <p>{note}</p>
+            </section>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+export default function Page(props: Props) {
+  return <Suspense fallback={<Loader size="page" label="Loading comparison…" />}>
+    <Comparison {...props} />
+  </Suspense>;
 }

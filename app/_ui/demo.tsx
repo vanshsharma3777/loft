@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { type Frame, type Lang, type Lines, names, languages } from "./api";
@@ -102,7 +103,7 @@ function Featured({ examples, comparison, frames, lang }: Props & { lang: Lang }
           <aside>
             <small>What changed in {names[lang]}?</small>
             {differences[lang]}
-            <p><Jump to="/compare/variables">Compare all four →</Jump></p>
+            <p><Link href={"/learn/variables?lang=" + lang + "&compare=choose#compare"}>Compare with another language →</Link></p>
           </aside>
         </div>
       </section> : null}

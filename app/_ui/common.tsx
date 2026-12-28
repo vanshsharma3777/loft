@@ -42,8 +42,6 @@ export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname(),
     lang = useLang(),
     router = useRouter();
-  const topic =
-    path.match(/^\/(?:learn|compare)\/([\w-]+)/)?.[1] || "recursion";
   return (
     <div data-lang={lang}>
       <header>
@@ -56,7 +54,6 @@ export function Shell({ children }: { children: ReactNode }) {
             {Object.entries({
               Home: "/",
               Learn: "/learn",
-              Compare: "/compare/" + topic,
               Progress: "/progress",
             }).map(([name, url]) => (
               <Jump
@@ -98,7 +95,12 @@ export function Shell({ children }: { children: ReactNode }) {
                       return;
                     }
                     startSwitch(() => {
-                      router.push(path + "?lang=" + next + location.hash, { scroll: false });
+                      const query = new URLSearchParams({ lang: next });
+                      if (path.startsWith("/compare/")) {
+                        const other = new URLSearchParams(location.search).get("with");
+                        if (other) query.set("with", other === next ? lang : other);
+                      }
+                      router.push(path + "?" + query + location.hash, { scroll: false });
                       router.refresh();
                     });
                   });

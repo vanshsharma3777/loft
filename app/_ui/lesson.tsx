@@ -1,6 +1,6 @@
 "use client";
 import type { lessonLinks } from "@/lib/tracks";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
   api,
@@ -20,13 +20,8 @@ import MarkButton from "./mark";
 import Link from "next/link";
 import Challenge from "./challenge";
 import Code from "./code";
+import LanguagePicker from "./compare/LanguagePicker";
 
-export const differences = {
-  python: "Python uses spaces to show which lines belong together.",
-  go: "Go writes int after n to say it takes a whole number.",
-  rust: "Rust sends back the last value without writing return.",
-  java: "Java puts fact inside Main. A class is a group of related code.",
-};
 type Neighbors = ReturnType<typeof lessonLinks>;
 const goConnections: Record<string, string> = {
   "strings": "you gave numbers names, and now you’ll store text.",
@@ -78,32 +73,23 @@ const pythonConnections: Record<string, string> = {
   threads: "you saw when a file closes, and now you’ll wait for a worker to finish saving.",
   async: "you waited for a worker, and now you’ll pause one task while others can run.",
 };
-export default function LessonPage({ compare = false, links }: {
-  compare?: boolean;
-  links?: Record<Lang, Neighbors>;
-}) {
+export default function LessonPage({ links }: { links: Record<Lang, Neighbors> }) {
   const { topic } = useParams<{ topic: string }>();
   const lang = useLang();
   const load = useCallback(() => api.lesson(topic, lang), [topic, lang]);
   return (
     <Load key={topic + lang} load={load}>
-      {(lesson) =>
-        compare ? (
-          <Compare key={lang} lesson={lesson} lang={lang} />
-        ) : (
-          <LessonView
-            key={lang}
-            lesson={lesson}
-            lang={lang}
-            neighbors={links?.[lang]}
-          />
-        )
-      }
+      {lesson => <LessonView
+        lesson={lesson}
+        lang={lang}
+        neighbors={links[lang]}
+        available={languages.filter(l => links[l] && lesson.code[l]?.length)}
+      />}
     </Load>
   );
 }
 type Props = { lesson: Lesson; lang: Lang };
-function LessonView({ lesson, lang, neighbors }: Props & { neighbors?: Neighbors }) {
+function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors: Neighbors; available: Lang[] }) {
   const { previous, next } = neighbors ?? {};
   const { id, title, code, guide } = lesson;
   const connection = lang === "go" ? goConnections[id] : lang === "python" ? pythonConnections[id] : undefined;
@@ -163,8 +149,8 @@ function LessonView({ lesson, lang, neighbors }: Props & { neighbors?: Neighbors
       window.removeEventListener("hashchange", update);
     };
   }, [id, lang]);
-  if (!lines?.length) return <><h1>{title}</h1><p>For the full lesson, choose a language below. </p>
-    <div className="controls">{languages.filter(l => code[l]).map(l =>
+  if (!available.includes(lang) || !lines?.length) return <><h1>{title}</h1><p>For the full lesson, choose a language below. </p>
+    <div className="controls">{available.map(l =>
       <Link className="primary" key={l} href={"/learn/"+id+"?lang="+l}>{names[l]}</Link>)}</div></>;
   const full = lines.map(([s]) => s).join("\n");
   const listing = <Code lines={lines} active={line} choose={choose}/>;
@@ -187,7 +173,6 @@ function LessonView({ lesson, lang, neighbors }: Props & { neighbors?: Neighbors
         {note}
       </div>
       {lang !== "python" && lesson.bridge && <><h3>Coming from Python?</h3><p>{lesson.bridge}</p></>}
-      {Object.keys(code).length > 1 && <Jump to={"/compare/"+id}>Compare languages →</Jump>}
     </>,
     practice: <Editor topic={id} language={lang} initial={full}/>,
     fix: <Challenge topic={id} language={lang}/>,
@@ -205,6 +190,7 @@ function LessonView({ lesson, lang, neighbors }: Props & { neighbors?: Neighbors
       </p>}
       <p>{guide.description}</p>
       <div className="tags">{guide.tags.split(",").map(tag=><span key={tag}>{tag}</span>)}</div>
+      <LanguagePicker topic={id} lang={lang} available={available} />
     </div>
     <div className="reader">
       <div className="contents" role="navigation" aria-label="Lesson sections">
@@ -299,49 +285,5 @@ export function Predict({ lesson, lines, showExpandButton = true }: { lesson: Pi
         )}
       </form>
     </div>
-  );
-}
-function Compare({ lesson, lang }: Props) {
-  const available = languages.filter((l) => lesson.code[l]?.length);
-  const router = useRouter();
-  const tab = available.includes(lang) ? lang : available[0];
-  return (
-    <>
-      <small>Compare</small>
-      <h1>
-        {lesson.title}
-        <span>.</span>
-      </h1>
-      {!available.length && <p>No code available.</p>}
-      <div className="tabs">
-        {available.map((l) => (
-          <button
-            key={l}
-            data-lang={l}
-            aria-pressed={tab === l}
-            onClick={() =>
-              router.replace("/compare/" + lesson.id + "?lang=" + l, {
-                scroll: false,
-              })
-            }
-          >
-            {names[l]}
-          </button>
-        ))}
-      </div>
-      <div className="compare">
-        {available.map((l) => (
-          <section key={l} className={tab === l ? "current" : ""} data-lang={l}>
-            <small>{names[l]}</small>
-            <Code lines={lesson.code[l]!} />
-            <p>
-              {lesson.id === "recursion"
-                ? differences[l]
-                : lesson.differences?.[l] ?? lesson.code[l]?.[0][1]}
-            </p>
-          </section>
-        ))}
-      </div>
-    </>
   );
 }
