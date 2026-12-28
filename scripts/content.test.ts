@@ -66,6 +66,6 @@ test("Python lessons with shared IDs use their own code and challenges", () => {
     assert.notEqual(getChallenge(id, "python")?.broken, getChallenge(id, "java")?.broken);
   }
   for (const id of ["modules", "decorators", "generators"]) {
-    assert.deepEqual(LANGS.filter(lang => lessonFor(lang, id)), ["python"]);
+    assert.deepEqual(LANGS.filter(lang => lessonFor(lang, id)), id === "modules" ? ["python", "rust"] : ["python"]);
   }
 });

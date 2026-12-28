@@ -66,6 +66,7 @@ import rustBorrowing from "./challenges/rust/borrowing";
 import javaBorrowing from "./challenges/java/borrowing";
 import pythonOop from "./challenges/python/oop";
 import goOop from "./challenges/go/oop";
+import { rustChallenges } from "./challenges/rust/track";
 import rustOop from "./challenges/rust/oop";
 import javaOop from "./challenges/java/oop";
 
@@ -152,6 +153,7 @@ register("python", "decorators", pythonDecorators);
 register("python", "threads", pythonThreads);
 register("go", "oop", goOop);
 register("rust", "oop", rustOop);
+for (const { id, ...task } of rustChallenges) register("rust", id, task);
 register("java", "oop", javaOop);
 register("java", "constructors", javaConstructors);
 register("java", "encapsulation", javaEncapsulation);

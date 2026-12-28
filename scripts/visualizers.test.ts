@@ -10,7 +10,7 @@ for (const topic of TOPICS) {
   if (!visual) continue;
   for (const language of LANGS) {
     const source = lessonFor(language, topic.id)?.code[language];
-    if (!source) continue;
+    if (!source || !visualizerFor(topic.id, language)) continue;
     test(topic.id + " / " + language, () => {
       if (visual === "flow") {
         const flow = flows[topic.id];

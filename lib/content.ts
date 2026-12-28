@@ -87,6 +87,8 @@ export interface Topic {
   expected: string;
 }
 
+import { rustTrack } from "./content/rust/track";
+
 export const lessonSources: Topic[] = [variables, loops, recursion, concurrency, borrowing, oop, conditions,
   functions, listsDictionaries, match, switchCase, structsInterfaces, structsTraits,
   constructors, encapsulation, staticMembers, methodOverloading, inheritance,
@@ -101,8 +103,7 @@ export const lessonSources: Topic[] = [variables, loops, recursion, concurrency,
   goLoops, goFunctions, goRecursion, goListsAndDictionaries,
   goPointers, goMethods, goEmbedding, goGenerics,
   goErrors, goDefer, goPanicAndRecover, goMutexAndWaitgroup,
-  goSelect, goContext, goPackages, goTesting,
-];
+  goSelect, goContext, goPackages, goTesting, ...rustTrack];
 
 // Preserve the topic order and combined code used by comparison and old shares.
 // Server-only challenge data must never be imported into this client-safe view.
