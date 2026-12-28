@@ -1,3 +1,5 @@
+import type { Metadata, Viewport } from "next";
+import { site } from "./_seo";
 import Loader from "./_ui/components/Loader";
 import "./globals.css";
 import localFont from "next/font/local";
@@ -20,10 +22,18 @@ const mono = localFont({
   src: "../fonts/JetBrainsMono-Regular.woff2",
   display: "swap",
 });
-export const metadata = {
-  title: "loft — Learn, Observe, Feel, Try",
-  description: "Interactive programming lessons in Python, Go, Rust and Java.",
-  icons: { icon: "/loft-icon.png", apple: "/loft-icon.png" },
+export const viewport: Viewport = { themeColor: "#09090b", colorScheme: "dark" };
+export const metadata: Metadata = {
+  metadataBase: new URL(site),
+  applicationName: "LOFT",
+  authors: [{ name: "Vansh Sharma", url: "https://vansh-me.vercel.app" }],
+  // Public pages opt into indexing individually.
+  robots: { index: false, follow: false },
+  openGraph: { siteName: "LOFT", images: ["/opengraph-image.png"] },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image.png"] },
+  title: "LOFT — Learn, Observe, Feel, Try",
+  description: "Interactive programming lessons in Java, Rust, Go and Python.",
+  icons: { apple: "/apple-touch-icon.png" },
 };
 // Reads cookies and the session, so it must stay inside Suspense.
 async function Preferred({ children }: { children: React.ReactNode }) {

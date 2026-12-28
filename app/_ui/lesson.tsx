@@ -98,10 +98,14 @@ const pythonConnections: Record<string, string> = {
   threads: "you saw when a file closes, and now you’ll wait for a worker to finish saving.",
   async: "you waited for a worker, and now you’ll pause one task while others can run.",
 };
-export default function LessonPage({ links }: { links: Record<Lang, Neighbors> }) {
+export default function LessonPage({ links, initial, language }: { initial: Lesson; language: Lang; links: Record<Lang, Neighbors> }) {
   const { topic } = useParams<{ topic: string }>();
   const lang = useLang();
   const load = useCallback(() => api.lesson(topic, lang), [topic, lang]);
+  if (topic === initial.id && lang === language) {
+    return <LessonView key={topic + lang} lesson={initial} lang={lang} neighbors={links[lang]}
+      available={languages.filter(l => links[l] && initial.code[l]?.length)} />;
+  }
   return (
     <Load key={topic + lang} load={load}>
       {lesson => <LessonView

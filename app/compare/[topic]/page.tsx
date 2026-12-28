@@ -1,3 +1,4 @@
+import { publicPage } from "@/app/_seo";
 import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -13,6 +14,16 @@ import Comparison from "@/app/_ui/components/Comparison";
 import { comparisonTopics, hasComparison } from "@/lib/content/common/comparisons";
 
 type Props = PageProps<"/compare/[topic]">;
+
+export async function generateMetadata({ params }: Props) {
+  const { topic } = await params;
+  const languages = LANGS.filter(l => available(l, topic));
+  if (!hasComparison(topic) || languages.length < 2) return {};
+  const title = lessonFor(languages[0], topic)!.title;
+  const list = languages.map(l => names[l]).join(", ");
+  return publicPage("/compare/" + topic, title + " in " + list + " | LOFT",
+    "Compare " + title.toLowerCase() + " in " + list + ". Follow matching steps side by side, run the examples and see how their output differs.");
+}
 
 async function ComparePage({ params, searchParams }: Props) {
   const { topic } = await params;

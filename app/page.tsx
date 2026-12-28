@@ -1,3 +1,4 @@
+import { publicPage, site, headline, summary } from "./_seo";
 import { cacheLife } from "next/cache";
 import { POST as visualize } from "./api/visualize/route";
 import type { Frame } from "./_ui/api";
@@ -7,6 +8,14 @@ import Community from "./_ui/components/Community";
 import WhyLoft from "./_ui/components/WhyLoft";
 import { lessonFor } from "@/lib/registry";
 import type { Lang } from "@/lib/content";
+
+export const metadata = publicPage("/", headline, summary);
+const website = {
+  "@context": "https://schema.org", "@type": "WebSite",
+  name: "LOFT", alternateName: "Learn, Observe, Feel, Try", url: site + "/",
+  description: summary, inLanguage: "en",
+  author: { "@type": "Person", name: "Vansh Sharma", url: "https://vansh-me.vercel.app" },
+};
 
 function example(lang: Lang, id: string) {
   const lesson = lessonFor(lang, id);
@@ -38,6 +47,7 @@ export default async function Home() {
   };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
       <Demo frames={frames} examples={examples} comparison={comparison} />
       <WhyLoft />
       <Community />
