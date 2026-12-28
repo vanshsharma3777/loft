@@ -67,7 +67,7 @@ function Bill({ n, lang, starter, completed, gaveUp }: {
       givenUp && <p>You gave up. Pass the checks to earn completion.</p>}
     <div className="controls">
       {count < hints.length && <button onClick={() => setCount(count + 1)}>Hint {count + 1} of {hints.length}</button>}
-      {!solution && <button disabled={busy} onClick={reveal}>{unlocked ? "View solution" : "Give up"}</button>}
+      {!solution && <button disabled={busy} data-busy={busy} onClick={reveal}>{unlocked ? "View solution" : "Give up"}</button>}
       <Jump to="/progress">View Progress →</Jump>
     </div>
     <div aria-live="polite">{hints.slice(0, count).map(h => <p className="hint" key={h}>{h}</p>)}</div>

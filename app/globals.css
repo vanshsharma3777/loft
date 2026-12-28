@@ -1474,3 +1474,23 @@ html:has(.largeCode[open]) { overflow: hidden; }
 @media (max-width: 620px) {
   .lessonEnd .primary { width: 100%; }
 }
+
+/* Title, level and tag styling */
+:root { --title-from: #00D5F5; --title-to: #00E08A; --level: #FFD23F; }
+h1, .hero h1 { line-height: 1.12; padding-bottom: .08em; color: transparent; background-image: linear-gradient(90deg, var(--title-from), var(--title-to)); -webkit-background-clip: text; background-clip: text; }
+h1 span { color: var(--title-to); -webkit-text-fill-color: currentColor; }
+.hero h1 span, .hero h1 strong span { background-image: linear-gradient(90deg, var(--title-from), var(--title-to), var(--title-from)); }
+@media (forced-colors: active) { h1, h1 span { color: CanvasText; background: none; -webkit-text-fill-color: currentColor; } }
+.meta { text-transform: uppercase; letter-spacing: .18em; color: var(--title-from); }
+.meta a { color: var(--title-from); }
+.meta .slash { color: #8b8b96; }
+.meta .level, .meter .level { color: var(--level); }
+.tags span { border: 1px solid rgb(255 255 255 / .14); border-radius: 999px; padding: 6px 14px; color: #f5f3ff; background: #1b1830; box-shadow: inset 0 1px 0 rgb(255 255 255 / .18); transition: box-shadow .2s; }
+@supports (backdrop-filter: blur(1px)) { .tags span { background: rgb(255 255 255 / .05); backdrop-filter: blur(12px); } }
+.tags span:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 0 16px rgb(0 213 245 / .3); }
+/* Busy buttons keep their width. The loader appears after 200 ms. */
+button[data-busy="true"] { position: relative; }
+button[data-busy="true"]::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 4px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--title-from), var(--title-to), transparent) 0 0 / 200% 100%; opacity: 0; animation: busyIn 0s .2s forwards, busyRun 1s .2s linear infinite; }
+@keyframes busyIn { to { opacity: 1; } }
+@keyframes busyRun { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { button[data-busy="true"]::after { animation: busyIn 0s .2s forwards; } }

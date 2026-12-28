@@ -1,3 +1,4 @@
+import Loader from "./_ui/components/Loader";
 export default function Loading() {
-  return <p role="status">Loading…</p>;
+  return <Loader size="page" />;
 }

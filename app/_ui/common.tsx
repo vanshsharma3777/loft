@@ -1,9 +1,10 @@
 "use client";
+import Loader from "./components/Loader";
 import { Account } from "./account";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode, useTransition } from "react";
 import { languages, names, Missing, type Lang } from "./api";
 export const PreferredLang = createContext<Lang>("python");
 export function useLang() {
@@ -27,6 +28,7 @@ export function Jump({
   );
 }
 export function Shell({ children }: { children: ReactNode }) {
+  const [switching, startSwitch] = useTransition();
   const path = usePathname(),
     lang = useLang(),
     router = useRouter();
@@ -60,11 +62,14 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
           <div className="navActions">
             <label className="switch">
+              {switching && <Loader size="inline" label="Switching…" />}
               <select
+                disabled={switching}
                 aria-label="Language"
                 value={lang}
-                onChange={async (e) => {
+                onChange={(e) => {
                   const next = e.target.value;
+                  startSwitch(async () => {
                   await fetch("/api/preference", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -72,6 +77,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   }).catch(() => {});
                   router.push(path + "?lang=" + next + location.hash, { scroll: false });
                   router.refresh();
+                  });
                 }}
               >
                 {languages.map((l) => (
@@ -128,7 +134,7 @@ export function Load<T>({
       active = false;
     };
   }, [load, attempt]);
-  if (!state) return fallback ?? <p className="loadingData" role="status">Loading…</p>;
+  if (!state) return fallback ?? <Loader />;
   if ("error" in state)
     return state.error instanceof Missing ? (
       <Lost />

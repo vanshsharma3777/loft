@@ -1,4 +1,5 @@
 "use client";
+import Loader from "./components/Loader";
 
 import { createAuthClient } from "better-auth/react";
 import { useState } from "react";
@@ -22,8 +23,8 @@ export function SignIn({ compact = false }: { compact?: boolean }) {
     }
   }
   return <div className="signin">
-    <button className="primary" onClick={signIn} disabled={busy}>
-      {busy ? "Opening…" : compact ? "Sign in" : "Sign in with Google"}
+    <button className="primary" onClick={signIn} disabled={busy} data-busy={busy}>
+      {compact ? "Sign in" : "Sign in with Google"}
     </button>
     {error && <p role="alert" className="error">Google sign-in is unavailable. Please try again later.</p>}
   </div>;
@@ -32,7 +33,7 @@ export function SignIn({ compact = false }: { compact?: boolean }) {
 export function Account() {
   const { data, isPending } = authClient.useSession();
   const [error, setError] = useState(false);
-  if (isPending) return <div className="account" aria-label="Loading account">…</div>;
+  if (isPending) return <div className="account" ><Loader size="inline" label="Account" /></div>;
   if (!data) return <div className="account"><SignIn compact/></div>;
   const { name, image } = data.user;
   async function signOut() {

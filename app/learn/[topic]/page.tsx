@@ -1,3 +1,4 @@
+import Loader from "../../_ui/components/Loader";
 import { Suspense } from "react";
 import LessonPage from "@/app/_ui/lesson";
 import { lessonLinks } from "@/lib/tracks";
@@ -16,5 +17,5 @@ async function Lesson({ params }: Props) {
 }
 
 export default function Page(props: Props) {
-  return <Suspense fallback={<p role="status">Loading lesson…</p>}><Lesson {...props} /></Suspense>;
+  return <Suspense fallback={<Loader size="page" label="Loading lesson…" />}><Lesson {...props} /></Suspense>;
 }

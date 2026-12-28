@@ -53,7 +53,7 @@ export default function Catalog({ compact = false, tracks }: {
                     {t.available ? (
                       <>
                         <Jump className="topic" to={"/learn/" + t.id}>
-                          <div className="meter"><b>{meta?.[0]}</b></div>
+                          <div className="meter"><b className="level">{meta?.[0]}</b></div>
                           <h3>{t.title}</h3>
                           <p>{lang === "python" && t.id === "polymorphism"
                             ? "Let one checkout function calculate delivery fees for different orders."

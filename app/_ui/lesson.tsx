@@ -196,7 +196,7 @@ function LessonView({ lesson, lang, neighbors }: Props & { neighbors?: Neighbors
   };
   return <>
     <div className="intro">
-      <div className="meta"><Jump to="/learn">{neighbors?.group ?? guide.category}</Jump>{level && <span> / {level}</span>}</div>
+      <div className="meta"><Jump to="/learn">{neighbors?.group ?? guide.category}</Jump>{level && <><span className="slash"> / </span><span className="level">{level}</span></>}</div>
       <h1>{title}</h1>
       {previous && <p className="priorTopic">
         {connection
@@ -278,8 +278,8 @@ export function Predict({ lesson, lines, showExpandButton = true }: { lesson: Pi
             }}
           />
         </label>
-        <button className="primary" disabled={busy || !answer.trim()}>
-          {busy ? "Checking…" : "Check answer"}
+        <button className="primary" disabled={busy || !answer.trim()} data-busy={busy}>
+          Check answer
         </button>
         <p role="status" className={message === "Correct!" ? "success" : message ? "error" : ""}>{message}</p>
         {message === "Not quite." && (

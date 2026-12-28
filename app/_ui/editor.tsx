@@ -1,4 +1,5 @@
 "use client";
+import Loader from "./components/Loader";
 import { useCallback, useEffect, useState } from "react";
 import { api, names, outcomeText, type Challenge, type Result, type Lang } from "./api";
 import { Jump, Load } from "./common";
@@ -31,6 +32,7 @@ function Workspace({
   const [stdin, setStdin] = useState("3\n120\n180\n300");
   const [code, setCode] = useState(draft);
   const [busy, setBusy] = useState(false);
+  const [doing, setDoing] = useState("");
   const [message, setMessage] = useState("");
   const [url, setUrl] = useState("");
   const [result, setResult] = useState<Result>();
@@ -66,6 +68,7 @@ function Workspace({
   async function execute(action: "run" | "share" | "submit" | "give-up") {
     if (action === "give-up" && !confirm("Give up this challenge? You can see the solution, but this attempt will not count as complete.")) return;
     clear();
+    setDoing(action);
     setBusy(true);
     try {
       const source = { language, code };
@@ -124,7 +127,7 @@ function Workspace({
           <small>Output</small>
           <Scroll label="Output" className="console" key={busy ? "busy" : "ready"}>
             <div role="status" className={message === "Link copied." ? "success" : message && !url ? "error" : undefined}>
-              {busy ? "Working…" : message || (!result ? "Run the code to see its output." : "")}
+              {busy ? <Loader label={doing === "run" ? "Running your code…" : doing === "share" ? "Creating your link…" : "Checking your answer…"} /> : message || (!result ? "Run the code to see its output." : "")}
               {result && <>
                 {combined && result.passed && <p className="success">Correct! Your program passed.</p>}
                 {result.passed === false && result.ok && <p className="error">The output does not match.</p>}
@@ -143,19 +146,19 @@ function Workspace({
         </div>
       </div>
       <div className="controls">
-        <button disabled={busy || !code.trim()} className="primary" onClick={() => execute("run")}>
+        <button disabled={busy || !code.trim()} className="primary" data-busy={busy && doing === "run"} onClick={() => execute("run")}>
           ▶ {restored && code === initial ? "Run broken code" : "Run"}
         </button>
         <button disabled={busy} onClick={() => {
           if (code === initial || confirm("Replace your edited code with the starting code?")) edit(initial);
         }}>Reset</button>
-        <button disabled={busy || !code.trim()} onClick={() => execute("share")}>Share</button>
+        <button disabled={busy || !code.trim()} data-busy={busy && doing === "share"} onClick={() => execute("share")}>Share</button>
         {restored && <button disabled={busy || code === restored} onClick={() => {
           if (code === initial || confirm("Replace your edits with the full example?")) edit(restored);
         }}>Restore base case</button>}
-        {combined && <button disabled={busy || !code.trim()} onClick={() => execute("submit")}>Check answer</button>}
+        {combined && <button disabled={busy || !code.trim()} data-busy={busy && doing === "submit"} onClick={() => execute("submit")}>Check answer</button>}
         {open && <>
-          <button disabled={busy || !code.trim()} onClick={() => execute("submit")}>Check my fix</button>
+          <button disabled={busy || !code.trim()} data-busy={busy && doing === "submit"} onClick={() => execute("submit")}>Check my fix</button>
           <button disabled={busy} onClick={() => execute("give-up")}>Give up</button>
         </>}
       </div>

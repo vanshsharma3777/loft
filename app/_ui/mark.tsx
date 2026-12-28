@@ -35,7 +35,7 @@ export default function MarkButton({ topic, lang, initial }: { topic: string; la
   }
 
   return <div className="mark">
-    <button type="button" role="checkbox" aria-checked={done} disabled={busy} onClick={toggle}>
+    <button type="button" role="checkbox" aria-checked={done} disabled={busy} data-busy={busy} onClick={toggle}>
       <span aria-hidden>{done ? "✓" : ""}</span>{done ? "Done" : "Mark as done"}
     </button>
     {error && <small role="alert" className="error">Could not save. Try again.</small>}

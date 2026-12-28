@@ -1,3 +1,4 @@
+import Loader from "../_ui/components/Loader";
 import { Suspense } from "react";
 import { desc, eq } from "drizzle-orm";
 import Link from "next/link";
@@ -17,7 +18,7 @@ import styles from "./progress.module.css";
 type Props = { searchParams: Promise<{ lang?: string }> };
 
 export default function Page(props: Props) {
-  return <Suspense fallback={<p role="status">Loading your progress…</p>}><Dashboard {...props} /></Suspense>;
+  return <Suspense fallback={<Loader size="page" label="Loading your progress…" />}><Dashboard {...props} /></Suspense>;
 }
 
 async function Dashboard({ searchParams }: Props) {

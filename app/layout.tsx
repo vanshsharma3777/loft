@@ -1,3 +1,4 @@
+import Loader from "./_ui/components/Loader";
 import "./globals.css";
 import localFont from "next/font/local";
 import { Suspense } from "react";
@@ -34,7 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body
         className={[mono.variable, sans.variable, display.variable].join(" ")}
       >
-        <Suspense fallback={<main>Loading loft…</main>}>
+        <Suspense fallback={<main><Loader size="page" label="Loading loft…" /></main>}>
           <Preferred><Shell>{children}</Shell></Preferred>
         </Suspense>
       </body>
