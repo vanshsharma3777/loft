@@ -67,7 +67,7 @@ export default function Comparison({ topic, available, lang, code, topics }: Pro
   }
 
   if (!known) return null;
-  const pair = <div className={styles.pair}>
+  const pair = <div className={`${styles.pair} comparisonPicker`}>
     <label>I know
       <select value={known} onChange={e => select(e.target.value as Lang, target)}>
         {others.map(l => <option key={l} value={l}>{names[l]}</option>)}

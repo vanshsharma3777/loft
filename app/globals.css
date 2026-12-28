@@ -1067,21 +1067,24 @@ main:has(.compare) > small { color: var(--yellow) }
 @keyframes shine { to { background-position: -300% 0; } }
 /* Glass dropdowns: header language switch and level filter */
 @supports (appearance: base-select) {
+  .labhead { --picker-min: 76px; }
+  .comparisonPicker { --picker-min: 124px; }
+
   .switch select,
-  .filters select,
+  :is(.filters, .labhead, .comparisonPicker) select,
   .switch select::picker(select),
-  .filters select::picker(select) {
+  :is(.filters, .labhead, .comparisonPicker) select::picker(select) {
     appearance: base-select;
   }
 
   .switch select,
   .navActions .account .primary,
-  .filters select {
+  :is(.filters, .labhead, .comparisonPicker) select {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    min-width: 150px;
+    min-width: var(--picker-min, 150px);
     padding: 10px 16px;
     color: #fff;
     cursor: pointer;
@@ -1101,9 +1104,9 @@ main:has(.compare) > small { color: var(--yellow) }
 
   .navActions .account .primary:hover,
   .switch select:hover,
-  .filters select:hover,
+  :is(.filters, .labhead, .comparisonPicker) select:hover,
   .switch select:open,
-  .filters select:open {
+  :is(.filters, .labhead, .comparisonPicker) select:open {
     border-color: rgb(0 213 245 / 0.6);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.3),
@@ -1111,18 +1114,18 @@ main:has(.compare) > small { color: var(--yellow) }
   }
 
   .switch select::picker-icon,
-  .filters select::picker-icon {
+  :is(.filters, .labhead, .comparisonPicker) select::picker-icon {
     color: var(--primary);
     transition: rotate 0.25s;
   }
 
   .switch select:open::picker-icon,
-  .filters select:open::picker-icon {
+  :is(.filters, .labhead, .comparisonPicker) select:open::picker-icon {
     rotate: 180deg;
   }
 
   .switch select::picker(select),
-  .filters select::picker(select) {
+  :is(.filters, .labhead, .comparisonPicker) select::picker(select) {
     min-width: anchor-size(width);
     margin-top: 8px;
     padding: 6px;
@@ -1142,21 +1145,21 @@ main:has(.compare) > small { color: var(--yellow) }
   }
 
   .switch select:open::picker(select),
-  .filters select:open::picker(select) {
+  :is(.filters, .labhead, .comparisonPicker) select:open::picker(select) {
     opacity: 1;
     translate: 0 0;
   }
 
   @starting-style {
     .switch select:open::picker(select),
-    .filters select:open::picker(select) {
+    :is(.filters, .labhead, .comparisonPicker) select:open::picker(select) {
       opacity: 0;
       translate: 0 -8px;
     }
   }
 
   .switch select option,
-  .filters select option {
+  :is(.filters, .labhead, .comparisonPicker) select option {
     padding: 10px 14px;
     border-radius: 12px;
     color: #e8e8ee;
@@ -1165,19 +1168,19 @@ main:has(.compare) > small { color: var(--yellow) }
   }
 
   .switch select option::checkmark,
-  .filters select option::checkmark {
+  :is(.filters, .labhead, .comparisonPicker) select option::checkmark {
     display: none;
   }
 
   .switch select option:hover,
   .switch select option:focus-visible,
-  .filters select option:hover,
-  .filters select option:focus-visible {
+  :is(.filters, .labhead, .comparisonPicker) select option:hover,
+  :is(.filters, .labhead, .comparisonPicker) select option:focus-visible {
     background: rgb(255 255 255 / 0.1);
   }
 
   .switch select option:checked,
-  .filters select option:checked {
+  :is(.filters, .labhead, .comparisonPicker) select option:checked {
     color: var(--primary);
     background: linear-gradient(135deg,
       rgb(0 213 245 / 0.25),
@@ -1450,6 +1453,7 @@ header .brand { font-size: 25px; letter-spacing: -1px; }
   .navActions { justify-self: end; }
 }
 @media (max-width: 760px) {
+  :is(.comparisonPicker, .labhead) select { border-radius: 12px; }
   header .brand { font-size: 21px; }
   .navActions { gap: 6px; }
   .navActions .switch select { width: 94px; }
@@ -1548,7 +1552,7 @@ html:has(.largeCode[open]) { overflow: hidden; }
 }
 
 /* Function calls and case selection */
-.labhead label select { margin-left: 10px; padding: 6px 14px; color: var(--primary); }
+.labhead label select { margin-left: 10px; padding: 8px 14px; color: white; }
 .callDiagram, .caseDiagram {
   width: min(100%, 380px);
   margin: 18px auto;
