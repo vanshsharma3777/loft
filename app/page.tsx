@@ -1,6 +1,7 @@
 import { POST as visualize } from "./api/visualize/route";
 import type { Frame } from "./_ui/api";
 import Demo from "./_ui/demo";
+import ContactFooter from "./_ui/components/ContactFooter";
 import Community from "./_ui/components/Community";
 import WhyLoft from "./_ui/components/WhyLoft";
 import { lessonFor } from "@/lib/registry";
@@ -37,6 +38,7 @@ export default async function Home() {
       <Demo frames={frames} examples={examples} comparison={comparison} />
       <WhyLoft />
       <Community />
+      <ContactFooter />
     </>
   );
 }
