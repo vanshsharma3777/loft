@@ -5,7 +5,7 @@
   margin-top: 30px;
 }
 .form {
-  --accent: var(--primary);
+  --accent: #aa9eff;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -16,7 +16,6 @@
   backdrop-filter: blur(14px);
   box-shadow: inset 0 1px rgb(255 255 255 / 9%);
 }
-.form:last-child { --accent: #aa9eff; }
 .form h3 {
   display: flex;
   gap: 12px;
