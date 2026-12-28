@@ -6,18 +6,18 @@ export const match: Topic = {
     "rust": "Rust uses => for each choice and checks that all possible inputs are covered."
   },
   guides: {
-    "python": {
-      "category": "Control flow",
-      "tags": "Match,Patterns,Guards,Dictionaries",
-      "description": "Use match and case in Python 3.10 or newer to choose what happens next.",
-      "overview": "A website sends a number with each reply. A 200 means the request worked. A 404 means the page was missing. Match the number to a useful message.",
-      "rule": "Python checks cases from top to bottom. Only the first matching case runs. Put case _ last to catch anything left over.",
-      "use": "Use match when one value can take several forms, like a number or a dictionary with specific keys.",
-      "avoid": "For a simple yes or no question, use if and else.",
-      "why": "A list of cases keeps each possible reply next to the action it needs.",
-      "how": "Start with match status: and indent each case. The | symbol lets one case accept several values. An if after a pattern adds a test called a guard.",
-      "mistakes": "A bare name in a case stores the value. To check for a specific word, put quotes around it.",
-      "uses": "Match can handle web replies, menu choices and dictionaries that describe different kinds of users."
+    python: {
+      category: "Basics",
+      tags: "Match,Cases",
+      description: "A website reports code 404. How can you show a message people understand?",
+      overview: "A status code is a number that describes a reply. In Python 3.10 or newer, match checks a value against choices called cases.",
+      rule: "The first matching case runs. Put the catch-all choice last.",
+      use: "Use match for several specific choices.",
+      avoid: "Use if for a simple yes or no.",
+      why: "Each number sits beside its message.",
+      how: "Read the status and check the numbers from top to bottom.",
+      mistakes: "The underscore accepts anything. Put it after specific numbers.",
+      uses: "A menu can match each button number to a command.",
     }
   },
   guide: {
@@ -248,158 +248,16 @@ export const match: Topic = {
       ]
     ],
     python: [
-      [
-        "# Match-case requires Python 3.10 or newer",
-        "Python introduced structural pattern matching through match-case in version 3.10."
-      ],
-      [
-        "status = 404",
-        "Create a variable named status and assign the HTTP status code 404."
-      ],
-      [
-        "# Basic match-case",
-        "The match statement compares a value against multiple case patterns."
-      ],
-      [
-        "match status:",
-        "Start a match statement using status as the value to compare."
-      ],
-      [
-        "    case 200:",
-        "Check whether status equals 200."
-      ],
-      [
-        "        print(\"Request successful\")",
-        "Execute this statement when the first pattern matches."
-      ],
-      [
-        "    case 404:",
-        "Check whether status equals 404."
-      ],
-      [
-        "        print(\"Resource not found\")",
-        "Display a resource-not-found message."
-      ],
-      [
-        "    case 500:",
-        "Check whether status equals 500."
-      ],
-      [
-        "        print(\"Internal server error\")",
-        "Display an internal server error message."
-      ],
-      [
-        "    case _:",
-        "The underscore is a wildcard pattern that matches any remaining value."
-      ],
-      [
-        "        print(\"Unknown status code\")",
-        "Execute this statement when none of the previous patterns match."
-      ],
-      [
-        "# Match multiple values",
-        "Python uses the | operator to combine multiple alternative patterns."
-      ],
-      [
-        "match status:",
-        "Start another match statement."
-      ],
-      [
-        "    case 200 | 201 | 202:",
-        "Match any of the three specified status codes."
-      ],
-      [
-        "        print(\"Request completed successfully\")",
-        "Execute the same code for all three matching values."
-      ],
-      [
-        "    case 400 | 401 | 403:",
-        "Match any of these client-related status codes."
-      ],
-      [
-        "        print(\"Client error\")",
-        "Display a client error message."
-      ],
-      [
-        "    case _:",
-        "Handle all other values."
-      ],
-      [
-        "        print(\"Other response\")",
-        "Display a fallback message."
-      ],
-      [
-        "# Match guards",
-        "Python allows additional conditions in a case using the if keyword."
-      ],
-      [
-        "age = 21",
-        "Create an age variable."
-      ],
-      [
-        "match age:",
-        "Start matching against age."
-      ],
-      [
-        "    case value if value < 18:",
-        "Bind the matched value to value and check whether it is below 18."
-      ],
-      [
-        "        print(\"Minor\")",
-        "Execute this statement if the guard condition is true."
-      ],
-      [
-        "    case value if value < 60:",
-        "Check whether the value is below 60 after the previous case did not match."
-      ],
-      [
-        "        print(\"Adult\")",
-        "Execute this statement for adults."
-      ],
-      [
-        "    case _:",
-        "Handle every remaining value."
-      ],
-      [
-        "        print(\"Senior\")",
-        "Display the senior category."
-      ],
-      [
-        "# Structural pattern matching",
-        "Python can match the structure of collections and extract their values."
-      ],
-      [
-        "user = {\"name\": \"Vansh\", \"role\": \"admin\"}",
-        "Create a dictionary containing user information."
-      ],
-      [
-        "match user:",
-        "Start matching against the dictionary."
-      ],
-      [
-        "    case {\"name\": name, \"role\": \"admin\"}:",
-        "Match a dictionary containing the required name and role keys. The name pattern captures the corresponding value into a variable."
-      ],
-      [
-        "        print(f\"Welcome admin {name}\")",
-        "Display a welcome message using the extracted name."
-      ],
-      [
-        "    case {\"name\": name}:",
-        "Match any dictionary containing a name key, regardless of its other values."
-      ],
-      [
-        "        print(f\"Welcome user {name}\")",
-        "Display a normal user welcome message."
-      ],
-      [
-        "    case _:",
-        "Handle values that do not match either dictionary pattern."
-      ],
-      [
-        "        print(\"Unknown user\")",
-        "Display a fallback message."
-      ]
+      ["status = 404","Store the reply code. It tells us what happened to a page request."],
+      ["match status:","Look at this one value. Compare it with the cases below."],
+      ["    case 200:","Check for a successful reply. Skip this choice if the number differs."],
+      ["        print(\"Request successful\")","Tell the reader the request worked. This belongs only to case 200."],
+      ["    case 404:","Check for a missing page. A match runs the next indented line."],
+      ["        print(\"Resource not found\")","A resource is the page or file someone requested. Explain that it could not be found."],
+      ["    case 500:","Check for a problem on the computer serving the site. Its code is 500."],
+      ["        print(\"Internal server error\")","Report a problem inside the server. The server is the computer answering the request."],
+      ["    case _:","Accept any remaining code. The underscore is a catch-all choice."],
+      ["        print(\"Unknown status code\")","Show a general message. Try 418 to reach it."],
     ]
   },
   bridge: "Rust match and Python match-case provide a structured way to handle multiple possible patterns. Both allow developers to group alternatives, use wildcards, and add conditions to matching patterns. However, Rust match is an expression and requires exhaustive handling, meaning every possible case must be covered. Python match-case is a statement and does not enforce exhaustive matching. Rust also provides powerful pattern matching for enums, allowing developers to extract associated values directly. Python extends matching to the structure of dictionaries, lists, tuples, and objects. Go and Java use switch statements for similar branching requirements, but their syntax and pattern-matching capabilities differ. Understanding these differences helps developers choose the right control-flow construct for each language.",

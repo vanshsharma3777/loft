@@ -20,10 +20,10 @@ for (const id of [...topics, "concurrency"]) {
   test(id + " Python example", () => {
     const result = execute(lines.map(([code]) => code).join("\n"));
     assert.ok(result.ok, result.error);
-    if (["oop", "constructors", "inheritance", "method-overriding", "polymorphism",
-      "modules", "generators", "decorators", "exceptions", "threads"].includes(id)) {
-      assert.equal(result.out.split("\n").at(-1), lesson.predict.answer);
-      for (const [, note] of lines) assert.ok(note.length > 0);
+    assert.equal(result.out.split("\n").at(-1), lesson.predict.answer);
+    for (const [code, note] of lines) {
+      const count = note.trim().split(/(?<=[.!?])\s+/).length;
+      assert.ok(count >= 2 && count <= 3, id + " needs 2–3 sentences for " + code);
     }
   });
   test(id + " Python challenge", () => {

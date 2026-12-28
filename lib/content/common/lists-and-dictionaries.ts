@@ -8,6 +8,19 @@ export const listsDictionaries: Topic = {
     "go": "A slice stores ordered values. A map looks up a value by key."
   },
   guides: {
+    python: {
+      category: "Basics",
+      tags: "Lists,Keys",
+      description: "A teacher keeps a class list and corrects one score. How can the teacher find the right score by name?",
+      overview: "A list stores items in order. A dictionary pairs a key, such as a name, with a value, such as a score.",
+      rule: "Look up a list item by position and a dictionary value by key.",
+      use: "Use a list for order and a dictionary for lookup.",
+      avoid: "Use a student number if names can repeat.",
+      why: "The class order can change without mixing up scores.",
+      how: "Find the first student and correct that student’s score.",
+      mistakes: "The first list position is zero. A missing dictionary key raises an error.",
+      uses: "A store can keep a shopping list and a price for each product.",
+    },
     java: {
       category: "Data structures",
       tags: "Lists,Arrays,Dictionaries,Maps,Collections,KeyValue",
@@ -40,126 +53,11 @@ export const listsDictionaries: Topic = {
   realWorld: "Imagine building a student management system. The application needs to store multiple student names, display them in order, and add or remove students when required. It also needs to associate every student with their marks. A list-like collection stores the names in sequence, while a dictionary-like collection maps each student's name to their marks. You can access students using indexes, retrieve marks using names as keys, update existing records, and iterate over the entire collection. Every language provides structures for these operations, although their names and syntax differ.",
   code: {
     python: [
-      [
-        "# Create a list",
-        "A list stores multiple values in an ordered and mutable collection. Python lists can contain values of different data types."
-      ],
-      [
-        "students = [\"Vansh\", \"Aman\", \"Rahul\"]",
-        "Create a list named students containing three student names. Square brackets define a list, and elements are separated by commas."
-      ],
-      [
-        "print(students)",
-        "Display the complete list."
-      ],
-      [
-        "# Access list elements",
-        "List elements can be accessed using their zero-based indexes."
-      ],
-      [
-        "print(students[0])",
-        "Access the element at index 0, which is Vansh. Python indexing starts from zero."
-      ],
-      [
-        "print(students[-1])",
-        "Use a negative index to access an element from the end. Index -1 refers to the last element."
-      ],
-      [
-        "# Add elements",
-        "Python provides append() to add an element at the end and insert() to add an element at a specific position."
-      ],
-      [
-        "students.append(\"Priya\")",
-        "Add Priya to the end of the students list."
-      ],
-      [
-        "students.insert(1, \"Neha\")",
-        "Insert Neha at index 1. Existing elements from that position onward shift to the right."
-      ],
-      [
-        "# Update and remove elements",
-        "List elements can be modified or removed using their indexes or values."
-      ],
-      [
-        "students[0] = \"Vansh Sharma\"",
-        "Replace the element at index 0 with Vansh Sharma."
-      ],
-      [
-        "students.remove(\"Aman\")",
-        "Remove the first occurrence of Aman from the list."
-      ],
-      [
-        "students.pop()",
-        "Remove and return the last element of the list."
-      ],
-      [
-        "# Iterate over a list",
-        "A for loop can process each element in the list."
-      ],
-      [
-        "for student in students:",
-        "Iterate through every student. During each iteration, student refers to the current element."
-      ],
-      [
-        "    print(student)",
-        "Display the current student's name."
-      ],
-      [
-        "# Create a dictionary",
-        "A dictionary stores information as key-value pairs. Each key must be unique."
-      ],
-      [
-        "marks = {\"Vansh\": 90, \"Aman\": 85, \"Rahul\": 88}",
-        "Create a dictionary named marks. Student names are keys, and their marks are the associated values."
-      ],
-      [
-        "print(marks)",
-        "Display the complete dictionary."
-      ],
-      [
-        "# Access dictionary values",
-        "Dictionary values are retrieved using their corresponding keys."
-      ],
-      [
-        "print(marks[\"Vansh\"])",
-        "Retrieve the value associated with the Vansh key. This returns 90."
-      ],
-      [
-        "print(marks.get(\"Priya\", 0))",
-        "Use get() to retrieve a value safely. If Priya does not exist, return the default value 0 instead of raising a KeyError."
-      ],
-      [
-        "# Add and update dictionary entries",
-        "Assigning a value to a key inserts a new entry or updates an existing entry."
-      ],
-      [
-        "marks[\"Priya\"] = 95",
-        "Add a new key-value pair for Priya with 95 marks."
-      ],
-      [
-        "marks[\"Vansh\"] = 96",
-        "Update the existing marks associated with Vansh from 90 to 96."
-      ],
-      [
-        "# Remove dictionary entries",
-        "The pop() method removes an entry using its key and returns its associated value."
-      ],
-      [
-        "marks.pop(\"Aman\")",
-        "Remove the Aman entry from the dictionary."
-      ],
-      [
-        "# Iterate over a dictionary",
-        "The items() method provides both keys and values during iteration."
-      ],
-      [
-        "for name, score in marks.items():",
-        "Iterate over every dictionary entry. name receives the key and score receives its associated value."
-      ],
-      [
-        "    print(name, score)",
-        "Display each student's name and marks."
-      ]
+      ["students = [\"Vansh\", \"Aman\", \"Rahul\"]","Square brackets make a list. Commas separate students in class order."],
+      ["marks = {\"Vansh\": 90, \"Aman\": 85, \"Rahul\": 88}","Braces make a dictionary here. Each colon links one name to a score."],
+      ["name = students[0]","Read the student in position zero. Save that first name for the lookup."],
+      ["marks[name] = 96","Find the entry with that name. Replace its earlier score."],
+      ["print(marks[name])","Look up the same student again. Print the corrected score."],
     ],
     java: [
       [

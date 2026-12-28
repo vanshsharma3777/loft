@@ -1,3 +1,11 @@
+import pythonTuplesAndSets from "./challenges/python/tuples-and-sets";
+import pythonFiles from "./challenges/python/files";
+import pythonEncapsulation from "./challenges/python/encapsulation";
+import pythonAbstraction from "./challenges/python/abstraction";
+import pythonComprehensions from "./challenges/python/comprehensions";
+import pythonClosures from "./challenges/python/closures";
+import pythonContextManagers from "./challenges/python/context-managers";
+import pythonAsync from "./challenges/python/async";
 import commonStrings from "./challenges/common/strings";
 import javaArrays from "./challenges/java/arrays";
 import commonEnums from "./challenges/common/enums";
@@ -77,6 +85,14 @@ function registerCommon(id: string, build: (lang: Lang) => Challenge | undefined
   }
 }
 
+register("python", "tuples-and-sets", pythonTuplesAndSets);
+register("python", "files", pythonFiles);
+register("python", "encapsulation", pythonEncapsulation);
+register("python", "abstraction", pythonAbstraction);
+register("python", "comprehensions", pythonComprehensions);
+register("python", "closures", pythonClosures);
+register("python", "context-managers", pythonContextManagers);
+register("python", "async", pythonAsync);
 registerCommon("strings", commonStrings);
 register("java", "arrays", javaArrays);
 registerCommon("enums", commonEnums);

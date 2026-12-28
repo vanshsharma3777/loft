@@ -1,0 +1,40 @@
+import type { Topic } from "../../content";
+
+export const pythonPolymorphism: Topic = {
+  guide: {
+    category: "OOP",
+    tags: "Polymorphism,Python",
+    description: "How can one checkout calculate fees for pickup and courier orders?",
+    overview: "Polymorphism means different objects can answer the same request in their own ways. Python only needs each option to provide fee here.",
+    rule: "Ask for the fee without checking the name of the class.",
+    use: "Use a shared action when you want to swap objects.",
+    avoid: "Use different names for actions that mean different things.",
+    why: "Checkout can stay the same when a new delivery option arrives.",
+    how: "Pass each option to checkout and add the answers.",
+    mistakes: "Both methods must return numbers. Printing a fee alone gives checkout nothing to add.",
+    uses: "A store can calculate shipping for many carriers.",
+  },
+  id: "polymorphism",
+  title: "Polymorphism",
+  realWorld: "How can one checkout calculate fees for pickup and courier orders?",
+  idea: "Ask for the fee without checking the name of the class.",
+  bridge: "",
+  predict: { question: "What is the total fee for both orders?", answer: "8" },
+  expected: "8",
+  code: {
+    python: [
+      ["class Pickup:","Define collection at the store. This option needs no driver."],
+      ["    def fee(self):","Give pickup a fee method. Checkout will call it."],
+      ["        return 0","Send back zero. Collection costs nothing."],
+      ["class Courier:","Define delivery by a driver. This class is separate from Pickup."],
+      ["    def fee(self):","Offer the same action on Courier. The price can differ."],
+      ["        return 8","Send back the delivery charge. Checkout receives a number."],
+      ["def checkout(option):","Accept one delivery option. Either kind can be passed here."],
+      ["    return option.fee()","Ask this object for its fee. Pass the answer back to the caller."],
+      ["first = checkout(Pickup())","Make a pickup option. Save the fee returned by checkout."],
+      ["second = checkout(Courier())","Use checkout with a courier. Save this fee separately."],
+      ["print(first + second)","Add the two fees. Print the total once."],
+    ],
+  },
+  fix: { python: "class Triangle:\n    def sound(self):\n        return \"Ping\"\n\nclass Drum:\n    def sound(self):\n        return \"Boom\"\n\ndef play(instrument):\n    return Triangle().sound()\n\nprint(play(Triangle()), play(Drum()))" },
+};

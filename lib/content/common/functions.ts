@@ -8,6 +8,19 @@ export const functions: Topic = {
     "java": "Java can give methods the same name if their parameter types differ."
   },
   guides: {
+    python: {
+      category: "Basics",
+      tags: "Inputs,Return",
+      description: "Two groups bring 10 and 20 books. How can a library reuse the same addition step for each delivery?",
+      overview: "A function is a named set of steps. Calling it runs those steps with the inputs you give it.",
+      rule: "Use return to send a value back to the caller.",
+      use: "Use a function when a task has a clear name.",
+      avoid: "Avoid making a separate function for every tiny step.",
+      why: "A named calculation can be reused with different numbers.",
+      how: "Define add, call it with two counts and print its answer.",
+      mistakes: "Printing inside a function does not return the answer to its caller.",
+      uses: "A library can count books from different donation drives.",
+    },
     java: {
       category: "Fundamentals",
       tags: "Functions,Parameters,Arguments,Return,Scope,Reusability",
@@ -47,126 +60,10 @@ export const functions: Topic = {
   expected: "30",
   code: {
     python: [
-      [
-        "def add(a, b):",
-        "Define a function named add using the def keyword. The function accepts two parameters, a and b. Parameters are variables that receive values when the function is called. The colon indicates the beginning of the function body."
-      ],
-      [
-        "    return a + b",
-        "Calculate the sum of a and b and return the result to the caller. The return statement immediately ends the function and sends the calculated value back to the code that called it."
-      ],
-      [
-        "result = add(10, 20)",
-        "Call the add function with two arguments: 10 and 20. These values are assigned to parameters a and b respectively. The function calculates 30 and returns it, which is stored in the result variable."
-      ],
-      [
-        "print(result)",
-        "Display the value stored in result. Since the function returned 30, the output is 30."
-      ],
-      [
-        "def greet():",
-        "Define another function named greet. This function does not accept any parameters. Functions do not always need inputs; they can also perform actions independently."
-      ],
-      [
-        "    print('Hello!')",
-        "Display Hello! when the greet function is called. Unlike add, this function performs an action instead of explicitly returning a calculated result."
-      ],
-      [
-        "greet()",
-        "Call the greet function. Its body executes and displays Hello!."
-      ],
-      [
-        "def multiply(a, b=2):",
-        "Define a function with a default parameter. The parameter b has a default value of 2. If the caller does not provide a second argument, Python automatically uses this default value."
-      ],
-      [
-        "    return a * b",
-        "Multiply a and b and return the result."
-      ],
-      [
-        "print(multiply(5))",
-        "Call multiply with only one argument. Since no value is provided for b, its default value of 2 is used. The function returns 10."
-      ],
-      [
-        "print(multiply(5, 3))",
-        "Call multiply with two arguments. The provided value 3 replaces the default value of b, so the function returns 15."
-      ],
-      [
-        "def total(*numbers):",
-        "Define a function that accepts a variable number of positional arguments. The *numbers syntax collects all supplied positional arguments into a tuple named numbers."
-      ],
-      [
-        "    return sum(numbers)",
-        "Use Python's built-in sum() function to calculate the total of all values collected in numbers and return the result."
-      ],
-      [
-        "print(total(10, 20, 30))",
-        "Call total with three arguments. All three values are collected into the numbers tuple, and their sum, 60, is displayed."
-      ],
-      [
-        "def show_user(**details):",
-        "Define a function that accepts a variable number of keyword arguments. The **details syntax collects the supplied keyword arguments into a dictionary."
-      ],
-      [
-        "    print(details)",
-        "Display the dictionary containing the keyword arguments passed to the function."
-      ],
-      [
-        "show_user(name='Vansh', age=21)",
-        "Call show_user with two keyword arguments. Python collects them into a dictionary containing the name and age keys and passes that dictionary to details."
-      ],
-      [
-        "square = lambda n: n * n",
-        "Create a lambda function and assign it to the variable square. Lambda functions are small anonymous functions that contain a single expression. This function accepts n and returns n multiplied by itself."
-      ],
-      [
-        "print(square(5))",
-        "Call the lambda function through the square variable with the argument 5. It calculates 5 multiplied by 5 and displays 25."
-      ],
-      [
-        "def outer():",
-        "Define a function named outer. This function will contain another function inside its body. Such a function is called a nested function."
-      ],
-      [
-        "    def inner():",
-        "Define a nested function named inner inside outer. It can access variables from its enclosing function when needed."
-      ],
-      [
-        "        print('Inside inner')",
-        "Display a message when the inner function executes."
-      ],
-      [
-        "    inner()",
-        "Call the inner function from inside outer. This demonstrates how a function can call another function defined within its scope."
-      ],
-      [
-        "outer()",
-        "Call the outer function. It executes its body, calls inner, and displays Inside inner."
-      ],
-      [
-        "def countdown(n):",
-        "Define a generator function named countdown. Generator functions use yield to produce values one at a time instead of returning all values immediately."
-      ],
-      [
-        "    while n > 0:",
-        "Continue the loop while n is greater than zero."
-      ],
-      [
-        "        yield n",
-        "Produce the current value of n and temporarily pause the generator. Its execution can continue from this point when the next value is requested."
-      ],
-      [
-        "        n -= 1",
-        "Decrease n by one before the next iteration."
-      ],
-      [
-        "for number in countdown(3):",
-        "Call the generator function and iterate over its produced values. The generator yields 3, then 2, and finally 1."
-      ],
-      [
-        "    print(number)",
-        "Display each value produced by the generator."
-      ]
+      ["def add(a, b):","The word def defines a function called add. The names a and b stand for its inputs."],
+      ["    return a + b","Add both inputs. Send the sum back to the line that called add."],
+      ["result = add(10, 20)","Call the function with two group sizes. Save its answer as result."],
+      ["print(result)","Show the stored total. This line runs after add returns."],
     ],
     go: [
       [

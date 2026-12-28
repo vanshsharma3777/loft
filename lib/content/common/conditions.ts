@@ -2,6 +2,19 @@ import type { Topic } from "../../content";
 
 export const conditions: Topic = {
   guides: {
+    python: {
+      category: "Basics",
+      tags: "If,Else",
+      description: "Delivery is free for orders of 50 or more. Does an order of exactly 50 qualify?",
+      overview: "A condition is a test with a yes or no answer. An if statement runs a step when the test passes.",
+      rule: "Indent a step by moving it to the right with spaces. This tells Python which choice it belongs to.",
+      use: "Use a condition when a decision changes the next step.",
+      avoid: "Skip the test if the same thing always happens.",
+      why: "A clear test gives every customer the same deal.",
+      how: "Compare the order total to the limit and print one message.",
+      mistakes: "Using > alone leaves out exactly 50.",
+      uses: "A booking system can check whether a seat is free.",
+    },
     java: {
       category: "Control flow",
       tags: "If,Else,Comparison,Decision Making",
@@ -86,26 +99,11 @@ export const conditions: Topic = {
 
   code: {
     python: [
-      [
-        "total = 50",
-        "Create a variable named total and store the number 50 in it. This represents the customer's order amount. We will use this value to decide whether the customer qualifies for free delivery. Notice that the amount is exactly at the shop's minimum requirement."
-      ],
-      [
-        "if total >= 50:",
-        "This is the condition. The if keyword tells Python that we want to make a decision. The expression total >= 50 checks whether the order amount is greater than or equal to 50. The result will be either True or False. Since total is 50, the condition is True. The colon (:) tells Python that the instructions belonging to this if block are about to begin."
-      ],
-      [
-        '    print("Free")',
-        "This instruction belongs to the if block because it is indented. It displays Free when the condition evaluates to True. Since our order amount is exactly 50, this instruction executes. Python then skips the else block because one branch has already been selected."
-      ],
-      [
-        "else:",
-        "The else keyword defines an alternative path. Python executes this block only when the if condition evaluates to False. In our example, the condition is True, so Python skips everything inside this block."
-      ],
-      [
-        '    print("Paid")',
-        "Display Paid when the order amount is below 50 and does not qualify for free delivery. This instruction executes only when the if condition is False. Since our current amount is 50, this line is skipped."
-      ]
+      ["total = 50","Save the order amount. This is exactly the free delivery limit."],
+      ["if total >= 50:","The sign >= means greater than or equal to. The colon starts the steps for a yes answer."],
+      ["    print(\"Free\")","Show Free when the total meets the rule. The spaces put this step inside the choice."],
+      ["else:","Use this other choice if the test failed. Only one choice runs."],
+      ["    print(\"Paid\")","Show Paid for a smaller order. Try a total of 49 to reach this line."],
     ],
 
     go: [

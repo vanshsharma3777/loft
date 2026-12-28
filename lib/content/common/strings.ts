@@ -1,6 +1,21 @@
 import type { Topic } from "../../content";
 
 export const strings: Topic = {
+  guides: {
+    python: {
+      category: "Basics",
+      tags: "Text,Joining strings",
+      description: "A school needs a badge with a space between two names. How can you print it?",
+      overview: "A string is text inside quotes. It can include spaces and digits.",
+      rule: "Use + to join strings.",
+      why: "Keep names separate until you print the badge.",
+      how: "Join the first name, one space and the last name.",
+      use: "Use text for codes like 007.",
+      avoid: "Use numbers for sums.",
+      mistakes: "Spaces outside quotes do not appear on the badge.",
+      uses: "Mail labels join house numbers and street names.",
+    },
+  },
   guide: {
     category: "Basics",
     tags: "Text,String,Joining text",
@@ -22,6 +37,12 @@ export const strings: Topic = {
   predict: { question: "What full name appears on the badge?", answer: "Mira Shah" },
   expected: "Mira Shah",
   code: {
+    python: [
+      ["first = \"Mira\"","Give the first name a label called first. The quotes tell Python to store text."],
+      ["last = \"Shah\"","Store the family name separately. Now either name can change on its own."],
+      ["badge = first + \" \" + last","Join the two names. The middle string adds one space."],
+      ["print(badge)","Show the finished badge. The quotes stay out of the printed name."],
+    ],
     java: [
       [
         "class Main {",
@@ -58,6 +79,7 @@ export const strings: Topic = {
     ],
   },
   fix: {
+    python: "shelf = \"B\"\nslot = \"12\"\nprint(shelf + \" \" + slot)",
     java: `class Main {
   public static void main(String[] args) {
     String shelf = "B";

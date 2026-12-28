@@ -1,0 +1,40 @@
+import type { Topic } from "../../content";
+
+export const pythonInheritance: Topic = {
+  guide: {
+    category: "OOP",
+    tags: "Inheritance,Python",
+    description: "A van and a car both count miles. How can the van use the same trip rule?",
+    overview: "Inheritance lets a child class use methods from a parent class. Here Van is a kind of Vehicle.",
+    rule: "Name the parent in parentheses after the child name.",
+    use: "Use inheritance when a van can stand in for a vehicle.",
+    avoid: "A wheel is part of a van. It does not need to inherit from Van.",
+    why: "One trip rule keeps both kinds of vehicle consistent.",
+    how: "Give Vehicle a counter and let Van use it twice.",
+    mistakes: "A new setup method in Van would need to call the parent setup to get miles.",
+    uses: "A delivery app can share distance tracking across vehicles.",
+  },
+  id: "inheritance",
+  title: "Inheritance",
+  realWorld: "A van and a car both count miles. How can the van use the same trip rule?",
+  idea: "Name the parent in parentheses after the child name.",
+  bridge: "",
+  predict: { question: "How many miles does the van show?", answer: "11" },
+  expected: "11",
+  code: {
+    python: [
+      ["class Vehicle:","Define the parent class. It holds the shared travel rules."],
+      ["    def __init__(self):","Set up a new vehicle. A van will use this method too."],
+      ["        self.miles = 0","Start the distance at zero. Each vehicle has its own counter."],
+      ["    def drive(self, distance):","Define a trip. The input gives the number of miles."],
+      ["        self.miles += distance","Add this trip to the counter. Keep earlier miles in the total."],
+      ["class Van(Vehicle):","Make Van a child of Vehicle. Python looks in Vehicle for missing methods."],
+      ["    pass","The word pass does nothing. It fills the required body while Van uses the parent methods."],
+      ["van = Van()","Make a van. The inherited setup gives it a counter."],
+      ["van.drive(5)","Use the shared trip rule. The van travels five miles."],
+      ["van.drive(6)","Take a second trip. The same counter records both trips."],
+      ["print(van.miles)","Read the counter on the van. Show the full distance."],
+    ],
+  },
+  fix: { python: "class Pet:\n    def feed(self):\n        return \"Fed\"\n\nclass Kitten:\n    pass\n\nprint(Kitten().feed())" },
+};

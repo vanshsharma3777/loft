@@ -1,3 +1,22 @@
+import { pythonTuplesAndSets } from "./content/python/tuples-and-sets";
+import { pythonModules } from "./content/common/modules";
+import { pythonExceptions } from "./content/python/exceptions";
+import { pythonFiles } from "./content/python/files";
+import { pythonOop } from "./content/python/oop";
+import { pythonConstructors } from "./content/python/constructors";
+import { pythonEncapsulation } from "./content/python/encapsulation";
+import { pythonInheritance } from "./content/python/inheritance";
+import { pythonMethodOverriding } from "./content/python/method-overriding";
+import { pythonPolymorphism } from "./content/python/polymorphism";
+import { pythonAbstraction } from "./content/python/abstraction";
+import { pythonComprehensions } from "./content/python/comprehensions";
+import { pythonClosures } from "./content/common/closures";
+import { pythonDecorators } from "./content/python/decorators";
+import { pythonGenerators } from "./content/python/generators";
+import { pythonContextManagers } from "./content/python/context-managers";
+import { pythonThreads } from "./content/python/threads";
+import { pythonAsync } from "./content/python/async";
+import { pythonConcurrency } from "./content/python/concurrency";
 import { strings } from "./content/common/strings";
 import { arrays } from "./content/java/arrays";
 import { enums } from "./content/common/enums";
@@ -53,6 +72,11 @@ export const lessonSources: Topic[] = [variables, loops, recursion, concurrency,
   constructors, encapsulation, staticMembers, methodOverloading, inheritance,
   methodOverriding, polymorphism, abstraction, interfaces, exceptions, threads,
   strings, arrays, enums, records, generics, lambdas, streams,
+  pythonTuplesAndSets, pythonModules, pythonExceptions, pythonFiles,
+  pythonOop, pythonConstructors, pythonEncapsulation, pythonInheritance,
+  pythonMethodOverriding, pythonPolymorphism, pythonAbstraction, pythonComprehensions,
+  pythonClosures, pythonDecorators, pythonGenerators, pythonContextManagers,
+  pythonThreads, pythonAsync, pythonConcurrency,
 ];
 
 // Preserve the topic order and combined code used by comparison and old shares.

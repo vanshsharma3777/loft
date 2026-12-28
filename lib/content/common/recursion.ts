@@ -2,6 +2,19 @@ import type { Topic } from "../../content";
 
 export const recursion: Topic = {
   guides: {
+    python: {
+      category: "Basics",
+      tags: "Calls,Base case",
+      description: "Four runners need to line up. How many different orders can they choose?",
+      overview: "Recursion means a function calls itself with a smaller problem. A base case is the simple answer that stops the calls.",
+      rule: "Every call must move closer to the base case.",
+      use: "Use recursion for smaller copies of one problem.",
+      avoid: "Use a loop for a long count that needs no nested calls.",
+      why: "Once you pick the first runner, the same question remains for the others.",
+      how: "Multiply the choices for each place until only one runner remains.",
+      mistakes: "Forgetting to reduce n keeps asking the same question.",
+      uses: "A folder search can repeat the same steps inside each smaller folder.",
+    },
     java: {
       category: "Problem solving",
       tags: "Functions,Base case,Recursive case,Call stack",
@@ -69,22 +82,10 @@ export const recursion: Topic = {
 
   code: {
     python: [
-      [
-        "def fact(n):",
-        "Define a function named fact that accepts one parameter called n. A parameter is an input that a function receives when it is called. We will use n to represent the number whose factorial we want to calculate. When we call fact(4), n receives the value 4."
-      ],
-      [
-        "    if n <= 1: return 1",
-        "This is the base case, the stopping condition of our recursive function. It checks whether n is less than or equal to 1. If the condition is true, the function immediately returns 1 without making another recursive call. This prevents the recursion from continuing forever. In our example, this condition is reached when n becomes 1."
-      ],
-      [
-        "    return n * fact(n - 1)",
-        "This is the recursive case. The function calls itself using n - 1, which makes the problem smaller with every call. It then multiplies n by the result returned from that smaller call. For example, fact(4) waits for fact(3), and fact(3) waits for fact(2). Once the base case returns 1, the waiting calls calculate their results: 2, then 6, and finally 24."
-      ],
-      [
-        "print(fact(4))",
-        "Call the fact function with the value 4 and pass its returned result to print(). This starts the recursive process. The function makes smaller calls until it reaches the base case, then calculates the final result while returning through the earlier calls. The screen displays 24."
-      ]
+      ["def fact(n):","Define a function for counting possible orders. This count is called a factorial."],
+      ["    if n <= 1: return 1","Base case means stop here. Zero or one runner has just one possible order."],
+      ["    return n * fact(n - 1)","Choose one of n runners to stand first. Multiply by the possible orders of the remaining runners."],
+      ["print(fact(4))","Start with four runners. Print the count once all smaller calls have returned."],
     ],
 
     go: [

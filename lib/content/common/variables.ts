@@ -2,6 +2,19 @@ import type { Topic } from "../../content";
 
 export const variables: Topic = {
   guides: {
+    python: {
+      category: "Basics",
+      tags: "Names,Values",
+      description: "Two tickets cost 40 each. How much do you pay?",
+      overview: "A variable is a name for a value. You can use the name again in a calculation.",
+      rule: "Use = to give a name a value.",
+      use: "Use a name when a number has a job.",
+      avoid: "Skip extra names for steps that already read clearly.",
+      why: "You can change the price without rewriting the bill.",
+      how: "Store the cost and count, then multiply.",
+      mistakes: "Python treats Price and price as different names.",
+      uses: "A shop can calculate a bill for any quantity.",
+    },
     java: {
       category: "Fundamentals",
       tags: "Variables,Names,Values,Data types,Assignment,Arithmetic",
@@ -69,18 +82,9 @@ export const variables: Topic = {
 
   code: {
     python: [
-      [
-        "price = 40",
-        "Create a variable named price and store the number 40 in it. The = symbol is the assignment operator, which means the value on the right is assigned to the name on the left. Python automatically identifies 40 as an integer, which is a whole number. The variable price now refers to the value 40."
-      ],
-      [
-        "qty = 2",
-        "Create another variable named qty, short for quantity, and store the number 2 in it. This variable represents how many tickets the customer wants to buy. Python also identifies this value as an integer. We now have two separate variables: price holds 40 and qty holds 2."
-      ],
-      [
-        "print(price * qty)",
-        "Use the print() function to display a value on the screen. The * operator means multiplication. Python reads the values stored in price and qty, calculates 40 × 2, and displays 80. The calculation does not change either variable. Price still holds 40, and qty still holds 2."
-      ]
+      ["price = 40","Store 40 under the name price. This is the cost of one ticket."],
+      ["qty = 2","Give the number of tickets a name. Here qty means quantity."],
+      ["print(price * qty)","The star multiplies the two values. The print command shows the answer."],
     ],
 
     go: [

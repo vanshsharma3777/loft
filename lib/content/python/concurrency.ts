@@ -1,0 +1,40 @@
+import type { Topic } from "../../content";
+
+export const pythonConcurrency: Topic = {
+  guide: {
+    category: "Advanced",
+    tags: "Concurrency,Python",
+    description: "Can a screen show a message while a background job waits?",
+    overview: "Concurrency means tasks can make progress during the same period. A thread runs a separate sequence of steps.",
+    rule: "Start the worker before waiting for it.",
+    use: "Overlap independent tasks.",
+    avoid: "Keep dependent steps in order.",
+    why: "The main task can do useful work during a pause.",
+    how: "Start a job, print a message and wait before finishing.",
+    mistakes: "The first messages can change order. Only the final message is guaranteed to come last here.",
+    uses: "A music app can load the next song while showing controls.",
+  },
+  id: "concurrency",
+  title: "Concurrency",
+  realWorld: "Can a screen show a message while a background job waits?",
+  idea: "Start the worker before waiting for it.",
+  bridge: "",
+  predict: { question: "Which message is printed last?", answer: "Main program finished" },
+  expected: "Main program finished",
+  code: {
+    python: [
+      ["from threading import Thread","Load the tool that creates workers. The program already has a main thread."],
+      ["import time","Load the time module. It can pause a thread."],
+      ["def background_job():","Describe the worker’s job. It starts only when called."],
+      ["    print('Background job started')","Report that the worker is running. The main thread can also print."],
+      ["    time.sleep(2)","Pause this worker for two seconds. The main thread can keep going."],
+      ["    print('Background job finished')","Report the end of the wait. The job then ends."],
+      ["t = Thread(target=background_job)","Prepare the worker. The target tells it what to run."],
+      ["t.start()","Start the worker. Both threads can now make progress."],
+      ["print('Main program is working')","Show a message from the main thread. Its timing depends on which thread runs first."],
+      ["t.join()","Wait for the worker to end. Continue immediately if it already ended."],
+      ["print('Main program finished')","Show the last message. Both jobs have now reached the end."],
+    ],
+  },
+  fix: { python: "from threading import Thread\n\ndef forecast():\n    print(\"Ready\")\n\nworker = Thread(target=forecast)\nworker.join()\nworker.start()" },
+};

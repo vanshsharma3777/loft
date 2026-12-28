@@ -10,6 +10,7 @@ export default challenge(
     avoid: "Check the exact marks and spaces in every code.",
   },
   {
+    python: ["shelf = \"B\"\nslot = \"12\"\nprint(shelf + \" \" + slot)", '" "', '"-"'],
     java: [`class Main {
   public static void main(String[] args) {
     String shelf = "B";

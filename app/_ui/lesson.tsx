@@ -28,6 +28,33 @@ export const differences = {
   java: "Java puts fact inside Main. A class is a group of related code.",
 };
 type Neighbors = ReturnType<typeof lessonLinks>;
+const pythonConnections: Record<string, string> = {
+  strings: "you named numbers, and now you’ll name and join text.",
+  conditions: "you built a message, and now a test will choose which message to show.",
+  match: "you chose between two paths, and now you’ll choose among several replies.",
+  loops: "you chose a step to run once, and now you’ll repeat a step.",
+  "lists-and-dictionaries": "you used numbers in order, and now you’ll keep names in order and look up scores.",
+  "tuples-and-sets": "you stored a list, and now you’ll keep a fixed group and count distinct items.",
+  functions: "you called len to count items, and now you’ll write a function of your own.",
+  recursion: "you called a function from outside, and now it will call itself.",
+  modules: "you wrote a calculation yourself, and now you’ll reuse one from Python.",
+  exceptions: "you used a ready-made calculation, and now you’ll handle a calculation that fails.",
+  files: "you dealt with text someone typed, and now you’ll save and read text.",
+  oop: "you asked a file to read and write, and now you’ll give your own objects actions.",
+  constructors: "you made an account with a starting balance, and now each new object will get its own starting value.",
+  encapsulation: "you set a starting value, and now you’ll control how it changes.",
+  inheritance: "you kept rules in one class, and now a second class will reuse them.",
+  "method-overriding": "you reused a parent’s method, and now you’ll give a child its own version.",
+  polymorphism: "you changed how one object responds, and now you’ll ask different objects the same question.",
+  abstraction: "you let checkout ask for a fee, and now you’ll hide the steps behind a label.",
+  comprehensions: "you put several steps behind one action, and now one line will build a list.",
+  closures: "you applied a pricing rule to a list, and now you’ll save a rule for later.",
+  decorators: "a function remembered a fee, and now it will remember another function.",
+  generators: "you changed how a function runs, and now you’ll let one pause between results.",
+  "context-managers": "you saw a function pause, and now you’ll see how a resource gets cleaned up when work ends.",
+  threads: "you saw when a file closes, and now you’ll wait for a worker to finish saving.",
+  async: "you waited for a worker, and now you’ll pause one task while others can run.",
+};
 export default function LessonPage({ compare = false, links }: {
   compare?: boolean;
   links?: Record<Lang, Neighbors>;
@@ -148,7 +175,9 @@ function LessonView({ lesson, lang, neighbors }: Props & { neighbors?: Neighbors
       <div className="meta"><Jump to="/learn">{neighbors?.group ?? guide.category}</Jump>{level && <span> / {level}</span>}</div>
       <h1>{title}</h1>
       {previous && <p className="priorTopic">
-        After <Jump to={"/learn/" + previous.id}>{previous.title}</Jump>, the next step is {title}.
+        {lang === "python" && pythonConnections[id]
+          ? <>In <Jump to={"/learn/" + previous.id}>{previous.title}</Jump>, {pythonConnections[id]}</>
+          : <>After <Jump to={"/learn/" + previous.id}>{previous.title}</Jump>, the next step is {title}.</>}
       </p>}
       <p>{guide.description}</p>
       <div className="tags">{guide.tags.split(",").map(tag=><span key={tag}>{tag}</span>)}</div>

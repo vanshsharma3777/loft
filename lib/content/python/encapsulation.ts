@@ -1,0 +1,41 @@
+import type { Topic } from "../../content";
+
+export const pythonEncapsulation: Topic = {
+  guide: {
+    category: "OOP",
+    tags: "Encapsulation,Python",
+    description: "A machine holds one can. How can two button presses leave the count at zero?",
+    overview: "Encapsulation keeps a value and the rules for changing it together. A leading underscore marks a name for internal use by convention.",
+    rule: "Ask the machine to sell a can through a method that checks the count.",
+    use: "Use one method for every sale.",
+    avoid: "Avoid changing the count from outside the machine.",
+    why: "One check can protect every sale made through that method.",
+    how: "Start with one can and press the button twice.",
+    mistakes: "An underscore signals intent. Python still allows direct changes.",
+    uses: "A seat booking service can check space before taking a reservation.",
+  },
+  id: "encapsulation",
+  title: "Encapsulation",
+  realWorld: "A machine holds one can. How can two button presses leave the count at zero?",
+  idea: "Ask the machine to sell a can through a method that checks the count.",
+  bridge: "",
+  predict: { question: "How many cans remain?", answer: "0" },
+  expected: "0",
+  code: {
+    python: [
+      ["class Machine:","Make a plan for a vending machine. It will track cans."],
+      ["    def __init__(self):","Set up each new machine. Python calls this method once during normal creation."],
+      ["        self._cans = 1","Start with one can. The underscore asks callers to use the machine’s methods."],
+      ["    def sell(self):","Define what a button press does. Callers do not need to count the cans."],
+      ["        if self._cans > 0:","Check that a can is available. An empty machine skips the next step."],
+      ["            self._cans -= 1","Subtract one for the sale. Save the lower count."],
+      ["    def remaining(self):","Provide a way to check stock. This method only reads the count."],
+      ["        return self._cans","Send back the current number. Leave the machine unchanged."],
+      ["machine = Machine()","Create the machine. It starts stocked."],
+      ["machine.sell()","Press once. The can is available for sale."],
+      ["machine.sell()","Press again. The check now finds no can."],
+      ["print(machine.remaining())","Ask for the stock count. Print the number the method returns."],
+    ],
+  },
+  fix: { python: "class Camera:\n    def __init__(self):\n        self._charge = 1\n    def snap(self):\n        if self._charge >= 0:\n            self._charge -= 1\n    def left(self):\n        return self._charge\ncamera = Camera()\ncamera.snap()\ncamera.snap()\nprint(camera.left())" },
+};

@@ -3,6 +3,19 @@ import type { Topic } from "../../content";
 
 export const loops: Topic = {
   guides: {
+    python: {
+      category: "Basics",
+      tags: "For,Range",
+      description: "A stand sells one drink on day one, two on day two and three on day three. How many sold in all?",
+      overview: "A loop repeats a step. Each trip through it can use a new value.",
+      rule: "Python stops before the second number in range.",
+      use: "Use a loop for repeated work.",
+      avoid: "Use simple addition for a single pair of numbers.",
+      why: "One rule works for many days.",
+      how: "Start at zero and add each day’s sales.",
+      mistakes: "Starting the total inside the loop loses earlier sales.",
+      uses: "Stores can add up daily orders.",
+    },
     java: {
       category: "Control flow",
       tags: "Repetition,Counting,Totals,For,While",
@@ -70,22 +83,10 @@ export const loops: Topic = {
 
   code: {
     python: [
-      [
-        "total = 0",
-        "Create a variable named total and initialize it to zero. This variable stores the running sum of all the sales. We start with zero because no days have been processed yet. We declare it before the loop so its value can be preserved and updated across all iterations."
-      ],
-      [
-        "for i in range(1, 4):",
-        "Start a for loop. The range(1, 4) expression generates the numbers 1, 2, and 3. Python includes the starting value but excludes the ending value, so 4 is not included. During each iteration, the variable i receives the next number. The loop therefore runs three times, once for each day. The colon marks the beginning of the loop body."
-      ],
-      [
-        "    total += i",
-        "Add the current value of i to total. The += operator is a shorter way of writing total = total + i. During the first iteration, total becomes 1. During the second, it becomes 3. During the third, it becomes 6. Because total was created outside the loop, its previous value is preserved between iterations."
-      ],
-      [
-        "print(total)",
-        "Display the final value of total after the loop finishes. Python reaches this line only after all three iterations have completed. The final sum is 1 + 2 + 3, so the screen displays 6."
-      ]
+      ["total = 0","Start with no sales counted. Set this value once before the loop."],
+      ["for i in range(1, 4):","The name i takes each number from one through three. The range stops before four."],
+      ["    total += i","Add the current number to total. The sign += saves the new sum under the same name."],
+      ["print(total)","This line is outside the loop. Print once after all the turns."],
     ],
 
     go: [

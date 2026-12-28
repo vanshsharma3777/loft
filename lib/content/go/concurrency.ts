@@ -38,53 +38,6 @@ export const concurrency: Topic = {
   realWorld: "Running a background task while the main program continues",
 
   code: {
-    python: [
-      [
-        "from threading import Thread",
-        "Import Thread from Python's threading module. A thread gives us another execution path inside the same process. We will use it to run a background task while the main program continues working. Importing Thread does not start any task yet."
-      ],
-      [
-        "import time",
-        "Import Python's time module. We will use sleep() to simulate a task that takes some time to complete. This is useful for understanding what happens when a program has to wait for an operation."
-      ],
-      [
-        "def background_job():",
-        "Define a function named background_job. This function represents the work we want to perform separately. Defining the function only describes the work; it does not execute it yet."
-      ],
-      [
-        "    print('Background job started')",
-        "Display a message when the background task begins. This helps us identify when the separate task starts running."
-      ],
-      [
-        "    time.sleep(2)",
-        "Pause this thread for approximately two seconds. Imagine that the program is waiting for a file download or a network response. The thread is waiting, but the main program does not have to stop working."
-      ],
-      [
-        "    print('Background job finished')",
-        "Display a message after the waiting period ends. This tells us that the background task has completed its work."
-      ],
-      [
-        "t = Thread(target=background_job)",
-        "Create a Thread object and store it in t. The target argument tells Python which function this thread should execute. At this point, the thread has been created but has not started running."
-      ],
-      [
-        "t.start()",
-        "Start the thread. Python schedules background_job() to run independently of the main thread. The main program can now continue executing other instructions instead of waiting for the background task to finish."
-      ],
-      [
-        "print('Main program is working')",
-        "Print a message from the main thread. This demonstrates that the main program can continue doing useful work while the background task is running. Depending on scheduling, this message can appear before the background task finishes."
-      ],
-      [
-        "t.join()",
-        "Wait for the background thread to finish. The main thread pauses here if the background job is still running. Once the thread completes, execution continues. We use join() when we need to make sure the background task has finished before moving forward."
-      ],
-      [
-        "print('Main program finished')",
-        "Print the final message after the background task has completed. Because we called join(), we know that the background thread has finished before reaching this instruction."
-      ]
-    ],
-
     go: [
       [
         "package main",
@@ -158,9 +111,6 @@ export const concurrency: Topic = {
   },
 
   fix: {
-    python:
-      "from threading import Thread\nimport time\n\ndef background_job():\n    print('Background job started')\n    time.sleep(2)\n    print('Background job finished')\n\nt = Thread(target=background_job)\nt.join()\nt.start()\nprint('Main program finished')",
-
     go:
       'package main\nimport "fmt"\nfunc main() {\n\tch := make(chan string)\n\tch <- "done"\n\tfmt.Println(<-ch)\n}'
   },
