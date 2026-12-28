@@ -90,3 +90,39 @@ class Tag<T> {
 }`,
   },
 };
+
+export const goGenerics: Topic = {
+  guide: {
+    category: "Types",
+    tags: "Generics,Go",
+    description: "A locker desk stores a word and a number. Can one box design hold either kind of value?",
+    overview: "Generics let a definition use a type supplied later. A type says what kind of value can go in a box.",
+    rule: "A type parameter is a name for that type. Put it in square brackets.",
+    use: "Keep one design when only the stored type changes.",
+    avoid: "Use a plain field when every item is text.",
+    why: "One definition can check two kinds of contents.",
+    how: "Create a text box and a number box and print their contents together.",
+    mistakes: "Box[int] needs a whole number. Quoted digits are text.",
+    uses: "A queue can use the same design for orders or messages.",
+  },
+  id: "generics",
+  title: "Generics",
+  realWorld: "A locker desk stores a word and a number. Can one box design hold either kind of value?",
+  idea: "A type parameter is a name for that type. Put it in square brackets.",
+  bridge: "Python can describe a list with list[str]. Go checks the chosen type when it builds the program.",
+  predict: { question: "What label is printed when the word and number are joined?", answer: "Locker 14" },
+  expected: "Locker 14",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["type Box[T any] struct{ Item T }", "The name T stands for a type and any permits any type. Item must have the type chosen for T."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tword := Box[string]{Item: \"Locker\"}", "Choose text for T. Store the word Locker in this box."],
+      ["\tnumber := Box[int]{Item: 14}", "Choose a whole number this time. The second box holds the locker number."],
+      ["\tfmt.Println(word.Item, number.Item)", "Read both fields. Println puts a space between them."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\ntype Tag[T any] struct{ Name T }\nfunc main() {\n\tpet := Tag[int]{Name: \"Pip\"}\n\tfmt.Println(pet.Name)\n}" },
+};

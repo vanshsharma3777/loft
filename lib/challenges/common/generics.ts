@@ -10,6 +10,18 @@ export default challenge(
     avoid: "Choose the type that matches the actual item.",
   },
   {
+    go: [`package main
+import "fmt"
+type Tag[T any] struct{ Name T }
+func main() {
+	pet := Tag[int]{Name: "Pip"}
+	fmt.Println(pet.Name)
+}`, "Tag[int]", "Tag[string]", {
+      meaning: "Go rejects the pet name.",
+      cause: "The tag expects a number.",
+      hint: "Check the type inside the square brackets.",
+      steps: ["Check the type inside the square brackets.","Replace \"Tag[int]\" with \"Tag[string]\".","Run the program and compare the output."],
+    }],
     java: [`class Main {
   public static void main(String[] args) {
     Tag<Integer> pet = new Tag<>("Pip");

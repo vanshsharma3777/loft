@@ -89,45 +89,6 @@ export const loops: Topic = {
       ["print(total)","This line is outside the loop. Print once after all the turns."],
     ],
 
-    go: [
-      [
-        "package main",
-        "Every executable Go program belongs to a package. The package name main tells Go that this package contains an executable program. It identifies where the program's execution begins when the compiled program runs."
-      ],
-      [
-        'import "fmt"',
-        "Import the fmt package, which provides functions for displaying text and formatted output. We need this package because we will use fmt.Println() to display the final total."
-      ],
-      [
-        "func main() {",
-        "Define the main function, which is the starting point of an executable Go program. The func keyword declares a function, and main is its name. The opening curly brace begins the function body, where we will write the instructions."
-      ],
-      [
-        "\ttotal := 0",
-        "Create a variable named total and initialize it to zero. The := operator declares the variable and allows Go to infer its type from the assigned value. Since 0 is an integer, Go infers the type int. We declare total before the loop so its value can accumulate across all iterations."
-      ],
-      [
-        "\tfor i := 1; i <= 3; i++ {",
-        "Start a traditional Go for loop. It has three sections separated by semicolons. First, i := 1 initializes the loop variable with the starting value 1. Second, i <= 3 is the condition checked before every iteration. Third, i++ increases i by one after each iteration. This means the loop processes 1, 2, and 3. When i becomes 4, the condition becomes false and the loop stops."
-      ],
-      [
-        "\t\ttotal += i",
-        "Add the current value of i to total. The += operator adds the current number to the existing total and stores the result back in total. The value changes from 0 to 1, then 3, and finally 6. This is how the program maintains a running sum."
-      ],
-      [
-        "\t}",
-        "Close the loop body. Go returns to the loop's update section, increases i by one, and checks the condition again. When i reaches 4, the condition is false and execution continues after the loop."
-      ],
-      [
-        "\tfmt.Println(total)",
-        "Display the final value of total using fmt.Println(). This instruction runs after the loop has completed all three iterations. The calculated sum is 6, so the program prints 6."
-      ],
-      [
-        "}",
-        "Close the main function. The program has completed its calculation and displayed the final total."
-      ]
-    ],
-
     rust: [
       [
         "fn main() {",
@@ -206,9 +167,6 @@ export const loops: Topic = {
     java:
       "class Main {\n  public static void main(String[] args) {\n    int total = 0;\n    for (int i = 1; i <= 3; i++) {\n        total -= i;\n    }\n    System.out.println(total);\n  }\n}",
 
-    go:
-      "package main\nimport \"fmt\"\nfunc main() {\n\ttotal := 0\n\tfor i := 1; i <= 3; i++ {\n\t\ttotal -= i\n\t}\n\tfmt.Println(total)\n}",
-
     python:
       "total = 0\nfor i in range(1, 4):\n    total -= i\nprint(total)"
   }
@@ -277,3 +235,40 @@ export const javaLoops = [
     ]
   }
 ] satisfies { title: string; lines: [string, string][] }[];
+
+export const goLoops: Topic = {
+  guide: {
+    category: "Basics",
+    tags: "Loops,Go",
+    description: "A stall sells one bun on Monday, two on Tuesday and three on Wednesday. How many sold?",
+    overview: "A loop repeats steps. A counter keeps track of the current turn.",
+    rule: "Use for to set a starting value, a test and a change.",
+    use: "Repeat the same calculation for many days.",
+    avoid: "Skip the loop for a single known price.",
+    why: "One addition works on every turn.",
+    how: "Start at zero and add each day’s count.",
+    mistakes: "Resetting total inside the loop loses earlier days.",
+    uses: "A shop can add up daily sales.",
+  },
+  id: "loops",
+  title: "Loops",
+  realWorld: "A stall sells one bun on Monday, two on Tuesday and three on Wednesday. How many sold?",
+  idea: "Use for to set a starting value, a test and a change.",
+  bridge: "Python can count with range. Go can put the start, test and change on one line.",
+  predict: { question: "What total appears?", answer: "6" },
+  expected: "6",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\ttotal := 0", "Start with nothing counted. Keep this number between turns."],
+      ["\tfor i := 1; i <= 3; i++ {", "Start i at one and continue while it is at most three. The two plus signs add one after each turn."],
+      ["\t\ttotal += i", "Add the current count to total. The sign += saves the new sum."],
+      ["\t}", "End this turn. Increase i and check the test again."],
+      ["\tfmt.Println(total)", "Show the final sum. This runs once after the loop."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\n\nfunc main() {\n    stars := 0\n    for turn := 0; turn < 4; turn++ {\n        stars = 2\n    }\n    fmt.Println(stars)\n}" },
+};

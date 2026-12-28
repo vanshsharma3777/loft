@@ -87,33 +87,6 @@ export const variables: Topic = {
       ["print(price * qty)","The star multiplies the two values. The print command shows the answer."],
     ],
 
-    go: [
-      [
-        "package main",
-        "Every executable Go program belongs to a package. The package name main tells Go that this package contains a program that can be run directly. This line identifies the package; it does not create any variables yet."
-      ],
-      [
-        'import "fmt"',
-        "Import the fmt package, which provides tools for formatted input and output. We need it because we will use fmt.Println() to display the calculation result."
-      ],
-      [
-        "func main() {",
-        "Define the main function, which is where an executable Go program begins running. The curly brace opens the function body. We will declare our variables and perform the calculation inside it."
-      ],
-      [
-        "\tprice, qty := 40, 2",
-        "Declare two variables named price and qty and assign them their initial values. The := operator is Go's short variable declaration. It creates the variables and lets Go infer their types from the assigned values. Both values are integers, so price stores 40 and qty stores 2."
-      ],
-      [
-        "\tfmt.Println(price * qty)",
-        "Use fmt.Println() to display the result. The * operator multiplies the values stored in price and qty. Go calculates 40 × 2 and prints 80. The calculation does not change the original variable values."
-      ],
-      [
-        "}",
-        "Close the main function. This marks the end of the instructions that the program executes when it starts."
-      ]
-    ],
-
     java: [
       [
         "class Main {",
@@ -173,13 +146,44 @@ export const variables: Topic = {
     python:
       'price = "40"\nprint(price * 2)',
 
-    go:
-      'package main\nimport "fmt"\nfunc main() {\n\tvar price int = "40"\n\tfmt.Println(price * 2)\n}',
-
     java:
       "class Main {\n  public static void main(String[] args) {\n    int price = 40;\n    int qty = 2;\n    System.out.println(price + qty);\n  }\n}",
 
     rust:
       'fn main() {\n    let price = 40;\n    let qty = 2;\n    println!("{}", price + qty);\n}'
   }
+};
+
+export const goVariables: Topic = {
+  guide: {
+    category: "Basics",
+    tags: "Variables,Go",
+    description: "Two tickets cost 40 each. What is the bill?",
+    overview: "A variable gives a value a name. Use the name again when you need the value.",
+    rule: "Inside a function, := creates a new variable and gives it a value.",
+    use: "Name prices and counts that can change.",
+    avoid: "Skip a new name when the old one still fits.",
+    why: "Changing one price updates the whole calculation.",
+    how: "Save the cost and count together, then multiply.",
+    mistakes: "Use = to change a name you already made. Two old names alone cannot use := again.",
+    uses: "A checkout multiplies a price by a quantity.",
+  },
+  id: "variables",
+  title: "Variables",
+  realWorld: "Two tickets cost 40 each. What is the bill?",
+  idea: "Inside a function, := creates a new variable and gives it a value.",
+  bridge: "Python uses = for a new name. Go can create two names at once with :=.",
+  predict: { question: "What is the bill?", answer: "80" },
+  expected: "80",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tprice, qty := 40, 2", "The name price gets 40. The name qty stands for quantity and gets 2."],
+      ["\tfmt.Println(price * qty)", "The star means multiply. Println shows the answer and starts a new line."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\n\nfunc main() {\n    seats := 36\n    taken := 9\n    free := seats - taken\n    fmt.Println(seats - free)\n}" },
 };

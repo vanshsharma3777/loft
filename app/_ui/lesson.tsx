@@ -28,6 +28,29 @@ export const differences = {
   java: "Java puts fact inside Main. A class is a group of related code.",
 };
 type Neighbors = ReturnType<typeof lessonLinks>;
+const goConnections: Record<string, string> = {
+  "strings": "you gave numbers names, and now you’ll store text.",
+  "conditions": "you made a message, and now a test chooses the message.",
+  "switch": "you chose one of two paths, and now you’ll choose among several.",
+  "loops": "you chose a day, and now you’ll visit several days.",
+  "functions": "you repeated a step in one place, and now you’ll call it by name.",
+  "recursion": "you called a function from main, and now a function will call itself.",
+  "lists-and-dictionaries": "you counted possible orders, and now you’ll keep items in a specific order.",
+  "pointers": "you changed an entry by name, and now you’ll change a number through its address.",
+  "structs-and-interfaces": "you passed an address, and now you’ll pass a value for what it can do.",
+  "methods": "you called a method through an interface, and now you’ll write one that changes its receiver.",
+  "embedding": "you gave one type a method, and now a larger type will reuse it.",
+  "generics": "you reused a part, and now you’ll reuse a design with different types.",
+  "errors": "you chose a type for a box, and now you’ll check whether text can become a number.",
+  "defer": "you returned early on an error, and now you’ll arrange cleanup even on that path.",
+  "panic-and-recover": "you scheduled cleanup, and now a deferred call will catch a sudden stop.",
+  "concurrency": "you isolated one failed job, and now you’ll let two jobs make progress.",
+  "mutex-and-waitgroup": "you waited for one message, and now you’ll wait for two workers.",
+  "select": "you waited for every gate, and now you’ll take just one ready message.",
+  "context": "you checked ready channels, and now one will signal cancellation.",
+  "packages": "you imported context, and now you’ll combine tools from two packages.",
+  "testing": "you reused package code, and now you’ll check a function before others reuse it.",
+};
 const pythonConnections: Record<string, string> = {
   strings: "you named numbers, and now you’ll name and join text.",
   conditions: "you built a message, and now a test will choose which message to show.",
@@ -83,6 +106,7 @@ type Props = { lesson: Lesson; lang: Lang };
 function LessonView({ lesson, lang, neighbors }: Props & { neighbors?: Neighbors }) {
   const { previous, next } = neighbors ?? {};
   const { id, title, code, guide } = lesson;
+  const connection = lang === "go" ? goConnections[id] : lang === "python" ? pythonConnections[id] : undefined;
   const lines = code[lang];
   const level = info[id]?.[0];
   const [line, choose] = useState(0);
@@ -175,8 +199,8 @@ function LessonView({ lesson, lang, neighbors }: Props & { neighbors?: Neighbors
       <div className="meta"><Jump to="/learn">{neighbors?.group ?? guide.category}</Jump>{level && <span> / {level}</span>}</div>
       <h1>{title}</h1>
       {previous && <p className="priorTopic">
-        {lang === "python" && pythonConnections[id]
-          ? <>In <Jump to={"/learn/" + previous.id}>{previous.title}</Jump>, {pythonConnections[id]}</>
+        {connection
+          ? <>In <Jump to={"/learn/" + previous.id}>{previous.title}</Jump>, {connection}</>
           : <>After <Jump to={"/learn/" + previous.id}>{previous.title}</Jump>, the next step is {title}.</>}
       </p>}
       <p>{guide.description}</p>

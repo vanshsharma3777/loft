@@ -106,49 +106,6 @@ export const conditions: Topic = {
       ["    print(\"Paid\")","Show Paid for a smaller order. Try a total of 49 to reach this line."],
     ],
 
-    go: [
-      [
-        "package main",
-        "Every executable Go program belongs to a package. The package name main tells Go that this package contains an executable program. Think of it as identifying the type of program we are building."
-      ],
-      [
-        'import "fmt"',
-        "Import the fmt package, which provides functions for displaying text and other formatted output. We need this package because we will use fmt.Println() to show whether the customer gets free or paid delivery."
-      ],
-      [
-        "func main() {",
-        "The main function is the starting point of an executable Go program. When you run the program, execution begins here. The curly brace opens the function body, where we will write our instructions."
-      ],
-      [
-        "    total := 50",
-        "Create a variable named total and store the number 50 in it. The := operator tells Go to declare the variable and automatically determine its type from the assigned value. Since 50 is a whole number, Go infers the type int. This value represents the customer's order amount."
-      ],
-      [
-        "    if total >= 50 {",
-        "The if keyword starts our decision. The expression total >= 50 checks whether the order amount is at least 50. Since total contains 50, the expression evaluates to true. The opening curly brace begins the block that will execute when the condition is true."
-      ],
-      [
-        '        fmt.Println("Free")',
-        "Display Free using fmt.Println(). This instruction belongs to the if block and executes because the condition is true. The customer qualifies for free delivery."
-      ],
-      [
-        "    } else {",
-        "The closing brace ends the if block. The else keyword introduces the alternative path, which runs when the condition is false. The next opening brace begins the else block. Since our order qualifies, Go skips this block."
-      ],
-      [
-        '        fmt.Println("Paid")',
-        "Display Paid when the order amount is below 50. This instruction executes only if the condition is false. For our current amount of 50, this line is skipped."
-      ],
-      [
-        "    }",
-        "Close the conditional statement. Both the if and else branches are now complete. Only the branch selected by the condition has been executed."
-      ],
-      [
-        "}",
-        "Close the main function. The program has finished making its delivery decision."
-      ]
-    ],
-
     rust: [
       [
         "fn main() {",
@@ -232,13 +189,48 @@ export const conditions: Topic = {
     python:
       'total = 50\nif total > 50:\n    print("Free")\nelse:\n    print("Paid")',
 
-    go:
-      'package main\nimport "fmt"\nfunc main() {\n    total := 50\n    if total > 50 {\n        fmt.Println("Free")\n    } else {\n        fmt.Println("Paid")\n    }\n}',
-
     rust:
       'fn main() {\n    let total = 50;\n    if total > 50 {\n        println!("Free");\n    } else {\n        println!("Paid");\n    }\n}',
 
     java:
       'class Main {\n    public static void main(String[] args) {\n        int total = 50;\n        if (total > 50) {\n            System.out.println("Free");\n        } else {\n            System.out.println("Paid");\n        }\n    }\n}'
   }
+};
+
+export const goConditions: Topic = {
+  guide: {
+    category: "Basics",
+    tags: "Conditions,Go",
+    description: "Delivery is free from 50 up. What happens at exactly 50?",
+    overview: "A condition is a test that gives a yes or no answer. The word if chooses what to do when the answer is yes.",
+    rule: "Use else for the other choice.",
+    use: "Check whether a customer qualifies for a deal.",
+    avoid: "Skip the test when both choices do the same thing.",
+    why: "A clear rule gives customers the same deal.",
+    how: "Compare the order with the limit and print one result.",
+    mistakes: "Using > leaves out the exact limit. Include the equals sign.",
+    uses: "A ticket office can check whether seats remain.",
+  },
+  id: "conditions",
+  title: "Conditions",
+  realWorld: "Delivery is free from 50 up. What happens at exactly 50?",
+  idea: "Use else for the other choice.",
+  bridge: "Python groups steps with spaces. Go puts each group inside braces.",
+  predict: { question: "Which delivery message appears?", answer: "Free" },
+  expected: "Free",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\ttotal := 50", "Store the order amount. Try changing it to 49 later."],
+      ["\tif total >= 50 {", "The sign >= includes the limit itself. Enter this group if the test passes."],
+      ["\t\tfmt.Println(\"Free\")", "Show the free delivery message. Only the first choice reaches this line."],
+      ["\t} else {", "Close the first group and open the other one. This part runs if the test failed."],
+      ["\t\tfmt.Println(\"Paid\")", "Show that delivery costs extra. This only happens below the limit."],
+      ["\t}", "End the choice. Both paths continue here."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\n\nfunc main() {\n    temp := 0\n    if temp > 0 {\n        fmt.Println(\"Ice\")\n    } else {\n        fmt.Println(\"Water\")\n    }\n}" },
 };

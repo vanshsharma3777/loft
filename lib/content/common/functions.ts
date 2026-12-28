@@ -65,120 +65,6 @@ export const functions: Topic = {
       ["result = add(10, 20)","Call the function with two group sizes. Save its answer as result."],
       ["print(result)","Show the stored total. This line runs after add returns."],
     ],
-    go: [
-      [
-        "package main",
-        "Every executable Go program belongs to a package. The package name main identifies this as an executable program."
-      ],
-      [
-        "import \"fmt\"",
-        "Import the fmt package, which provides formatted input and output functions. We need it to display the results using fmt.Println()."
-      ],
-      [
-        "func add(a int, b int) int {",
-        "Declare a named function called add using the func keyword. It accepts two integer parameters, a and b, and returns an integer. The final int in the signature specifies the return type."
-      ],
-      [
-        "\treturn a + b",
-        "Calculate the sum of a and b and return it to the caller. Go requires the returned value to match the function's declared return type."
-      ],
-      [
-        "}",
-        "Close the add function."
-      ],
-      [
-        "func divide(a, b float64) (float64, float64) {",
-        "Define a function named divide that accepts two float64 parameters and returns two float64 values. Go supports multiple return values, which are useful when a function needs to provide more than one result."
-      ],
-      [
-        "\treturn a / b, a",
-        "Return two values: the result of dividing a by b and the original value of a. Both returned values must match the declared return types."
-      ],
-      [
-        "}",
-        "Close the divide function."
-      ],
-      [
-        "func sum(numbers ...int) int {",
-        "Define a variadic function. The ...int syntax allows the function to accept any number of integer arguments. Inside the function, numbers behaves like a slice of integers."
-      ],
-      [
-        "\ttotal := 0",
-        "Create a variable named total and initialize it to zero. Go automatically determines its type as int."
-      ],
-      [
-        "\tfor _, number := range numbers {",
-        "Iterate over all integers supplied to the function. The underscore ignores the index, while number receives each element's value."
-      ],
-      [
-        "\t\ttotal += number",
-        "Add the current number to the running total."
-      ],
-      [
-        "\t}",
-        "Close the for loop."
-      ],
-      [
-        "\treturn total",
-        "Return the final sum after all elements have been processed."
-      ],
-      [
-        "}",
-        "Close the sum function."
-      ],
-      [
-        "type Calculator struct{}",
-        "Define a struct named Calculator. Go uses structs to group data, and methods can be associated with struct types."
-      ],
-      [
-        "func (c Calculator) Multiply(a, b int) int {",
-        "Define a method named Multiply with a Calculator receiver. The receiver c associates this function with the Calculator type. Unlike a regular function, this method can be called using a Calculator value."
-      ],
-      [
-        "\treturn a * b",
-        "Multiply the two integer parameters and return the result."
-      ],
-      [
-        "}",
-        "Close the Multiply method."
-      ],
-      [
-        "func main() {",
-        "Define the main function, which is the entry point of the Go program."
-      ],
-      [
-        "\tresult := add(10, 20)",
-        "Call the add function with two arguments and store its returned value in result."
-      ],
-      [
-        "\tfmt.Println(\"Sum:\", result)",
-        "Display the calculated sum using fmt.Println()."
-      ],
-      [
-        "\tfirst, second := divide(10, 2)",
-        "Call divide and receive both returned values. Go allows multiple values to be assigned to multiple variables in a single statement."
-      ],
-      [
-        "\tfmt.Println(\"Division:\", first, \"Original:\", second)",
-        "Display both values returned by divide."
-      ],
-      [
-        "\tfmt.Println(\"Total:\", sum(10, 20, 30))",
-        "Call the variadic sum function with three arguments. It returns 60, which is displayed."
-      ],
-      [
-        "\tcalculator := Calculator{}",
-        "Create a Calculator value using a struct literal. We will use this value to call the Multiply method."
-      ],
-      [
-        "\tfmt.Println(\"Product:\", calculator.Multiply(4, 5))",
-        "Call the Multiply method using the calculator value. The method returns 20, which is displayed."
-      ],
-      [
-        "}",
-        "Close the main function."
-      ]
-    ],
     rust: [
       [
         "fn add(a: i32, b: i32) -> i32 {",
@@ -418,8 +304,44 @@ export const functions: Topic = {
   },
   fix: {
     python: "def add(a, b):\n    return a + b\n\nresult = add(10, 20)\nprint(result)\n\ndef multiply(a, b=2):\n    return a * b\n\nprint(multiply(5))\n\nsquare = lambda n: n * n\nprint(square(5))",
-    go: "package main\nimport \"fmt\"\n\nfunc add(a int, b int) int {\n\treturn a + b\n}\n\nfunc divide(a, b float64) (float64, float64) {\n\treturn a / b, a\n}\n\nfunc sum(numbers ...int) int {\n\ttotal := 0\n\tfor _, number := range numbers {\n\t\ttotal += number\n\t}\n\treturn total\n}\n\ntype Calculator struct{}\n\nfunc (c Calculator) Multiply(a, b int) int {\n\treturn a * b\n}\n\nfunc main() {\n\tfmt.Println(add(10, 20))\n\tfirst, second := divide(10, 2)\n\tfmt.Println(first, second)\n\tfmt.Println(sum(10, 20, 30))\n\tcalculator := Calculator{}\n\tfmt.Println(calculator.Multiply(4, 5))\n}",
     rust: "fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n\nfn multiply(a: i32, b: i32) -> i32 {\n    return a * b;\n}\n\nfn sum(numbers: &[i32]) -> i32 {\n    numbers.iter().sum()\n}\n\nstruct Calculator;\n\nimpl Calculator {\n    fn square(n: i32) -> i32 {\n        n * n\n    }\n\n    fn double(&self, n: i32) -> i32 {\n        n * 2\n    }\n}\n\nfn main() {\n    println!(\"{}\", add(10, 20));\n    println!(\"{}\", multiply(4, 5));\n    let numbers = [10, 20, 30];\n    println!(\"{}\", sum(&numbers));\n    println!(\"{}\", Calculator::square(5));\n    let calculator = Calculator;\n    println!(\"{}\", calculator.double(5));\n    let square = |n: i32| n * n;\n    println!(\"{}\", square(6));\n}",
     java: "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    static double add(double a, double b) {\n        return a + b;\n    }\n\n    static int multiply(int a, int b) {\n        return a * b;\n    }\n\n    static int sum(int... numbers) {\n        int total = 0;\n        for (int number : numbers) {\n            total += number;\n        }\n        return total;\n    }\n\n    int subtract(int a, int b) {\n        return a - b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(10, 20));\n        System.out.println(add(2.5, 3.5));\n        System.out.println(multiply(4, 5));\n        System.out.println(sum(10, 20, 30));\n        Main obj = new Main();\n        System.out.println(obj.subtract(20, 5));\n    }\n}"
   }
+};
+
+export const goFunctions: Topic = {
+  guide: {
+    category: "Basics",
+    tags: "Functions,Go",
+    description: "Two groups bring 10 and 20 books. How can a library reuse the addition step?",
+    overview: "A function is a named set of steps. Calling it runs those steps with values you supply.",
+    rule: "Use return to send an answer to the caller.",
+    use: "Name a calculation you will use again.",
+    avoid: "Skip extra functions that only repeat another name.",
+    why: "A function keeps one rule in one place.",
+    how: "Call add with both counts and print its result.",
+    mistakes: "Printing an answer does not send it back. Return the number before printing it in main.",
+    uses: "A library can combine counts from different donations.",
+  },
+  id: "functions",
+  title: "Functions",
+  realWorld: "Two groups bring 10 and 20 books. How can a library reuse the addition step?",
+  idea: "Use return to send an answer to the caller.",
+  bridge: "Python uses def. Go uses func and says what kind of value comes back.",
+  predict: { question: "What number follows Sum:?", answer: "30" },
+  expected: "30",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func add(a int, b int) int {", "Define add with inputs a and b. The word int means whole number and the final int describes the answer."],
+      ["\treturn a + b", "Add the two counts. Send their sum back."],
+      ["}", "Close the function. It runs only when called."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tresult := add(10, 20)", "Call add with the two counts. Store the answer as result."],
+      ["\tfmt.Println(\"Sum:\", result)", "Print a label and the number. Println adds a space between them."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\nfunc doublePrice(n int) int { return n + 2 }\nfunc main() { fmt.Println(doublePrice(7)) }" },
 };

@@ -11,6 +11,12 @@ export default challenge(
   },
   {
     python: ["shelf = \"B\"\nslot = \"12\"\nprint(shelf + \" \" + slot)", '" "', '"-"'],
+    go: [`package main
+import "fmt"
+func main() {
+	shelf, slot := "B", "12"
+	fmt.Println(shelf + " " + slot)
+}`, '" "', '"-"'],
     java: [`class Main {
   public static void main(String[] args) {
     String shelf = "B";

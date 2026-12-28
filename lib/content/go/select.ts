@@ -1,0 +1,42 @@
+import type { Topic } from "../../content";
+
+export const goSelect: Topic = {
+  guide: {
+    category: "Concurrency",
+    tags: "Select,Go",
+    description: "A desk checks a pickup queue and a delivery queue. Which message can it read now?",
+    overview: "A select chooses a channel action that is ready. A buffered channel has room to hold a message before anyone receives it.",
+    rule: "Use a case for each send or receive you can handle.",
+    use: "Wait for whichever source has news.",
+    avoid: "Use a plain receive when only one channel matters.",
+    why: "A quiet queue should not hold up a busy one.",
+    how: "Fill only the delivery queue and choose the ready receive.",
+    mistakes: "If several cases are ready Go can pick any of them. The first case has no special priority.",
+    uses: "A service can wait for a reply or a signal to stop.",
+  },
+  id: "select",
+  title: "Select",
+  realWorld: "A desk checks a pickup queue and a delivery queue. Which message can it read now?",
+  idea: "Use a case for each send or receive you can handle.",
+  bridge: "Python queues can hold messages. Go select can wait on several channels at once.",
+  predict: { question: "Which message is printed?", answer: "Parcel 7" },
+  expected: "Parcel 7",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tpickup := make(chan string, 1)", "Make a channel with room for one message. Leave it empty."],
+      ["\tdelivery := make(chan string, 1)", "Prepare a second channel. It can also store one message."],
+      ["\tdelivery <- \"Parcel 7\"", "Put a parcel notice into delivery. The free space lets the send finish now."],
+      ["\tselect {", "Check the channel actions below. Choose one that can proceed."],
+      ["\tcase msg := <-pickup:", "Try to receive from pickup. This case waits because the channel is empty."],
+      ["\t\tfmt.Println(msg)", "Show a pickup message if this case wins. It has no message here."],
+      ["\tcase msg := <-delivery:", "Try to receive from delivery. The waiting notice makes this case ready."],
+      ["\t\tfmt.Println(msg)", "Print the notice. Only one case runs."],
+      ["\t}", "End the selection. The other queue remains untouched."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\nfunc main() {\n\tsensor := make(chan int, 1)\n\tbackup := make(chan int, 1)\n\tdefer close(backup)\n\tsensor <- 18\n\tselect {\n\tcase value := <-backup:\n\t\tfmt.Println(value)\n\tdefault:\n\t\tfmt.Println(\"Idle\")\n\t}\n}" },
+};

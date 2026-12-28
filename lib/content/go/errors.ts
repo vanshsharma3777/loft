@@ -1,0 +1,40 @@
+import type { Topic } from "../../content";
+
+export const goErrors: Topic = {
+  guide: {
+    category: "Errors",
+    tags: "Errors,Go",
+    description: "A ticket machine gets the word two instead of digits. How can it explain the problem?",
+    overview: "An error is a value that reports a failed step. Go functions often return a result and an error together.",
+    rule: "Check the error before using the result. A nil error means no failure was reported.",
+    use: "Handle ordinary problems like an invalid number.",
+    avoid: "Do not stop the whole program for a typing mistake.",
+    why: "A clear message helps the passenger try again.",
+    how: "Try to read a number and stop early if that fails.",
+    mistakes: "Ignoring the error can make bad input look like zero.",
+    uses: "A checkout can ask for a valid quantity.",
+  },
+  id: "errors",
+  title: "Errors",
+  realWorld: "A ticket machine gets the word two instead of digits. How can it explain the problem?",
+  idea: "Check the error before using the result. A nil error means no failure was reported.",
+  bridge: "Python can raise an exception. Go often returns an error alongside the answer.",
+  predict: { question: "Which message appears?", answer: "Use digits" },
+  expected: "Use digits",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["import \"strconv\"", "Load the standard package for converting text and numbers. A package is a group of related Go code."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tseat, err := strconv.Atoi(\"two\")", "Atoi tries to turn text into a whole number. Save both the result and the error."],
+      ["\tif err != nil {", "The sign != means different from. Enter this block if an error came back."],
+      ["\t\tfmt.Println(\"Use digits\")", "Explain how to type the seat. This message replaces the unusable number."],
+      ["\t\treturn", "Leave main now. The bad seat will never print."],
+      ["\t}", "Close the error path. Only a successful read reaches the next step."],
+      ["\tfmt.Println(seat)", "Show a valid number. Try replacing the word with quoted digits."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\nimport \"strconv\"\nfunc main() {\n\tguests, err := strconv.Atoi(\"12\")\n\tif err == nil {\n\t\tfmt.Println(\"Invalid\")\n\t\treturn\n\t}\n\tfmt.Println(guests)\n}" },
+};

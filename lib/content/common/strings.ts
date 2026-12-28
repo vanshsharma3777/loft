@@ -89,3 +89,39 @@ export const strings: Topic = {
 }`,
   },
 };
+
+export const goStrings: Topic = {
+  guide: {
+    category: "Basics",
+    tags: "Strings,Go",
+    description: "A school needs the first and last name on one badge. Where does the space go?",
+    overview: "A string is text. Double quotes mark the start and end of each string.",
+    rule: "Use + to join text, including spaces inside quotes.",
+    use: "Keep digits as text when leading zeros matter.",
+    avoid: "Use numbers for arithmetic.",
+    why: "Keep the names separate so a list can show the family name first.",
+    how: "Join two names with a space between them.",
+    mistakes: "Spaces outside quotes separate code. They do not add spaces to the badge.",
+    uses: "A mailing label joins a house number and street name.",
+  },
+  id: "strings",
+  title: "Strings",
+  realWorld: "A school needs the first and last name on one badge. Where does the space go?",
+  idea: "Use + to join text, including spaces inside quotes.",
+  bridge: "Python also joins strings with +. Go uses double quotes for these strings.",
+  predict: { question: "What full name appears on the badge?", answer: "Mira Shah" },
+  expected: "Mira Shah",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tfirst := \"Mira\"", "Store the given name. The quotes mark text."],
+      ["\tlast := \"Shah\"", "Keep the family name under last. You can change it separately."],
+      ["\tbadge := first + \" \" + last", "Join the three pieces from left to right. The middle piece is one space."],
+      ["\tfmt.Println(badge)", "Print the finished name. The quotes stay out of the output."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\nfunc main() {\n\tshelf, slot := \"B\", \"12\"\n\tfmt.Println(shelf + \" \" + slot)\n}" },
+};

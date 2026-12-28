@@ -44,68 +44,6 @@ export const switchCase: Topic = {
   },
   expected: "Wednesday",
   code: {
-    go: [
-      [
-        "package main",
-        "Every executable Go program belongs to a package. The package name main tells Go that this package contains an executable program."
-      ],
-      [
-        "import \"fmt\"",
-        "Import the fmt package, which provides functions for formatted input and output. We need it because we will use fmt.Println() to display the selected weekday."
-      ],
-      [
-        "func main() {",
-        "Define the main function, which is the entry point of the Go program. Program execution starts from this function."
-      ],
-      [
-        "\tday := 3",
-        "Declare a variable named day and assign it the integer value 3. The := operator allows Go to automatically determine the variable's type from its assigned value."
-      ],
-      [
-        "\tswitch day {",
-        "Start a switch statement that evaluates the value stored in day. Go compares this value against the case expressions to determine which block should execute."
-      ],
-      [
-        "\tcase 1:",
-        "Define the first case, which matches when day contains the value 1."
-      ],
-      [
-        "\t\tfmt.Println(\"Monday\")",
-        "Display Monday when the value matches case 1. fmt.Println() prints the text and adds a new line."
-      ],
-      [
-        "\tcase 2:",
-        "Define another case that matches the integer value 2."
-      ],
-      [
-        "\t\tfmt.Println(\"Tuesday\")",
-        "Display Tuesday when day contains 2."
-      ],
-      [
-        "\tcase 3:",
-        "Define a case that matches the integer value 3. Since day currently contains 3, this case will execute."
-      ],
-      [
-        "\t\tfmt.Println(\"Wednesday\")",
-        "Display Wednesday when the third case matches. This is the instruction that executes for our example."
-      ],
-      [
-        "\tdefault:",
-        "Define the default case. It executes when none of the other case expressions match the value being evaluated."
-      ],
-      [
-        "\t\tfmt.Println(\"Invalid day\")",
-        "Display Invalid day when the variable contains a value other than the available cases."
-      ],
-      [
-        "\t}",
-        "Close the switch statement. Go automatically exits the selected case after executing it, so an explicit break statement is not required."
-      ],
-      [
-        "}",
-        "Close the main function. The Go program is now complete."
-      ]
-    ],
     java: [
       [
         "public class Main {",
@@ -182,7 +120,49 @@ export const switchCase: Topic = {
     ]
   },
   fix: {
-    go: "package main\nimport \"fmt\"\nfunc main() {\n\tday := 3\n\tswitch day {\n\tcase 1:\n\t\tfmt.Println(\"Monday\")\n\tcase 2:\n\t\tfmt.Println(\"Tuesday\")\n\tcase 3:\n\t\tfmt.Println(\"Wednesday\")\n\tdefault:\n\t\tfmt.Println(\"Invalid day\")\n\t}\n}",
     java: "public class Main {\n    public static void main(String[] args) {\n        int day = 3;\n        switch (day) {\n            case 1:\n                System.out.println(\"Monday\");\n                break;\n            case 2:\n                System.out.println(\"Tuesday\");\n                break;\n            case 3:\n                System.out.println(\"Wednesday\");\n                break;\n            default:\n                System.out.println(\"Invalid day\");\n        }\n    }\n}"
   }
+};
+
+export const goSwitch: Topic = {
+  guide: {
+    category: "Basics",
+    tags: "Switch,Go",
+    description: "A three-day event uses day numbers. Which weekday is day three?",
+    overview: "A switch compares one value with choices called cases. The first matching case runs.",
+    rule: "Use default when no case matches.",
+    use: "Match one number against several known values.",
+    avoid: "Use if for one yes or no check.",
+    why: "Each weekday stays beside its number.",
+    how: "Read the day, find its case and print the label.",
+    mistakes: "Go stops after the matching case. You usually need no break command.",
+    uses: "A menu can turn a button number into an action.",
+  },
+  id: "switch",
+  title: "Switch",
+  realWorld: "A three-day event uses day numbers. Which weekday is day three?",
+  idea: "Use default when no case matches.",
+  bridge: "Python has match and case. Go uses switch and a default choice.",
+  predict: { question: "Which weekday appears?", answer: "Wednesday" },
+  expected: "Wednesday",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tday := 3", "Save the event day. The first day is Monday."],
+      ["\tswitch day {", "Compare day with each case. The braces hold all the choices."],
+      ["\tcase 1:", "Check for the first day. A match runs the next line."],
+      ["\t\tfmt.Println(\"Monday\")", "Print the first weekday. Go then leaves the switch."],
+      ["\tcase 2:", "Check for the second day. Other numbers skip this case."],
+      ["\t\tfmt.Println(\"Tuesday\")", "Print the second weekday. This ends the matching case."],
+      ["\tcase 3:", "Check for the last event day. Its number is three."],
+      ["\t\tfmt.Println(\"Wednesday\")", "Print the third weekday. Skip the default choice."],
+      ["\tdefault:", "Handle all remaining numbers. Try four to see this path."],
+      ["\t\tfmt.Println(\"Invalid day\")", "Explain that the event has no such day. No weekday is printed here."],
+      ["\t}", "Close the switch. The choice is complete."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\nfunc main() {\n    light := \"red\"\n    switch light {\n    case \"blue\": fmt.Println(\"Stop\")\n    default: fmt.Println(\"Wait\")\n    }\n}" },
 };

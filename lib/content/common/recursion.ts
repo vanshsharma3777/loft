@@ -88,37 +88,6 @@ export const recursion: Topic = {
       ["print(fact(4))","Start with four runners. Print the count once all smaller calls have returned."],
     ],
 
-    go: [
-      [
-        "package main",
-        "Every executable Go program belongs to a package. The package name main tells Go that this package contains an executable program. It identifies the package that can be run as a standalone application."
-      ],
-      [
-        'import "fmt"',
-        "Import the fmt package, which provides functions for displaying formatted output. We need this package because we will use fmt.Println() to display the factorial result."
-      ],
-      [
-        "func fact(n int) int {",
-        "Define a function named fact. It accepts an integer parameter called n and returns an integer. The first int describes the type of the input, while the second int describes the type of the returned result. When we call fact(4), the parameter n receives the value 4."
-      ],
-      [
-        "\tif n <= 1 { return 1 }",
-        "This is the base case, which defines when recursion should stop. The condition checks whether n is less than or equal to 1. If it is, the function immediately returns 1 instead of making another recursive call. This prevents the function from continuing indefinitely. For our example, the base case is reached when n becomes 1."
-      ],
-      [
-        "\treturn n * fact(n-1)",
-        "This is the recursive case. The function calls itself with n-1, making the input smaller by one. It waits for that smaller call to return and multiplies its result by the current value of n. The calls continue from 4 to 3, then 2, and finally 1. As they return, the results become 2, 6, and 24."
-      ],
-      [
-        "}",
-        "Close the fact function. Its base case and recursive calculation are now complete. Each call returns an integer to the function that called it."
-      ],
-      [
-        "func main() { fmt.Println(fact(4)) }",
-        "Define the main function, which is where the Go program starts executing. Inside it, call fact(4) and pass the returned result to fmt.Println(). This begins the recursive process and displays the final result. The output is 24."
-      ]
-    ],
-
     rust: [
       [
         "fn fact(n: u64) -> u64 {",
@@ -181,10 +150,44 @@ export const recursion: Topic = {
     java:
       "public class Main {\n  static int fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n);\n  }\n  public static void main(String[] a) { System.out.println(fact(4)); }\n}",
 
-    go:
-      'package main\nimport "fmt"\nfunc fact(n int) int {\n\tif n <= 1 { return 1 }\n\treturn n * fact(n)\n}\nfunc main() { fmt.Println(fact(4)) }',
-
     rust:
       'fn fact(n: u64) -> u64 {\n    if n <= 1 { return 1; }\n    n * fact(n)\n}\nfn main() { println!("{}", fact(4)); }'
   }
+};
+
+export const goRecursion: Topic = {
+  guide: {
+    category: "Basics",
+    tags: "Recursion,Go",
+    description: "Four runners line up. How many different orders can they choose?",
+    overview: "Recursion means a function calls itself on a smaller problem. A base case gives the answer that stops those calls.",
+    rule: "Every call must get closer to a stopping point.",
+    use: "Count orders by choosing one runner at a time.",
+    avoid: "Use a loop for a long simple count.",
+    why: "After one choice the same question remains for fewer runners.",
+    how: "Multiply the choices for each spot until only one order remains.",
+    mistakes: "Calling fact with the same number never gets closer to stopping.",
+    uses: "A folder search can visit folders inside other folders.",
+  },
+  id: "recursion",
+  title: "Recursion",
+  realWorld: "Four runners line up. How many different orders can they choose?",
+  idea: "Every call must get closer to a stopping point.",
+  bridge: "Python and Go both allow a function to call itself. Go states the number type at the start.",
+  predict: { question: "How many orders are there?", answer: "24" },
+  expected: "24",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func fact(n int) int {", "Define a function for counting orders. This count is called a factorial."],
+      ["\tif n <= 1 { return 1 }", "Base case means stop here. Zero or one runner has just one order."],
+      ["\treturn n * fact(n-1)", "Choose one of n runners first. Multiply by the number of orders for the others."],
+      ["}", "End the function. Each call sends its answer back to the previous one."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tfmt.Println(fact(4))", "Start with four runners. Print the count once all calls return."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\n\nfunc bricks(rows int) int {\n    if rows == 0 { return 1 }\n    return rows + bricks(rows - 1)\n}\n\nfunc main() {\n    fmt.Println(bricks(4))\n}" },
 };

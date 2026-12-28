@@ -1,0 +1,43 @@
+import type { Topic } from "../../content";
+
+export const goMethods: Topic = {
+  guide: {
+    category: "Types",
+    tags: "Methods,Go",
+    description: "A gift card holds five credits. How can it reject a purchase of seven?",
+    overview: "A method is a function with a receiver, the value it works on. Encapsulation keeps data and rules together.",
+    rule: "Give the card a spending method and keep its balance field private to the package.",
+    use: "Let the card check every purchase.",
+    avoid: "Use a plain function if no particular value owns the action.",
+    why: "One spending rule prevents an overdraft through this method.",
+    how: "Try an expensive purchase, then a smaller one.",
+    mistakes: "A value receiver works on a copy. Use a pointer receiver to update the original card.",
+    uses: "A transit card can check the fare before paying.",
+  },
+  id: "methods",
+  title: "Methods",
+  realWorld: "A gift card holds five credits. How can it reject a purchase of seven?",
+  idea: "Give the card a spending method and keep its balance field private to the package.",
+  bridge: "Python puts self among the inputs. Go puts the receiver before the method name.",
+  predict: { question: "How many credits remain after both attempts?", answer: "3" },
+  expected: "3",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["type Card struct{ balance int }", "The field balance stores credits. Its lowercase name hides it from other packages."],
+      ["func (c *Card) Spend(cost int) {", "Attach Spend to a pointer to Card. The receiver c can change the original."],
+      ["\tif cost > 0 && cost <= c.balance {", "The two ampersands mean both tests must pass. Accept only a positive amount the card can cover."],
+      ["\t\tc.balance -= cost", "Subtract the price. Save the new amount in the same card."],
+      ["\t}", "End the check. An invalid cost leaves the card alone."],
+      ["}", "Finish Spend. The caller can use the card again."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tcard := Card{balance: 5}", "Make a card with five credits. This code is in the same package as Card."],
+      ["\tcard.Spend(7)", "Try to spend more than the balance. The method rejects it."],
+      ["\tcard.Spend(2)", "Try a smaller purchase. Go supplies the card’s address for this method."],
+      ["\tfmt.Println(card.balance)", "Read the remaining credits. Print the amount once."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\ntype Lamp struct{ on bool }\nfunc (l Lamp) Light() { l.on = true }\nfunc main() {\n\tlamp := Lamp{}\n\tlamp.Light()\n\tfmt.Println(lamp.on)\n}" },
+};

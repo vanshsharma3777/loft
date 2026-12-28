@@ -1,0 +1,43 @@
+import type { Topic } from "../../content";
+
+export const goPanicAndRecover: Topic = {
+  guide: {
+    category: "Errors",
+    tags: "Panic and recover,Go",
+    description: "One broken print job stops halfway. How can the printer report it and let the desk continue?",
+    overview: "A panic stops normal steps and runs deferred calls on the way out. A deferred function can use recover to catch the panic.",
+    rule: "Call recover directly in a deferred function on the same running task.",
+    use: "Isolate an unexpected failure at a clear boundary.",
+    avoid: "Use ordinary errors for expected problems like an empty tray.",
+    why: "The caller can keep working after a failed job is reported.",
+    how: "Trigger a sample panic, catch it and return to the desk.",
+    mistakes: "Recovery returns from the failed function. It does not resume at the broken line.",
+    uses: "A job runner can report a failed job before taking another.",
+  },
+  id: "panic-and-recover",
+  title: "Panic and recover",
+  realWorld: "One broken print job stops halfway. How can the printer report it and let the desk continue?",
+  idea: "Call recover directly in a deferred function on the same running task.",
+  bridge: "Unlike ordinary Python exceptions, Go panics are meant for exceptional failures. Return errors for routine failures.",
+  predict: { question: "Which message appears last?", answer: "Desk ready" },
+  expected: "Desk ready",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func printJob() {", "Give each job a separate function. This is where recovery will happen."],
+      ["\tdefer func() {", "Schedule a function with no name. Its body runs as printJob exits."],
+      ["\t\tif recover() != nil {", "Check whether a panic is in progress. Calling recover here stops it from spreading."],
+      ["\t\t\tfmt.Println(\"Job failed\")", "Report the failed job. The desk can now see what happened."],
+      ["\t\t}", "Close the check. A normal exit skips that message."],
+      ["\t}()", "The parentheses make this a call. The earlier defer delays it until exit."],
+      ["\tpanic(\"jam\")", "Simulate an unexpected jam. Normal work stops and the deferred call runs."],
+      ["}", "Finish the job after recovery. Control returns to its caller."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tprintJob()", "Run the job. Its own deferred function handles the jam."],
+      ["\tfmt.Println(\"Desk ready\")", "Show that the caller can continue. The failed job has ended."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\nfunc catch() {\n\tif recover() != nil { fmt.Println(\"Repair\") }\n}\nfunc main() {\n\tcatch()\n\tpanic(\"broken toy\")\n}" },
+};

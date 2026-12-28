@@ -1,3 +1,23 @@
+import { goVariables } from "./content/common/variables";
+import { goStrings } from "./content/common/strings";
+import { goConditions } from "./content/common/conditions";
+import { goSwitch } from "./content/common/switch";
+import { goLoops } from "./content/common/loops";
+import { goFunctions } from "./content/common/functions";
+import { goRecursion } from "./content/common/recursion";
+import { goListsAndDictionaries } from "./content/common/lists-and-dictionaries";
+import { goPointers } from "./content/go/pointers";
+import { goMethods } from "./content/go/methods";
+import { goEmbedding } from "./content/go/embedding";
+import { goGenerics } from "./content/common/generics";
+import { goErrors } from "./content/go/errors";
+import { goDefer } from "./content/go/defer";
+import { goPanicAndRecover } from "./content/go/panic-and-recover";
+import { goMutexAndWaitgroup } from "./content/go/mutex-and-waitgroup";
+import { goSelect } from "./content/go/select";
+import { goContext } from "./content/go/context";
+import { goPackages } from "./content/go/packages";
+import { goTesting } from "./content/go/testing";
 import { pythonTuplesAndSets } from "./content/python/tuples-and-sets";
 import { pythonModules } from "./content/common/modules";
 import { pythonExceptions } from "./content/python/exceptions";
@@ -77,6 +97,11 @@ export const lessonSources: Topic[] = [variables, loops, recursion, concurrency,
   pythonMethodOverriding, pythonPolymorphism, pythonAbstraction, pythonComprehensions,
   pythonClosures, pythonDecorators, pythonGenerators, pythonContextManagers,
   pythonThreads, pythonAsync, pythonConcurrency,
+  goVariables, goStrings, goConditions, goSwitch,
+  goLoops, goFunctions, goRecursion, goListsAndDictionaries,
+  goPointers, goMethods, goEmbedding, goGenerics,
+  goErrors, goDefer, goPanicAndRecover, goMutexAndWaitgroup,
+  goSelect, goContext, goPackages, goTesting,
 ];
 
 // Preserve the topic order and combined code used by comparison and old shares.
@@ -104,5 +129,5 @@ export const names = {java:"Java",go:"Go",python:"Python",rust:"Rust"};
 export const languages=Object.keys(names) as Lang[];
 export { javaLoops };
 export function examples(topic:Topic,lang:Lang){
- return topic===loops && lang==="java"?javaLoops:[{title:topic.title,lines:topic.code[lang]!}];
+ return topic.id === loops.id && lang==="java"?javaLoops:[{title:topic.title,lines:topic.code[lang]!}];
 }

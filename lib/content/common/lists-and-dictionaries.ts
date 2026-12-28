@@ -335,148 +335,6 @@ export const listsDictionaries: Topic = {
         "Close the main function."
       ]
     ],
-    go: [
-      [
-        "package main",
-        "Every executable Go program belongs to a package. The package name main identifies an executable program."
-      ],
-      [
-        "import \"fmt\"",
-        "Import the fmt package for formatted input and output."
-      ],
-      [
-        "func main() {",
-        "Define the main function, which is the entry point of the Go program."
-      ],
-      [
-        "    // Create a list-like collection",
-        "Go commonly uses slices for dynamically sized ordered collections."
-      ],
-      [
-        "    students := []string{\"Vansh\", \"Aman\", \"Rahul\"}",
-        "Create a slice of strings containing three student names. Unlike arrays, slices can grow and shrink dynamically."
-      ],
-      [
-        "    // Access elements",
-        "Slice elements can be accessed using zero-based indexes."
-      ],
-      [
-        "    fmt.Println(students[0])",
-        "Access the first element using index 0."
-      ],
-      [
-        "    fmt.Println(students[len(students)-1])",
-        "Use len() to find the slice length and calculate the index of its last element."
-      ],
-      [
-        "    // Add elements",
-        "Go provides the built-in append() function for adding elements to slices."
-      ],
-      [
-        "    students = append(students, \"Priya\")",
-        "Append Priya to the end of the slice. The returned slice must be assigned because append may allocate a new underlying array."
-      ],
-      [
-        "    // Update and remove elements",
-        "Slice elements can be updated through their indexes. Removing an element usually involves combining append() with slicing."
-      ],
-      [
-        "    students[0] = \"Vansh Sharma\"",
-        "Replace the first element with Vansh Sharma."
-      ],
-      [
-        "    students = append(students[:1], students[2:]...)",
-        "Remove the element at index 1 by joining the elements before and after it. The ... operator expands the second slice into individual arguments."
-      ],
-      [
-        "    // Iterate over a slice",
-        "Go provides range for iterating over collection elements."
-      ],
-      [
-        "    for index, student := range students {",
-        "Iterate through the slice. index receives the current position and student receives the corresponding value."
-      ],
-      [
-        "        fmt.Println(index, student)",
-        "Display the index and student name."
-      ],
-      [
-        "    }",
-        "Close the range loop."
-      ],
-      [
-        "    // Create a dictionary-like collection",
-        "Go uses maps to store key-value pairs."
-      ],
-      [
-        "    marks := map[string]int{",
-        "Create a map with string keys and integer values."
-      ],
-      [
-        "        \"Vansh\": 90,",
-        "Associate Vansh with 90 marks."
-      ],
-      [
-        "        \"Aman\":  85,",
-        "Associate Aman with 85 marks."
-      ],
-      [
-        "        \"Rahul\": 88,",
-        "Associate Rahul with 88 marks."
-      ],
-      [
-        "    }",
-        "Close the map literal."
-      ],
-      [
-        "    // Access map values",
-        "Map values can be retrieved using their keys."
-      ],
-      [
-        "    fmt.Println(marks[\"Vansh\"])",
-        "Retrieve the marks associated with Vansh."
-      ],
-      [
-        "    // Add and update entries",
-        "Assigning a value to a key inserts a new entry or replaces an existing value."
-      ],
-      [
-        "    marks[\"Priya\"] = 95",
-        "Insert a new entry for Priya."
-      ],
-      [
-        "    marks[\"Vansh\"] = 96",
-        "Update Vansh's marks."
-      ],
-      [
-        "    // Remove an entry",
-        "Go provides the built-in delete() function for removing map entries."
-      ],
-      [
-        "    delete(marks, \"Aman\")",
-        "Remove the entry associated with Aman."
-      ],
-      [
-        "    // Iterate over a map",
-        "The range keyword can iterate over map key-value pairs."
-      ],
-      [
-        "    for name, score := range marks {",
-        "Iterate through every map entry. name receives the key and score receives its value."
-      ],
-      [
-        "        fmt.Println(name, score)",
-        "Display the student name and associated marks."
-      ],
-      [
-        "    }",
-        "Close the map iteration loop."
-      ],
-      [
-        "}",
-        "Close the main function."
-      ]
-    ]
   },
   bridge: "Lists and dictionaries represent two fundamental ways of organizing collections of data. Lists store values in an ordered sequence and are useful when elements need to be accessed through their positions. Dictionaries store values using keys and are useful when information needs to be retrieved through an identifier. The names and implementations differ across programming languages. Python provides list and dict directly, Java uses ArrayList and HashMap, C++ uses vector and unordered_map, Rust uses Vec and HashMap, Go uses slices and maps, and JavaScript uses arrays and Map objects. Some implementations also provide additional guarantees. For example, Java's ArrayList supports indexed access, Rust's Vec manages ownership of its elements, and Go slices are descriptors over underlying arrays. Understanding these differences helps developers choose the appropriate collection based on the language and the requirements of their application.",
   predict: {
@@ -488,6 +346,42 @@ export const listsDictionaries: Topic = {
     python: "students = [\"Vansh\", \"Aman\", \"Rahul\"]\n\nstudents.append(\"Priya\")\n\nmarks = {\"Vansh\": 90, \"Aman\": 85, \"Rahul\": 88}\n\nprint(students[5])\nprint(marks[\"Priya\"])",
     java: "import java.util.ArrayList;\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> students = new ArrayList<>();\n        students.add(\"Vansh\");\n        students.add(\"Aman\");\n\n        HashMap<String, Integer> marks = new HashMap<>();\n        marks.put(\"Vansh\", 90);\n\n        System.out.println(students.get(5));\n        System.out.println(marks.get(\"Priya\"));\n    }\n}",
     rust: "use std::collections::HashMap;\n\nfn main() {\n    let mut students = vec![\"Vansh\", \"Aman\", \"Rahul\"];\n    let mut marks = HashMap::new();\n\n    marks.insert(\"Vansh\", 90);\n\n    students.push(\"Priya\");\n\n    println!(\"{}\", students[5]);\n    println!(\"{:?}\", marks.get(\"Priya\"));\n}",
-    go: "package main\n\nimport \"fmt\"\n\nfunc main() {\n    students := []string{\"Vansh\", \"Aman\", \"Rahul\"}\n    marks := map[string]int{\"Vansh\": 90}\n\n    fmt.Println(students[5])\n    fmt.Println(marks[\"Priya\"])\n}"
   }
+};
+
+export const goListsAndDictionaries: Topic = {
+  guide: {
+    category: "Basics",
+    tags: "Lists and dictionaries,Go",
+    description: "A teacher keeps a class list and wants to correct the first student’s mark. How can the name find the score?",
+    overview: "A slice holds items in order. A map pairs a key, such as a name, with a value, such as a score.",
+    rule: "Use a position for a slice and a key for a map.",
+    use: "Look up a score by student name.",
+    avoid: "Use student numbers when names can repeat.",
+    why: "Changing the order of names need not change their scores.",
+    how: "Read the first name, update its score and look it up again.",
+    mistakes: "The first position is zero. A missing key in this map reads as zero, which can also be a real score.",
+    uses: "A shop can keep an ordered shopping list and a map of prices.",
+  },
+  id: "lists-and-dictionaries",
+  title: "Lists and dictionaries",
+  realWorld: "A teacher keeps a class list and wants to correct the first student’s mark. How can the name find the score?",
+  idea: "Use a position for a slice and a key for a map.",
+  bridge: "Go calls these tools slices and maps. They play roles similar to Python lists and dictionaries.",
+  predict: { question: "What score is saved for Vansh?", answer: "96" },
+  expected: "96",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tstudents := []string{\"Vansh\", \"Aman\"}", "The brackets before string describe a slice of text values. The braces hold the names in order."],
+      ["\tmarks := map[string]int{\"Vansh\": 90, \"Aman\": 85}", "Each text key leads to a whole number. The colon links each name to its score."],
+      ["\tname := students[0]", "Read the first item. Keep the name for the next step."],
+      ["\tmarks[name] = 96", "Find the entry for that name. Replace its score."],
+      ["\tfmt.Println(marks[name])", "Look up the same name again. Print the updated mark."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\nfunc main() {\n    fruits := []string{\"apple\", \"pear\"}\n    prices := map[string]int{\"apple\": 4, \"pear\": 7}\n    fmt.Println(prices[fruits[1]])\n}" },
 };

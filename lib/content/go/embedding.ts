@@ -1,0 +1,42 @@
+import type { Topic } from "../../content";
+
+export const goEmbedding: Topic = {
+  guide: {
+    category: "Types",
+    tags: "Embedding,Go",
+    description: "A courier van needs a distance counter. How can it reuse an existing meter?",
+    overview: "Composition builds a larger value from parts. Embedding puts a type inside a struct without writing a separate field name.",
+    rule: "Go lets you call an embedded part’s methods through the outer value.",
+    use: "Reuse a part that already handles one job.",
+    avoid: "Name the field explicitly when two parts offer the same action.",
+    why: "The meter owns the distance rule so the van needs no second copy.",
+    how: "Embed a meter and call its method twice through the van.",
+    mistakes: "Embedding does not create inheritance. A Van contains a Meter and cannot replace a Meter everywhere.",
+    uses: "A report can embed a header shared by many documents.",
+  },
+  id: "embedding",
+  title: "Embedding",
+  realWorld: "A courier van needs a distance counter. How can it reuse an existing meter?",
+  idea: "Go lets you call an embedded part’s methods through the outer value.",
+  bridge: "Go has no class inheritance. Embedding gives a shorter way to reach a part’s actions.",
+  predict: { question: "How many miles does the meter show?", answer: "9" },
+  expected: "9",
+  code: {
+    go: [
+      ["package main", "A package groups Go code. The name main marks a program you can run."],
+      ["import \"fmt\"", "Import makes another package available. The fmt package has tools for printing."],
+      ["type Meter struct{ Miles int }", "A meter holds a distance. The starting value of an unset int is zero."],
+      ["func (m *Meter) Add(n int) {", "Give a meter an action named Add. A pointer lets it keep each change."],
+      ["\tm.Miles += n", "Add the trip length. Earlier trips stay in the total."],
+      ["}", "End the meter action. It works on any meter."],
+      ["type Van struct{ Meter }", "Put a meter inside each van. Its type name also becomes its field name."],
+      ["func main() {", "The word func defines a function, a named group of steps. Go starts in main and the brace opens its steps."],
+      ["\tvan := Van{}", "Make a van with its own meter. The meter starts at zero."],
+      ["\tvan.Add(4)", "Call Add on the embedded meter. This is short for van.Meter.Add(4)."],
+      ["\tvan.Add(5)", "Record another trip. It uses the same meter."],
+      ["\tfmt.Println(van.Meter.Miles)", "Follow the fields to the distance. Print the total for both trips."],
+      ["}", "Close the main function. The program ends when main returns."],
+    ],
+  },
+  fix: { go: "package main\nimport \"fmt\"\ntype Speaker struct{}\nfunc (Speaker) Play() { fmt.Println(\"Music\") }\ntype Radio struct{ part Speaker }\nfunc main() {\n\tradio := Radio{}\n\tradio.Play()\n}" },
+};
