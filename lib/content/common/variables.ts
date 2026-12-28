@@ -117,29 +117,6 @@ export const variables: Topic = {
         "This closes the Main class. The program needs no more steps."
       ]
     ],
-
-    rust: [
-      [
-        "fn main() {",
-        "Define the main function, which is where a Rust executable program starts running. The fn keyword is used to define a function, and the opening curly brace begins its body. We will create our variables and calculate the ticket total inside it."
-      ],
-      [
-        "    let price = 40;",
-        "Create a variable named price and store 40 in it using the let keyword. Rust automatically infers that 40 is an integer. By default, Rust integer literals without an explicitly specified type are usually inferred as i32 in this context. Rust variables are immutable by default, which means their values cannot be reassigned after initialization unless they are declared using mut."
-      ],
-      [
-        "    let qty = 2;",
-        "Create another variable named qty and store 2 in it. Rust infers its integer type from the assigned value and how it is used. This variable represents the number of tickets. Like price, it is immutable by default."
-      ],
-      [
-        '    println!("{}", price * qty);',
-        "Use the println! macro to display the calculation result. The curly braces inside the quotation marks are a placeholder for a value. The * operator multiplies price and qty, giving 40 × 2 = 80. The result is inserted into the placeholder and displayed on the screen. The original variables remain unchanged."
-      ],
-      [
-        "}",
-        "Close the main function. The program has now completed its calculation and displayed the result."
-      ]
-    ]
   },
 
   fix: {
@@ -148,9 +125,6 @@ export const variables: Topic = {
 
     java:
       "class Main {\n  public static void main(String[] args) {\n    int price = 40;\n    int qty = 2;\n    System.out.println(price + qty);\n  }\n}",
-
-    rust:
-      'fn main() {\n    let price = 40;\n    let qty = 2;\n    println!("{}", price + qty);\n}'
   }
 };
 
@@ -186,4 +160,37 @@ export const goVariables: Topic = {
     ],
   },
   fix: { go: "package main\nimport \"fmt\"\n\nfunc main() {\n    seats := 36\n    taken := 9\n    free := seats - taken\n    fmt.Println(seats - free)\n}" },
+};
+
+export const rustVariables: Topic = {
+  id: "variables",
+  title: "Variables",
+  guide: {
+    category: "Basics",
+    tags: "Variables,Rust",
+    description: "Two tickets cost 40 each. What is the bill?",
+    overview: "A variable gives a value a name. Use let to create one.",
+    rule: "A name stays fixed unless you allow changes with mut.",
+    use: "Change the price in one place.",
+    avoid: "Store the price and count, then multiply them.",
+    why: "The star multiplies numbers. A plus sign would add them.",
+    how: "A checkout uses the same rule for every order.",
+    mistakes: "Give a number a name when its purpose matters.",
+    uses: "Avoid names like x that hide what a price means.",
+  },
+  realWorld: "Two tickets cost 40 each. What is the bill?",
+  idea: "A name stays fixed unless you allow changes with mut.",
+  bridge: "Rust uses let to give a value a name. Python uses assignment without let.",
+  predict: {"question":"What is the total?","answer":"80"},
+  expected: "80",
+  code: {
+    rust: [
+      ["fn main() {", "Rust starts in the function named main. The opening brace begins its steps."],
+      ["    let price = 40;", "Store the ticket cost under price. A semicolon ends this step."],
+      ["    let qty = 2;", "Store the number of tickets. Here qty means quantity."],
+      ["    println!(\"{}\", price * qty);", "The star multiplies both numbers. The println! command puts the answer in the braces and shows it."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "fn main() {\n    let seats = 36;\n    let taken = 9;\n    let free = seats - taken;\n    println!(\"{}\", taken);\n}" },
 };

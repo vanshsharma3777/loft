@@ -126,3 +126,37 @@ export const goGenerics: Topic = {
   },
   fix: { go: "package main\nimport \"fmt\"\ntype Tag[T any] struct{ Name T }\nfunc main() {\n\tpet := Tag[int]{Name: \"Pip\"}\n\tfmt.Println(pet.Name)\n}" },
 };
+
+export const rustGenerics: Topic = {
+  id: "generics",
+  title: "Generics",
+  guide: {
+    category: "Types",
+    tags: "Generics,Rust",
+    description: "A scorekeeper needs the first value from several different kinds of lists. Can one function do that?",
+    overview: "A generic uses a placeholder type, often T. Rust fills it in when the code is used.",
+    rule: "T is a name for the item type. The requirement T: Copy means Rust must be allowed to copy each item.",
+    use: "Lists, maps and reusable helpers.",
+    avoid: "Use a normal type when only one type is ever needed.",
+    why: "One function can work with different item types if each item can be copied.",
+    how: "Borrow a nonempty slice, copy the first item and print it.",
+    mistakes: "Reading position zero on an empty slice fails. Check for an item first if the slice might be empty.",
+    uses: "Lists, maps and reusable helpers.",
+  },
+  realWorld: "A scorekeeper needs the first value from several different kinds of lists. Can one function do that?",
+  idea: "Add a trait bound when T must do something.",
+  bridge: "Rust checks generic types before running; Python checks values while running.",
+  predict: {"question":"Which score comes first?","answer":"7"},
+  expected: "7",
+  code: {
+    rust: [
+      ["fn first<T: Copy>(items: &[T]) -> T {", "T stands for any type that can be copied. The function returns one T."],
+      ["    items[0]", "This gives back the first item. A final line with no semicolon is the result."],
+      ["}", "This brace closes the block above. Rust continues after it."],
+      ["fn main() {", "Rust starts running here. The steps sit between the braces."],
+      ["    println!(\"{}\", first(&[7, 8, 9]));", "Here T becomes a number. The first item, 7, is printed."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "fn show<T>(value: T) {\n    println!(\"{value}\");\n}\nfn main() { show(\"hi\"); }" },
+};

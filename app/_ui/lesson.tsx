@@ -23,6 +23,29 @@ import Code from "./code";
 import LanguagePicker from "./compare/LanguagePicker";
 
 type Neighbors = ReturnType<typeof lessonLinks>;
+const rustConnections: Record<string, string> = {
+  "conditions": "you built a message, and now a test will choose the message.",
+  "match": "you tested one limit, and now you’ll choose among several replies.",
+  "loops": "you chose a step, and now you’ll repeat one.",
+  "functions": "you repeated a step in a loop, and now you’ll call one by name.",
+  "recursion": "you called a function from main, and now a function will call itself.",
+  "borrowing": "you handed off a value, and now you’ll lend it for a read.",
+  "lists-and-dictionaries": "you read part of a group, and now you’ll look up values by position or name.",
+  "structs": "you looked up a mark by name, and now you’ll group several facts about one person.",
+  "strings": "you named a number, and now you’ll name and edit text.",
+  "ownership": "you edited text, and now you’ll hand that text to a new owner.",
+  "slices": "you borrowed a whole greeting, and now you’ll borrow part of a group.",
+  "enums": "you grouped several fields, and now you’ll represent one choice at a time.",
+  "option-and-result": "you defined choices, and now you’ll use two enums built into Rust.",
+  "traits": "you matched different outcomes, and now a type will supply its own behavior.",
+  "generics": "you required a method with a trait, and now a trait will limit which types a function accepts.",
+  "lifetimes": "you named a type with a parameter, and now you’ll name how references are related.",
+  "closures": "you saw how long a borrow lasts, and now a calculation will borrow a nearby fee.",
+  "iterators": "you wrote one short calculation, and now you’ll apply one to each score.",
+  "modules": "you grouped steps in a calculation, and now you’ll group related functions.",
+  "smart-pointers": "you controlled who can call a function, and now you’ll share ownership of a value.",
+  "threads": "you shared data within one thread, and now you’ll collect a result from another.",
+};
 const goConnections: Record<string, string> = {
   "strings": "you gave numbers names, and now you’ll store text.",
   "conditions": "you made a message, and now a test chooses the message.",
@@ -92,7 +115,7 @@ type Props = { lesson: Lesson; lang: Lang };
 function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors: Neighbors; available: Lang[] }) {
   const { previous, next } = neighbors ?? {};
   const { id, title, code, guide } = lesson;
-  const connection = lang === "go" ? goConnections[id] : lang === "python" ? pythonConnections[id] : undefined;
+  const connection = lang === "rust" ? rustConnections[id] : lang === "go" ? goConnections[id] : lang === "python" ? pythonConnections[id] : undefined;
   const lines = code[lang];
   const level = info[id]?.[0];
   const [line, choose] = useState(0);

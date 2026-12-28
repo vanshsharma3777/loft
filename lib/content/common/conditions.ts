@@ -106,41 +106,6 @@ export const conditions: Topic = {
       ["    print(\"Paid\")","Show Paid for a smaller order. Try a total of 49 to reach this line."],
     ],
 
-    rust: [
-      [
-        "fn main() {",
-        "The main function is where an executable Rust program begins. The fn keyword defines a function, and the opening curly brace starts its body. All the instructions for our delivery decision will be written here."
-      ],
-      [
-        "    let total = 50;",
-        "Create a variable named total and store the number 50 in it. The let keyword declares a variable in Rust. Since we are not changing this value later, it does not need the mut keyword. Rust automatically determines that the value is an integer."
-      ],
-      [
-        "    if total >= 50 {",
-        "Check whether the order amount is greater than or equal to 50. The >= operator includes values that are exactly equal to the limit. Since total is 50, the condition evaluates to true. The opening curly brace starts the block that runs when this condition is satisfied."
-      ],
-      [
-        '        println!("Free");',
-        "Display Free on the screen using Rust's println! macro. The exclamation mark is important because println! is a macro rather than a regular function. This instruction runs because the condition evaluated to true."
-      ],
-      [
-        "    } else {",
-        "Close the if block and introduce an alternative branch using else. Rust executes this branch when the condition is false. The opening curly brace starts the instructions belonging to that alternative path."
-      ],
-      [
-        '        println!("Paid");',
-        "Display Paid when the order amount is below 50. This line executes only when the condition is false. Since our order amount is exactly 50, Rust skips this instruction."
-      ],
-      [
-        "    }",
-        "Close the conditional statement. The program has completed its decision and only one of the two branches has executed."
-      ],
-      [
-        "}",
-        "Close the main function. The program has finished executing."
-      ]
-    ],
-
     java: [
       [
         "class Main {",
@@ -189,9 +154,6 @@ export const conditions: Topic = {
     python:
       'total = 50\nif total > 50:\n    print("Free")\nelse:\n    print("Paid")',
 
-    rust:
-      'fn main() {\n    let total = 50;\n    if total > 50 {\n        println!("Free");\n    } else {\n        println!("Paid");\n    }\n}',
-
     java:
       'class Main {\n    public static void main(String[] args) {\n        int total = 50;\n        if (total > 50) {\n            System.out.println("Free");\n        } else {\n            System.out.println("Paid");\n        }\n    }\n}'
   }
@@ -233,4 +195,40 @@ export const goConditions: Topic = {
     ],
   },
   fix: { go: "package main\nimport \"fmt\"\n\nfunc main() {\n    temp := 0\n    if temp > 0 {\n        fmt.Println(\"Ice\")\n    } else {\n        fmt.Println(\"Water\")\n    }\n}" },
+};
+
+export const rustConditions: Topic = {
+  id: "conditions",
+  title: "Conditions",
+  guide: {
+    category: "Basics",
+    tags: "Conditions,Rust",
+    description: "Delivery is free from 50 up. Does an order of exactly 50 qualify?",
+    overview: "A condition is a test with a yes or no answer. Use if to choose a path.",
+    rule: "Use else for the other path. Braces group the steps.",
+    use: "The rule gives every shopper the same deal.",
+    avoid: "Check the total and print one message.",
+    why: "Using > alone would exclude exactly 50.",
+    how: "A ticket office checks whether seats remain.",
+    mistakes: "Use a test when the result changes the next action.",
+    uses: "Skip the test if both paths do the same thing.",
+  },
+  realWorld: "Delivery is free from 50 up. Does an order of exactly 50 qualify?",
+  idea: "Use else for the other path. Braces group the steps.",
+  bridge: "Python groups steps with spaces. Rust uses braces.",
+  predict: {"question":"Does the order print Free or Paid?","answer":"Free"},
+  expected: "Free",
+  code: {
+    rust: [
+      ["fn main() {", "Rust starts in the function named main. The opening brace begins its steps."],
+      ["    let total = 50;", "Save the order amount. It sits at the limit."],
+      ["    if total >= 50 {", "The sign >= includes the limit. Take this path if the test passes."],
+      ["        println!(\"Free\");", "Show the free delivery message. Only qualifying orders reach here."],
+      ["    } else {", "Close the first group. Start the path for a failed test."],
+      ["        println!(\"Paid\");", "Show that delivery costs extra. Try changing the total to 49."],
+      ["    }", "Finish the choice. Only one message appears."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "fn main() {\n    let temp = 0;\n    if temp > 0 {\n        println!(\"Ice\");\n    } else {\n        println!(\"Water\");\n    }\n}" },
 };

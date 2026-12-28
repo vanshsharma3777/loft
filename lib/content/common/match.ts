@@ -37,216 +37,6 @@ export const match: Topic = {
   title: "Match and Pattern Matching",
   realWorld: "Imagine building an API response handler that receives different HTTP status codes. A successful request may return 200, a missing resource may return 404, and an authentication failure may return 401. Instead of writing multiple conditional statements, you can use Rust's match expression to identify each status code and execute the appropriate logic. You can also group multiple values together or use ranges to handle entire categories of responses. Python provides similar matching through match-case.",
   code: {
-    rust: [
-      [
-        "fn main() {",
-        "Define the main function, which is the entry point of the Rust program."
-      ],
-      [
-        "    // Store an HTTP status code",
-        "We will use HTTP status codes to understand how match selects different execution paths."
-      ],
-      [
-        "    let status = 404;",
-        "Declare a variable named status and assign it the value 404. Rust infers its integer type from the value."
-      ],
-      [
-        "    // Basic match expression",
-        "The match keyword compares a value against multiple patterns."
-      ],
-      [
-        "    match status {",
-        "Start a match expression and provide status as the value that will be compared against the patterns."
-      ],
-      [
-        "        200 => println!(\"Request successful\"),",
-        "If status is 200, execute this arm and display a success message. The => operator separates the pattern from its corresponding expression."
-      ],
-      [
-        "        404 => println!(\"Resource not found\"),",
-        "If status is 404, execute this arm and display a resource-not-found message."
-      ],
-      [
-        "        500 => println!(\"Internal server error\"),",
-        "If status is 500, execute this arm and display an internal server error message."
-      ],
-      [
-        "        _ => println!(\"Unknown status code\"),",
-        "The underscore is a wildcard pattern. It matches every value not handled by the previous arms."
-      ],
-      [
-        "    }",
-        "Close the match expression. Rust checks that every possible value is covered by the patterns."
-      ],
-      [
-        "    // Match multiple values",
-        "You can combine multiple patterns using the | operator when they should execute the same code."
-      ],
-      [
-        "    match status {",
-        "Start another match expression using the same status variable."
-      ],
-      [
-        "        200 | 201 | 202 => println!(\"Request completed successfully\"),",
-        "Match any of the three status codes. The | operator combines alternatives into one pattern."
-      ],
-      [
-        "        400 | 401 | 403 => println!(\"Client authorization or request error\"),",
-        "Execute the same code when status is 400, 401, or 403."
-      ],
-      [
-        "        500 | 502 | 503 => println!(\"Server error\"),",
-        "Group multiple server-related status codes into one arm."
-      ],
-      [
-        "        _ => println!(\"Other response\"),",
-        "Handle every remaining status code using the wildcard pattern."
-      ],
-      [
-        "    }",
-        "Close the match expression."
-      ],
-      [
-        "    // Match ranges",
-        "Rust supports range patterns that allow you to match a sequence of values."
-      ],
-      [
-        "    match status {",
-        "Start a match expression to categorize HTTP status codes."
-      ],
-      [
-        "        200..=299 => println!(\"Successful response\"),",
-        "The inclusive range 200..=299 matches every integer from 200 through 299, including both endpoints."
-      ],
-      [
-        "        400..=499 => println!(\"Client error\"),",
-        "Match every integer between 400 and 499, including both endpoints."
-      ],
-      [
-        "        500..=599 => println!(\"Server error\"),",
-        "Match every integer between 500 and 599."
-      ],
-      [
-        "        _ => println!(\"Other response\"),",
-        "Handle all values that do not belong to the specified ranges."
-      ],
-      [
-        "    }",
-        "Close the match expression."
-      ],
-      [
-        "    // Match as an expression",
-        "Unlike a traditional switch statement, Rust match is an expression and can return a value."
-      ],
-      [
-        "    let message = match status {",
-        "Assign the result of the match expression to a variable named message."
-      ],
-      [
-        "        200..=299 => \"Success\",",
-        "If status belongs to the successful response range, the expression produces the string slice Success."
-      ],
-      [
-        "        400..=499 => \"Client Error\",",
-        "If status belongs to the client error range, return Client Error."
-      ],
-      [
-        "        500..=599 => \"Server Error\",",
-        "If status belongs to the server error range, return Server Error."
-      ],
-      [
-        "        _ => \"Unknown\",",
-        "Return Unknown for every other status code. This also ensures the match is exhaustive."
-      ],
-      [
-        "    };",
-        "Complete the match expression. The selected arm's value is assigned to message."
-      ],
-      [
-        "    println!(\"{}\", message);",
-        "Print the value returned by the match expression."
-      ],
-      [
-        "    // Match guards",
-        "A match guard adds an additional condition to a pattern using the if keyword."
-      ],
-      [
-        "    let age = 21;",
-        "Declare an age variable to demonstrate conditional pattern matching."
-      ],
-      [
-        "    match age {",
-        "Start a match expression using age."
-      ],
-      [
-        "        value if value < 18 => println!(\"Minor\"),",
-        "Bind the matched value to value and execute this arm only if the additional guard condition is true."
-      ],
-      [
-        "        value if value < 60 => println!(\"Adult\"),",
-        "Match values that are not below 18 but are below 60."
-      ],
-      [
-        "        _ => println!(\"Senior\"),",
-        "Handle all remaining values."
-      ],
-      [
-        "    }",
-        "Close the match expression. Match guards are useful when simple patterns need additional conditions."
-      ],
-      [
-        "    // Match enum variants",
-        "Pattern matching is especially useful with enums because it can identify variants and extract their associated values."
-      ],
-      [
-        "    enum PaymentStatus {",
-        "Declare an enum named PaymentStatus representing different payment states."
-      ],
-      [
-        "        Pending,",
-        "Define a variant representing a payment that has not yet been completed."
-      ],
-      [
-        "        Completed,",
-        "Define a variant representing a successful payment."
-      ],
-      [
-        "        Failed(String),",
-        "Define a variant that stores a String containing the reason for payment failure."
-      ],
-      [
-        "    }",
-        "Close the enum definition."
-      ],
-      [
-        "    let payment = PaymentStatus::Failed(String::from(\"Insufficient balance\"));",
-        "Create a PaymentStatus value using the Failed variant and attach an error message to it."
-      ],
-      [
-        "    match payment {",
-        "Start matching against the payment value."
-      ],
-      [
-        "        PaymentStatus::Pending => println!(\"Payment is pending\"),",
-        "Check whether the payment contains the Pending variant."
-      ],
-      [
-        "        PaymentStatus::Completed => println!(\"Payment completed\"),",
-        "Check whether the payment contains the Completed variant."
-      ],
-      [
-        "        PaymentStatus::Failed(reason) => println!(\"Payment failed: {}\", reason),",
-        "Match the Failed variant and extract its associated String value into the variable reason."
-      ],
-      [
-        "    }",
-        "Close the match expression. Every enum variant has been handled."
-      ],
-      [
-        "}",
-        "Close the main function."
-      ]
-    ],
     python: [
       ["status = 404","Store the reply code. It tells us what happened to a page request."],
       ["match status:","Look at this one value. Compare it with the cases below."],
@@ -267,7 +57,43 @@ export const match: Topic = {
   },
   expected: "Resource not found\nClient Error",
   fix: {
-    rust: "fn main() {\n    let status = 404;\n\n    match status {\n        200 => println!(\"Request successful\"),\n        404 => println!(\"Resource not found\"),\n        500 => println!(\"Internal server error\"),\n    }\n}",
     python: "status = 404\n\nmatch status:\n    case 200:\n        print(\"Request successful\")\n    case 404:\n        print(\"Resource not found\")"
   }
+};
+
+export const rustMatch: Topic = {
+  id: "match",
+  title: "Match",
+  guide: {
+    category: "Basics",
+    tags: "Match,Rust",
+    description: "A website returns code 404. How can you show a useful message?",
+    overview: "A status code is a number describing a reply. A match compares it with choices called patterns.",
+    rule: "Cover every possible value. The first matching choice runs.",
+    use: "Each number sits beside its message.",
+    avoid: "Read the number and follow one arrow.",
+    why: "Put the underscore last because it accepts anything.",
+    how: "A menu can match button numbers to commands.",
+    mistakes: "Use match for several known choices.",
+    uses: "Use if for one simple limit.",
+  },
+  realWorld: "A website returns code 404. How can you show a useful message?",
+  idea: "Cover every possible value. The first matching choice runs.",
+  bridge: "Rust checks that match covers all possible inputs. The underscore handles the rest.",
+  predict: {"question":"What message appears for code 404?","answer":"Resource not found"},
+  expected: "Resource not found",
+  code: {
+    rust: [
+      ["fn main() {", "Rust starts in the function named main. The opening brace begins its steps."],
+      ["    let status = 404;", "Store the reply code. Change it to try a different reply."],
+      ["    match status {", "Compare the code to each choice. Read from top to bottom."],
+      ["        200 => println!(\"Request successful\"),", "The arrow points to the action for 200. This message means success."],
+      ["        404 => println!(\"Resource not found\"),", "A resource is the requested page or file. Code 404 says it could not be found."],
+      ["        500 => println!(\"Internal server error\"),", "A server is the computer answering a request. This code reports a problem there."],
+      ["        _ => println!(\"Unknown status code\"),", "The underscore accepts any remaining number. Try 418 to reach this line."],
+      ["    }", "Close the match. Rust has picked one reply."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "fn main() {\n    let light = \"red\";\n    match light {\n        \"blue\" => println!(\"Stop\"),\n        _ => println!(\"Wait\"),\n    }\n}" },
 };

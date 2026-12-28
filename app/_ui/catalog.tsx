@@ -6,6 +6,31 @@ import { authClient } from "./account";
 import { topicGroups } from "./topic-groups";
 import MarkButton from "./mark";
 
+const rustDescriptions: Record<string, string> = {
+  "variables": "Two tickets cost 40 each. What is the bill?",
+  "strings": "How can a librarian add a shelf code to a book title?",
+  "conditions": "Delivery is free from 50 up. Does an order of exactly 50 qualify?",
+  "match": "A website returns code 404. How can you show a useful message?",
+  "loops": "A stall sells one bun on Monday, two on Tuesday and three on Wednesday. How many sold?",
+  "functions": "Two groups bring 10 and 20 books. How can the library reuse one addition step?",
+  "recursion": "Four runners line up. How many different orders can they choose?",
+  "ownership": "Who holds the locker key after a handoff?",
+  "borrowing": "A chat app edits a greeting. Can a preview read it while the app keeps it?",
+  "slices": "A teacher wants just the two middle marks from four tests. Can you read them without copying the list?",
+  "lists-and-dictionaries": "A teacher edits a class list and corrects a mark. How can scores stay tied to names?",
+  "structs": "A member changes email address. How can a club update one detail without losing the rest?",
+  "enums": "A crossing has a red or green light. Which instruction should the sign show?",
+  "option-and-result": "A shop reads a price from a form. Can it tell a missing price from text that is not a number?",
+  "traits": "A game needs each animal to make its own sound. How can it ask every animal to speak?",
+  "generics": "A scorekeeper needs the first value from several different kinds of lists. Can one function do that?",
+  "lifetimes": "A fruit sign shows the longer of two names. Can it point to that text without copying it?",
+  "closures": "How can a shop remember a delivery fee when pricing several orders?",
+  "iterators": "A game doubles each score before adding them. Can you do this without saving a second list?",
+  "modules": "A café separates kitchen code from billing. How can the front desk request a dish?",
+  "smart-pointers": "Two shelves share one catalogue. How can they keep the same text without making a copy?",
+  "threads": "A kitchen asks a worker to add two orders. How does the main task get the count back?"
+};
+
 type Topics = Awaited<ReturnType<typeof api.track>>;
 export default function Catalog({ compact = false, tracks }: {
   compact?: boolean;
@@ -57,7 +82,7 @@ export default function Catalog({ compact = false, tracks }: {
                           <h3>{t.title}</h3>
                           <p>{lang === "python" && t.id === "polymorphism"
                             ? "Let one checkout function calculate delivery fees for different orders."
-                            : meta?.[2]}</p>
+                            : lang === "rust" ? rustDescriptions[t.id] : meta?.[2]}</p>
                           <div className="meter">Open lesson <b>→</b></div>
                         </Jump>
                         {loaded && <MarkButton topic={t.id} lang={lang} initial={done.includes(t.id)} />}
@@ -131,7 +156,14 @@ export const info: Record<string, [string, number, string]> = {
   match: ["Intermediate", 15, "Choose a response for each web status code."],
   switch: ["Beginner", 10, "Turn a day number into a weekday."],
   "structs-and-interfaces": ["Intermediate", 20, "Send email and text messages through one Go interface."],
-  structs: ["Intermediate", 20, "Give different Rust structs a shared way to send messages."],
+  "ownership": ["Intermediate", 15, rustDescriptions["ownership"]],
+  "slices": ["Intermediate", 15, rustDescriptions["slices"]],
+  "structs": ["Intermediate", 15, rustDescriptions["structs"]],
+  "option-and-result": ["Intermediate", 15, rustDescriptions["option-and-result"]],
+  "traits": ["Intermediate", 15, rustDescriptions["traits"]],
+  "lifetimes": ["Intermediate", 15, rustDescriptions["lifetimes"]],
+  "iterators": ["Intermediate", 15, rustDescriptions["iterators"]],
+  "smart-pointers": ["Intermediate", 15, rustDescriptions["smart-pointers"]],
   recursion: [
     "Intermediate",
     15,

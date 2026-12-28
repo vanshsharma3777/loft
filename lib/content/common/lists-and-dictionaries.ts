@@ -205,136 +205,6 @@ export const listsDictionaries: Topic = {
         "This closes the Main class. The program needs no more steps."
       ]
     ],
-    rust: [
-      [
-        "use std::collections::HashMap;",
-        "Import HashMap from Rust's standard library collections module."
-      ],
-      [
-        "fn main() {",
-        "Define the main function, which is the entry point of the Rust program."
-      ],
-      [
-        "    // Create a list-like collection",
-        "Rust uses Vec, a growable array, for storing an ordered sequence of elements."
-      ],
-      [
-        "    let mut students = vec![\"Vansh\", \"Aman\", \"Rahul\"];",
-        "Create a mutable vector using the vec! macro. All elements have the same string slice type."
-      ],
-      [
-        "    // Access elements",
-        "Vector elements can be accessed using zero-based indexes."
-      ],
-      [
-        "    println!(\"{}\", students[0]);",
-        "Access the first element using index 0. Indexing panics if the index is out of bounds."
-      ],
-      [
-        "    println!(\"{:?}\", students.get(1));",
-        "Use get() to access an element safely. It returns Some(reference) when the index exists or None otherwise."
-      ],
-      [
-        "    // Add and update elements",
-        "A mutable vector supports methods such as push() for adding elements."
-      ],
-      [
-        "    students.push(\"Priya\");",
-        "Add Priya to the end of the vector."
-      ],
-      [
-        "    students[0] = \"Vansh Sharma\";",
-        "Update the element at index 0. The vector must be mutable."
-      ],
-      [
-        "    // Remove an element",
-        "The remove() method deletes an element at a specified index."
-      ],
-      [
-        "    students.remove(1);",
-        "Remove the element at index 1 and shift subsequent elements to fill the gap."
-      ],
-      [
-        "    // Iterate over a vector",
-        "A for loop can borrow the vector and process its elements."
-      ],
-      [
-        "    for student in &students {",
-        "Iterate over references to the vector's elements. Using &students avoids moving the vector into the loop."
-      ],
-      [
-        "        println!(\"{}\", student);",
-        "Display the current student."
-      ],
-      [
-        "    }",
-        "Close the for loop."
-      ],
-      [
-        "    // Create a dictionary-like collection",
-        "Rust provides HashMap for storing key-value pairs."
-      ],
-      [
-        "    let mut marks = HashMap::new();",
-        "Create an empty mutable HashMap. Rust infers its key and value types from the inserted entries."
-      ],
-      [
-        "    marks.insert(\"Vansh\", 90);",
-        "Insert a key-value pair associating Vansh with 90 marks."
-      ],
-      [
-        "    marks.insert(\"Aman\", 85);",
-        "Insert Aman and his marks."
-      ],
-      [
-        "    marks.insert(\"Rahul\", 88);",
-        "Insert Rahul and his marks."
-      ],
-      [
-        "    // Access dictionary values",
-        "HashMap provides get() to retrieve a value through its key."
-      ],
-      [
-        "    println!(\"{:?}\", marks.get(\"Vansh\"));",
-        "Retrieve Vansh's marks. get() returns an Option containing a reference to the value."
-      ],
-      [
-        "    // Update dictionary values",
-        "Inserting a value using an existing key replaces its previous value."
-      ],
-      [
-        "    marks.insert(\"Vansh\", 96);",
-        "Update Vansh's marks from 90 to 96."
-      ],
-      [
-        "    // Remove an entry",
-        "The remove() method deletes a key-value pair."
-      ],
-      [
-        "    marks.remove(\"Aman\");",
-        "Remove the entry associated with Aman. The method returns an Option containing the removed value."
-      ],
-      [
-        "    // Iterate over a HashMap",
-        "A for loop can access the keys and values of each map entry."
-      ],
-      [
-        "    for (name, score) in &marks {",
-        "Iterate over references to the key-value pairs. name represents a key and score represents its value."
-      ],
-      [
-        "        println!(\"{} {}\", name, score);",
-        "Display each student's name and marks."
-      ],
-      [
-        "    }",
-        "Close the map iteration loop."
-      ],
-      [
-        "}",
-        "Close the main function."
-      ]
-    ],
   },
   bridge: "Lists and dictionaries represent two fundamental ways of organizing collections of data. Lists store values in an ordered sequence and are useful when elements need to be accessed through their positions. Dictionaries store values using keys and are useful when information needs to be retrieved through an identifier. The names and implementations differ across programming languages. Python provides list and dict directly, Java uses ArrayList and HashMap, C++ uses vector and unordered_map, Rust uses Vec and HashMap, Go uses slices and maps, and JavaScript uses arrays and Map objects. Some implementations also provide additional guarantees. For example, Java's ArrayList supports indexed access, Rust's Vec manages ownership of its elements, and Go slices are descriptors over underlying arrays. Understanding these differences helps developers choose the appropriate collection based on the language and the requirements of their application.",
   predict: {
@@ -345,7 +215,6 @@ export const listsDictionaries: Topic = {
   fix: {
     python: "students = [\"Vansh\", \"Aman\", \"Rahul\"]\n\nstudents.append(\"Priya\")\n\nmarks = {\"Vansh\": 90, \"Aman\": 85, \"Rahul\": 88}\n\nprint(students[5])\nprint(marks[\"Priya\"])",
     java: "import java.util.ArrayList;\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> students = new ArrayList<>();\n        students.add(\"Vansh\");\n        students.add(\"Aman\");\n\n        HashMap<String, Integer> marks = new HashMap<>();\n        marks.put(\"Vansh\", 90);\n\n        System.out.println(students.get(5));\n        System.out.println(marks.get(\"Priya\"));\n    }\n}",
-    rust: "use std::collections::HashMap;\n\nfn main() {\n    let mut students = vec![\"Vansh\", \"Aman\", \"Rahul\"];\n    let mut marks = HashMap::new();\n\n    marks.insert(\"Vansh\", 90);\n\n    students.push(\"Priya\");\n\n    println!(\"{}\", students[5]);\n    println!(\"{:?}\", marks.get(\"Priya\"));\n}",
   }
 };
 
@@ -384,4 +253,46 @@ export const goListsAndDictionaries: Topic = {
     ],
   },
   fix: { go: "package main\nimport \"fmt\"\nfunc main() {\n    fruits := []string{\"apple\", \"pear\"}\n    prices := map[string]int{\"apple\": 4, \"pear\": 7}\n    fmt.Println(prices[fruits[1]])\n}" },
+};
+
+export const rustListsAndDictionaries: Topic = {
+  id: "lists-and-dictionaries",
+  title: "Vectors and hash maps",
+  guide: {
+    category: "Ownership",
+    tags: "Vectors and hash maps,Rust",
+    description: "A teacher edits a class list and corrects a mark. How can scores stay tied to names?",
+    overview: "A vector stores items in order. A hash map pairs a key, such as a name, with a value, such as a score.",
+    rule: "Use a position for a vector and a key for a map.",
+    use: "Changing the list order need not move scores.",
+    avoid: "Edit the list and then look up one corrected score.",
+    why: "Positions start at zero. Looking up a missing key with brackets stops the program.",
+    how: "Stores keep a product list and look up prices by code.",
+    mistakes: "Use names as keys when each is unique.",
+    uses: "Use student numbers if names repeat.",
+  },
+  realWorld: "A teacher edits a class list and corrects a mark. How can scores stay tied to names?",
+  idea: "Use a position for a vector and a key for a map.",
+  bridge: "Rust uses vectors and hash maps for many tasks handled by Python lists and dictionaries.",
+  predict: {"question":"Which score appears after Vansh?","answer":"96"},
+  expected: "96",
+  code: {
+    rust: [
+      ["use std::collections::HashMap;", "Bring HashMap into the file by its short name. Double colons separate parts of the path."],
+      ["fn main() {", "Rust starts in the function named main. The opening brace begins its steps."],
+      ["    let mut students = vec![\"Vansh\", \"Aman\", \"Rahul\"];", "Make a vector of three names. The word mut allows changes."],
+      ["    students.push(\"Priya\");", "Add Priya at the end. Earlier names keep their positions."],
+      ["    students[0] = \"Vansh Sharma\";", "Update the first display name. The map below uses short names separately."],
+      ["    students.remove(1);", "Remove the second entry. Later names move left."],
+      ["    let mut marks = HashMap::new();", "Start an empty map. We will add names and scores."],
+      ["    marks.insert(\"Vansh\", 90);", "Use Vansh as a key. Store the first mark."],
+      ["    marks.insert(\"Aman\", 85);", "Store another pair. Its key is different."],
+      ["    marks.insert(\"Rahul\", 88);", "Add Rahul’s mark. There are now three keys."],
+      ["    marks.insert(\"Vansh\", 96);", "Use the same key again. Replace the old score."],
+      ["    marks.remove(\"Aman\");", "Remove Aman by key. Other marks remain unchanged."],
+      ["    println!(\"{} {}\", \"Vansh\", marks[\"Vansh\"]);", "Look up the saved mark by name. Print the name and its score."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "use std::collections::HashMap;\nfn main() {\n    let fruits = vec![\"apple\", \"pear\"];\n    let prices = HashMap::from([(\"apple\", 4), (\"pear\", 7)]);\n    println!(\"{}\", prices[fruits[1]]);\n}" },
 };

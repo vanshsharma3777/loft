@@ -89,37 +89,6 @@ export const loops: Topic = {
       ["print(total)","This line is outside the loop. Print once after all the turns."],
     ],
 
-    rust: [
-      [
-        "fn main() {",
-        "Define the main function, where an executable Rust program begins. The fn keyword declares a function named main. The opening curly brace starts its body, where we will write the instructions for calculating the total."
-      ],
-      [
-        "    let mut total = 0;",
-        "Create a variable named total and initialize it to zero. The let keyword declares a variable in Rust. The mut keyword makes the variable mutable, meaning its value can change later. We need mut because the loop will repeatedly add values to total. Rust automatically infers its integer type from the assigned value."
-      ],
-      [
-        "    for i in 1..=3 {",
-        "Start a for loop that processes the numbers from 1 through 3. The expression 1..=3 creates an inclusive range, meaning both 1 and 3 are included. During each iteration, i receives the next value in the range. The loop therefore runs three times with i equal to 1, 2, and 3."
-      ],
-      [
-        "        total += i;",
-        "Add the current value of i to total. The += operator adds the current number to the existing total. The value changes from 0 to 1, then 3, and finally 6. The semicolon marks the end of this statement."
-      ],
-      [
-        "    }",
-        "Close the loop body. Rust moves to the next value in the range and repeats the instructions. Once all values have been processed, the loop ends and execution continues after the closing brace."
-      ],
-      [
-        '    println!("{}", total);',
-        "Display the final value of total using the println! macro. The curly braces inside the string act as a placeholder where Rust inserts the value of total. Since the loop calculated 6, the program prints 6."
-      ],
-      [
-        "}",
-        "Close the main function. The program has finished calculating and displaying the total."
-      ]
-    ],
-
     java: [
       [
         "class Main {",
@@ -161,8 +130,6 @@ export const loops: Topic = {
   },
 
   fix: {
-    rust:
-      "fn main() {\n    let mut total = 0;\n    for i in 1..=3 { total -= i; }\n    println!(\"{total}\");\n}",
 
     java:
       "class Main {\n  public static void main(String[] args) {\n    int total = 0;\n    for (int i = 1; i <= 3; i++) {\n        total -= i;\n    }\n    System.out.println(total);\n  }\n}",
@@ -271,4 +238,39 @@ export const goLoops: Topic = {
     ],
   },
   fix: { go: "package main\nimport \"fmt\"\n\nfunc main() {\n    stars := 0\n    for turn := 0; turn < 4; turn++ {\n        stars = 2\n    }\n    fmt.Println(stars)\n}" },
+};
+
+export const rustLoops: Topic = {
+  id: "loops",
+  title: "Loops",
+  guide: {
+    category: "Basics",
+    tags: "Loops,Rust",
+    description: "A stall sells one bun on Monday, two on Tuesday and three on Wednesday. How many sold?",
+    overview: "A loop repeats steps. Each turn can use a different number.",
+    rule: "Use mut to allow a running total to change.",
+    use: "One addition works on every turn.",
+    avoid: "Start at zero and add each day’s count.",
+    why: "Setting the total inside the loop loses earlier sales.",
+    how: "Stores add up daily orders this way.",
+    mistakes: "Repeat a step over a range of numbers.",
+    uses: "Skip the loop for one known value.",
+  },
+  realWorld: "A stall sells one bun on Monday, two on Tuesday and three on Wednesday. How many sold?",
+  idea: "Use mut to allow a running total to change.",
+  bridge: "Python stops before the end of range. Rust includes the end with ..=.",
+  predict: {"question":"What total appears?","answer":"6"},
+  expected: "6",
+  code: {
+    rust: [
+      ["fn main() {", "Rust starts in the function named main. The opening brace begins its steps."],
+      ["    let mut total = 0;", "Begin with nothing counted. The word mut lets this number change."],
+      ["    for i in 1..=3 {", "Use the name i for each number. The equals sign includes three."],
+      ["        total += i;", "Add the current count. The sign += saves the new total."],
+      ["    }", "End this turn. Continue if another number remains."],
+      ["    println!(\"{}\", total);", "Print once after the loop. The total includes every turn."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "fn main() {\n    let mut stars = 0;\n    for _turn in 0..4 {\n        stars = 2;\n    }\n    println!(\"{}\", stars);\n}" },
 };

@@ -31,3 +31,37 @@ export const pythonModules: Topic = {
   },
   fix: { python: "import math\n\narea = 81\nprint(sqrt(area))" },
 };
+
+export const rustModules: Topic = {
+  id: "modules",
+  title: "Modules",
+  guide: {
+    category: "Advanced",
+    tags: "Modules,Rust",
+    description: "A café separates kitchen code from billing. How can the front desk request a dish?",
+    overview: "A module groups related items under a name. Items are private unless marked pub.",
+    rule: "Use pub for what outside code may call.",
+    use: "Organizing large projects and hiding details.",
+    avoid: "A tiny program does not need many modules.",
+    why: "Encapsulation keeps details private behind a public action. The caller only needs the kitchen’s public function.",
+    how: "Group cook inside kitchen, mark it public and call it from main.",
+    mistakes: "Calling a private function from outside its module does not compile.",
+    uses: "Organizing large projects and hiding details.",
+  },
+  realWorld: "A café separates kitchen code from billing. How can the front desk request a dish?",
+  idea: "Use pub for what outside code may call.",
+  bridge: "Python modules are files; Rust can also declare a module inside a file.",
+  predict: {"question":"Which dish does the kitchen print?","answer":"Soup"},
+  expected: "Soup",
+  code: {
+    rust: [
+      ["mod kitchen {", "This starts a module named kitchen. Related code goes inside."],
+      ["    pub fn cook() { println!(\"Soup\"); }", "pub lets outside code call cook. It prints Soup."],
+      ["}", "This brace closes the block above. Rust continues after it."],
+      ["fn main() {", "Rust starts running here. The steps sit between the braces."],
+      ["    kitchen::cook();", "The :: reaches into the module. This runs cook."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "mod bill {\n    fn pay() { println!(\"Paid\"); }\n}\nfn main() { bill::pay(); }" },
+};

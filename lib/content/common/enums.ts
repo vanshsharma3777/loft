@@ -75,3 +75,39 @@ export const enums: Topic = {
 enum Direction { NORTH, EAST, SOUTH, WEST }`,
   },
 };
+
+export const rustEnums: Topic = {
+  id: "enums",
+  title: "Enums",
+  guide: {
+    category: "Types",
+    tags: "Enums,Rust",
+    description: "A crossing has a red or green light. Which instruction should the sign show?",
+    overview: "An enum is a type with a fixed set of choices. match checks which choice you have.",
+    rule: "A match must cover every choice.",
+    use: "Order states, menu choices and directions.",
+    avoid: "Do not use an enum for open-ended values such as names.",
+    why: "One enum value represents exactly one state, so the sign cannot be both red and green.",
+    how: "Set the light and follow the matching arrow.",
+    mistakes: "Leaving out a choice does not compile.",
+    uses: "Order states, menu choices and directions.",
+  },
+  realWorld: "A crossing has a red or green light. Which instruction should the sign show?",
+  idea: "A match must cover every choice.",
+  bridge: "Rust makes you handle every choice, which Python does not require.",
+  predict: {"question":"Which instruction appears for green?","answer":"Go"},
+  expected: "Go",
+  code: {
+    rust: [
+      ["enum Light { Red, Green }", "This creates a type with two choices. A Light is always one of them."],
+      ["fn main() {", "Rust starts running here. The steps sit between the braces."],
+      ["    let light = Light::Green;", "The :: picks one choice. light is now Green."],
+      ["    match light {", "match compares light with each pattern. Only one arm runs."],
+      ["        Light::Red => println!(\"Stop\"),", "This arm is for Red. It is skipped here."],
+      ["        Light::Green => println!(\"Go\"),", "This arm matches Green. It prints Go."],
+      ["    }", "This brace closes the block above. Rust continues after it."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "enum Door { Open, Closed }\nfn main() {\n    match Door::Closed {\n        Door::Open => println!(\"Open\"),\n    }\n}" },
+};

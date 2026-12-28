@@ -88,29 +88,6 @@ export const recursion: Topic = {
       ["print(fact(4))","Start with four runners. Print the count once all smaller calls have returned."],
     ],
 
-    rust: [
-      [
-        "fn fact(n: u64) -> u64 {",
-        "Define a function named fact that accepts a parameter called n. The u64 type represents an unsigned 64-bit integer, which stores non-negative whole numbers. The arrow followed by u64 declares the type of value the function returns. When we call fact(4), n receives the value 4."
-      ],
-      [
-        "    if n <= 1 { return 1; }",
-        "This is the base case, which defines when the recursive calls should stop. It checks whether n is less than or equal to 1. If the condition is true, the function returns 1 immediately. No smaller recursive call is needed. In our example, this happens when n becomes 1."
-      ],
-      [
-        "    n * fact(n - 1)",
-        "This is the recursive case. The function calls itself with n - 1, reducing the input by one. It waits for the smaller call to return and multiplies that result by n. Rust allows the final expression of a function to act as its return value when there is no semicolon. The results eventually become 2, then 6, and finally 24."
-      ],
-      [
-        "}",
-        "Close the fact function. The function now has a stopping condition and a recursive calculation. Each call returns its calculated result to the previous call."
-      ],
-      [
-        'fn main() { println!("{}", fact(4)); }',
-        "Define the main function, where the Rust program begins executing. Call fact(4) and pass its returned value to the println! macro. The curly braces inside the format string are placeholders for the result. The final output is 24."
-      ]
-    ],
-
     java: [
       [
         "public class Main {",
@@ -149,9 +126,6 @@ export const recursion: Topic = {
 
     java:
       "public class Main {\n  static int fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n);\n  }\n  public static void main(String[] a) { System.out.println(fact(4)); }\n}",
-
-    rust:
-      'fn fact(n: u64) -> u64 {\n    if n <= 1 { return 1; }\n    n * fact(n)\n}\nfn main() { println!("{}", fact(4)); }'
   }
 };
 
@@ -190,4 +164,39 @@ export const goRecursion: Topic = {
     ],
   },
   fix: { go: "package main\nimport \"fmt\"\n\nfunc bricks(rows int) int {\n    if rows == 0 { return 1 }\n    return rows + bricks(rows - 1)\n}\n\nfunc main() {\n    fmt.Println(bricks(4))\n}" },
+};
+
+export const rustRecursion: Topic = {
+  id: "recursion",
+  title: "Recursion",
+  guide: {
+    category: "Basics",
+    tags: "Recursion,Rust",
+    description: "Four runners line up. How many different orders can they choose?",
+    overview: "Recursion means a function calls itself with a smaller problem. The base case is the simple answer that stops the calls.",
+    rule: "Move closer to the base case every time.",
+    use: "Once you choose a runner, the same question remains for the others.",
+    avoid: "Multiply the choices for each place until one order remains.",
+    why: "Keeping n unchanged prevents the calls from stopping.",
+    how: "A folder search can repeat the same steps in each smaller folder.",
+    mistakes: "Use recursion for smaller versions of the same task.",
+    uses: "Use a loop for long simple counts.",
+  },
+  realWorld: "Four runners line up. How many different orders can they choose?",
+  idea: "Move closer to the base case every time.",
+  bridge: "Rust states the input and output types. The smaller call works like a Python function calling itself.",
+  predict: {"question":"How many orders can four runners choose?","answer":"24"},
+  expected: "24",
+  code: {
+    rust: [
+      ["fn fact(n: u64) -> u64 {", "Define a function for counting orders, a count called a factorial. The type u64 holds whole numbers from zero up to a fixed limit."],
+      ["    if n <= 1 { return 1; }", "Base case means stop here. Zero or one runner has just one order."],
+      ["    n * fact(n - 1)", "Choose one of n runners first. Multiply by the orders of the remaining runners."],
+      ["}", "End the function. Each call returns to the one before it."],
+      ["fn main() {", "Rust starts in the function named main. The opening brace begins its steps."],
+      ["    println!(\"{}\", fact(4));", "Start with four runners. Show the answer once the smaller calls return."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "fn bricks(rows: i32) -> i32 {\n    if rows == 0 { return 1; }\n    rows + bricks(rows - 1)\n}\n\nfn main() {\n    println!(\"{}\", bricks(4));\n}" },
 };

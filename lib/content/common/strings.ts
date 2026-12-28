@@ -125,3 +125,36 @@ export const goStrings: Topic = {
   },
   fix: { go: "package main\nimport \"fmt\"\nfunc main() {\n\tshelf, slot := \"B\", \"12\"\n\tfmt.Println(shelf + \" \" + slot)\n}" },
 };
+
+export const rustStrings: Topic = {
+  id: "strings",
+  title: "Strings",
+  guide: {
+    category: "Basics",
+    tags: "Strings,Rust",
+    description: "How can a librarian add a shelf code to a book title?",
+    overview: "A String is text that you own and can grow. A &str is a borrowed view of text.",
+    rule: "Use String when the text must change.",
+    use: "Names, messages and file paths.",
+    avoid: "Fixed text that never changes can stay a &str.",
+    why: "The title already exists. A growing String lets you add the location in place.",
+    how: "Start with Dune and append a space and the shelf mark.",
+    mistakes: "Calling push_str needs a mut String.",
+    uses: "Names, messages and file paths.",
+  },
+  realWorld: "How can a librarian add a shelf code to a book title?",
+  idea: "Use String when the text must change.",
+  bridge: "Python text cannot change in place; a mut Rust String can.",
+  predict: {"question":"What full label is printed?","answer":"Dune A1"},
+  expected: "Dune A1",
+  code: {
+    rust: [
+      ["fn main() {", "Rust starts running here. The steps sit between the braces."],
+      ["    let mut label = String::from(\"Dune\");", "String::from makes text that label owns. The word mut allows changes."],
+      ["    label.push_str(\" A1\");", "push_str adds text to the end. The label grows."],
+      ["    println!(\"{label}\");", "This prints the label. The braces are replaced by its value."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "fn main() {\n    let word = String::from(\"Hi\");\n    word.push('!');\n    println!(\"{word}\");\n}" },
+};

@@ -65,124 +65,6 @@ export const functions: Topic = {
       ["result = add(10, 20)","Call the function with two group sizes. Save its answer as result."],
       ["print(result)","Show the stored total. This line runs after add returns."],
     ],
-    rust: [
-      [
-        "fn add(a: i32, b: i32) -> i32 {",
-        "Define a named function called add using the fn keyword. It accepts two i32 parameters and returns an i32 value. The arrow followed by i32 specifies the return type."
-      ],
-      [
-        "    a + b",
-        "Calculate the sum of a and b. Rust allows the final expression of a function to be returned automatically when it does not end with a semicolon."
-      ],
-      [
-        "}",
-        "Close the add function."
-      ],
-      [
-        "fn multiply(a: i32, b: i32) -> i32 {",
-        "Define another named function called multiply. It accepts two integers and returns an integer."
-      ],
-      [
-        "    return a * b;",
-        "Multiply a and b and explicitly return the result using the return keyword. Rust supports both explicit returns and returning the final expression."
-      ],
-      [
-        "}",
-        "Close the multiply function."
-      ],
-      [
-        "fn sum(numbers: &[i32]) -> i32 {",
-        "Define a function that accepts a reference to a slice of integers. Unlike variadic functions in some other languages, Rust commonly uses slices when a function needs to accept a variable-sized collection of values."
-      ],
-      [
-        "    numbers.iter().sum()",
-        "Create an iterator over the slice and calculate the sum of its elements. The final expression returns the calculated value."
-      ],
-      [
-        "}",
-        "Close the sum function."
-      ],
-      [
-        "struct Calculator;",
-        "Define a unit struct named Calculator. It provides a type on which associated functions and methods can be implemented."
-      ],
-      [
-        "impl Calculator {",
-        "Start an implementation block for Calculator. Rust uses impl blocks to define associated functions and methods belonging to a type."
-      ],
-      [
-        "    fn square(n: i32) -> i32 {",
-        "Define an associated function named square. It belongs to Calculator but does not receive self, so it is not an instance method."
-      ],
-      [
-        "        n * n",
-        "Multiply n by itself and return the result through the final expression."
-      ],
-      [
-        "    }",
-        "Close the square function."
-      ],
-      [
-        "    fn double(&self, n: i32) -> i32 {",
-        "Define a method named double. The &self parameter borrows the current instance, allowing the method to access the instance through a shared reference."
-      ],
-      [
-        "        n * 2",
-        "Multiply the supplied integer by two and return the result."
-      ],
-      [
-        "    }",
-        "Close the double method."
-      ],
-      [
-        "}",
-        "Close the implementation block."
-      ],
-      [
-        "fn main() {",
-        "Define the main function, which is the entry point of the Rust program."
-      ],
-      [
-        "    println!(\"Sum: {}\", add(10, 20));",
-        "Call add with two arguments and display the returned sum using the println! macro."
-      ],
-      [
-        "    println!(\"Product: {}\", multiply(4, 5));",
-        "Call multiply with two arguments and display the returned product."
-      ],
-      [
-        "    let numbers = [10, 20, 30];",
-        "Create an array containing three integers."
-      ],
-      [
-        "    println!(\"Total: {}\", sum(&numbers));",
-        "Pass a reference to the array to the sum function. The function calculates the total and returns 60."
-      ],
-      [
-        "    println!(\"Square: {}\", Calculator::square(5));",
-        "Call the associated function square using the type name Calculator and the :: syntax. No Calculator instance is required."
-      ],
-      [
-        "    let calculator = Calculator;",
-        "Create a Calculator instance. This instance will be used to call the double method."
-      ],
-      [
-        "    println!(\"Double: {}\", calculator.double(5));",
-        "Call the double method on the calculator instance. Rust automatically provides the receiver reference for &self."
-      ],
-      [
-        "    let square = |n: i32| n * n;",
-        "Define a closure and assign it to square. Closures are anonymous callable constructs that can capture variables from their surrounding environment. This closure accepts an integer and returns its square."
-      ],
-      [
-        "    println!(\"Closure: {}\", square(6));",
-        "Call the closure with 6 and display the returned result, which is 36."
-      ],
-      [
-        "}",
-        "Close the main function."
-      ]
-    ],
     java: [
       [
         "public class Main {",
@@ -304,7 +186,6 @@ export const functions: Topic = {
   },
   fix: {
     python: "def add(a, b):\n    return a + b\n\nresult = add(10, 20)\nprint(result)\n\ndef multiply(a, b=2):\n    return a * b\n\nprint(multiply(5))\n\nsquare = lambda n: n * n\nprint(square(5))",
-    rust: "fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n\nfn multiply(a: i32, b: i32) -> i32 {\n    return a * b;\n}\n\nfn sum(numbers: &[i32]) -> i32 {\n    numbers.iter().sum()\n}\n\nstruct Calculator;\n\nimpl Calculator {\n    fn square(n: i32) -> i32 {\n        n * n\n    }\n\n    fn double(&self, n: i32) -> i32 {\n        n * 2\n    }\n}\n\nfn main() {\n    println!(\"{}\", add(10, 20));\n    println!(\"{}\", multiply(4, 5));\n    let numbers = [10, 20, 30];\n    println!(\"{}\", sum(&numbers));\n    println!(\"{}\", Calculator::square(5));\n    let calculator = Calculator;\n    println!(\"{}\", calculator.double(5));\n    let square = |n: i32| n * n;\n    println!(\"{}\", square(6));\n}",
     java: "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    static double add(double a, double b) {\n        return a + b;\n    }\n\n    static int multiply(int a, int b) {\n        return a * b;\n    }\n\n    static int sum(int... numbers) {\n        int total = 0;\n        for (int number : numbers) {\n            total += number;\n        }\n        return total;\n    }\n\n    int subtract(int a, int b) {\n        return a - b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(10, 20));\n        System.out.println(add(2.5, 3.5));\n        System.out.println(multiply(4, 5));\n        System.out.println(sum(10, 20, 30));\n        Main obj = new Main();\n        System.out.println(obj.subtract(20, 5));\n    }\n}"
   }
 };
@@ -344,4 +225,38 @@ export const goFunctions: Topic = {
     ],
   },
   fix: { go: "package main\nimport \"fmt\"\nfunc doublePrice(n int) int { return n + 2 }\nfunc main() { fmt.Println(doublePrice(7)) }" },
+};
+
+export const rustFunctions: Topic = {
+  id: "functions",
+  title: "Functions",
+  guide: {
+    category: "Basics",
+    tags: "Functions,Rust",
+    description: "Two groups bring 10 and 20 books. How can the library reuse one addition step?",
+    overview: "A function is a named set of steps. Calling it runs those steps with your inputs.",
+    rule: "Leave the semicolon off the last calculation to send its value back.",
+    use: "A named rule can serve many deliveries.",
+    avoid: "Call add with two counts and print its answer.",
+    why: "A semicolon after a + b would discard the answer.",
+    how: "A library can combine donations from different groups.",
+    mistakes: "Use a function for a task you will repeat.",
+    uses: "Avoid extra steps that simply repeat another function.",
+  },
+  realWorld: "Two groups bring 10 and 20 books. How can the library reuse one addition step?",
+  idea: "Leave the semicolon off the last calculation to send its value back.",
+  bridge: "Python uses def and return. Rust uses fn and can return the final calculation directly.",
+  predict: {"question":"What number follows the word Sum?","answer":"30"},
+  expected: "30",
+  code: {
+    rust: [
+      ["fn add(a: i32, b: i32) -> i32 {", "Define add with two inputs. The type i32 means a whole number that can be negative, and the arrow gives the answer’s type."],
+      ["    a + b", "Add both numbers. Send the result back to the caller."],
+      ["}", "Finish defining add. It runs when called."],
+      ["fn main() {", "Rust starts in the function named main. The opening brace begins its steps."],
+      ["    println!(\"Sum: {}\", add(10, 20));", "Call add with the two counts. Print the answer beside the label."],
+      ["}", "Close the main function. The program ends here."],
+    ],
+  },
+  fix: { rust: "fn double_price(n: i32) -> i32 { n + 2 }\nfn main() { println!(\"{}\", double_price(7)); }" },
 };
