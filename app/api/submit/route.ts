@@ -1,5 +1,7 @@
-import { guarded, limitedRunner } from "@/lib/rate-limit";
-import { checkBill } from "@/lib/shop";
+import { guarded, limitedRunner, consume } from "@/lib/rate-limit";
+import { checkExercise } from "@/lib/exercises";
+import { levels } from "@/lib/levels";
+import { run } from "@/lib/run";
 import { z } from "zod";
 import { body, fail } from "@/lib/api";
 import { identity } from "@/lib/identity";
@@ -16,16 +18,18 @@ const schema = z.object({
 export const POST = guarded(async (req: Request) => {
   const b = await body(req, schema);
   if (!b) return fail("Invalid request");
-  const combined = b.topic === "combined";
+  const level = levels(b.language).find(l => l.page === b.topic);
   const task = getChallenge(b.topic, b.language);
   const key = { ...await identity(), topic: b.topic, language: b.language };
   const execute = limitedRunner(req, key.userId);
-  if (combined) {
+  if (level) {
     if (!key.userId) return fail("Sign in to use the combined exercise.", 401);
-    if (!(await getProgress(key.userId, b.language)).combined.unlocked)
-      return fail("Pass four topic exercises first.", 403);
-    const check = await checkBill(b.language, b.code, execute);
-    if (check.passed) await saveBill(key.userId, b.language, "solved");
+    if (!(await getProgress(key.userId, b.language)).levels[level.n - 1].unlocked)
+      return fail("This level is still locked.", 403);
+    // One check counts once, however many hidden tests run.
+    await consume(req, key.userId, "run");
+    const check = await checkExercise(level.n, b.language, b.code, run);
+    if (check.passed) await saveBill(key.userId, b.language, "solved", level.save);
     return Response.json(check);
   }
   if (!task) return fail("Unknown topic", 404);

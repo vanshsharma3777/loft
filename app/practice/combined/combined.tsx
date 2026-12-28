@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { api, names, type Lang } from "@/app/_ui/api";
 import { Jump, Load, useLang } from "@/app/_ui/common";
 import Editor from "@/app/_ui/editor";
@@ -8,31 +9,31 @@ import Code from "@/app/_ui/code";
 
 export default function Combined() {
   const lang = useLang();
+  const asked = Number(useSearchParams().get("level"));
+  const n = [2, 3].includes(asked) ? asked : 1;
   const load = useCallback(async () => {
-    const { combined } = await api.progress(lang);
-    const starter = combined.unlocked ? (await api.bill(lang, "open")).code : null;
-    return { combined, starter };
-  }, [lang]);
+    const stage = (await api.progress(lang)).levels[n - 1];
+    const starter = stage.unlocked ? (await api.bill(lang, "open", n)).code : null;
+    return { stage, starter };
+  }, [lang, n]);
   return <>
-    <small>{names[lang]} / Combined exercise</small>
-    <h1>Shop bill calculator</h1>
-    <Load key={lang} load={load}>{({ combined, starter }) => <>
-      <p>{combined.verified} of {combined.needs} required topics verified in {names[lang]}</p>
+    <small>{names[lang]} / Level {n}</small>
+    <Load key={lang + n} load={load}>{({ stage, starter }) => <>
+      <h1>{stage.title}</h1>
       {starter ? <>
-        <p>{combined.task}</p>
-        <p>For example, 120 + 180 + 300 makes 600. Take off 60 and print 540.</p>
-        <p>Run uses your input. Check answer tries several other bills. You can try as often as you like.</p>
-        <Bill lang={lang} starter={starter} completed={combined.completed} gaveUp={combined.gaveUp}/>
+        <p>{stage.task}</p>
+        <p>Input: first how many numbers there are, then one whole number per line.</p>
+        <Bill n={n} lang={lang} starter={starter} completed={stage.completed} gaveUp={stage.gaveUp}/>
       </> : <>
-        <p>Pass four different Fix it exercises in {names[lang]} to unlock this task.</p>
-        <Jump to="/learn" className="primary">Browse topics →</Jump>
+        <p>This level is locked. Your progress page shows what is still needed.</p>
+        <Jump to="/progress" className="primary">View progress →</Jump>
       </>}
     </>}</Load>
   </>;
 }
 
-function Bill({ lang, starter, completed, gaveUp }: {
-  lang: Lang; starter: string; completed: boolean; gaveUp: boolean;
+function Bill({ n, lang, starter, completed, gaveUp }: {
+  n: number; lang: Lang; starter: string; completed: boolean; gaveUp: boolean;
 }) {
   const [passed, setPassed] = useState(completed);
   const [givenUp, setGivenUp] = useState(gaveUp);
@@ -40,7 +41,7 @@ function Bill({ lang, starter, completed, gaveUp }: {
   const [solution, setSolution] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const hints = [
+  const hints = n > 1 ? ["Read every number inside the loop.", "Test the empty case: a count of 0.", "Check the exact limit in the task before you print."] : [
     "Start at zero. Add each price to total inside the loop. With no items, total stays zero.",
     "After the loop, check whether total > 500. A bill of exactly 500 stays unchanged.",
     "Subtract " + (lang === "python" ? "total // 10" : "total / 10") + " from total. Print the result once.",
@@ -51,7 +52,7 @@ function Bill({ lang, starter, completed, gaveUp }: {
     setBusy(true);
     setError("");
     try {
-      const result = await api.bill(lang, unlocked ? "solution" : "give-up");
+      const result = await api.bill(lang, unlocked ? "solution" : "give-up", n);
       if (!unlocked) setGivenUp(true);
       setSolution(result.code);
     } catch {
@@ -61,7 +62,7 @@ function Bill({ lang, starter, completed, gaveUp }: {
     }
   }
   return <>
-    <Editor topic="combined" language={lang} initial={starter} combined={{ onPass: () => setPassed(true) }}/>
+    <Editor topic={n === 1 ? "combined" : "combined-" + n} language={lang} initial={starter} combined={{ onPass: () => setPassed(true) }}/>
     {passed ? <p className="success" role="status">✓ Completed in {names[lang]}</p> :
       givenUp && <p>You gave up. Pass the checks to earn completion.</p>}
     <div className="controls">

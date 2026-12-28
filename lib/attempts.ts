@@ -61,8 +61,8 @@ export function finish(key: Key, receipt?: string) {
   });
 }
 
-export async function saveBill(userId: string, language: Lang, outcome: "gave-up" | "solved") {
-  const key = { userId, actor: "account:" + userId, language, topic: "shop-bill" };
+export async function saveBill(userId: string, language: Lang, outcome: "gave-up" | "solved", topic = "shop-bill") {
+  const key = { userId, actor: "account:" + userId, language, topic };
   await db.transaction(async tx => {
     const current = await lock(tx, key);
     if (current.outcome !== "solved" && current.outcome !== outcome) {

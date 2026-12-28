@@ -29,6 +29,7 @@ type Progress = {
   done: string[];
   dueForReview: string[];
   combined: { unlocked: boolean; task?: string; verified: number; needs: number; completed: boolean; gaveUp: boolean };
+  levels: { n: number; title: string; task: string; unlocked: boolean; completed: boolean; gaveUp: boolean }[];
 };
 
 export class Missing extends Error {}
@@ -78,8 +79,8 @@ export const api = {
     request<Attempt>("challenge", {
       topic, language, receipt, action: receipt ? "confirm" : "give-up",
     }),
-  bill: (language: Lang, action: "open" | "give-up" | "solution") =>
-    request<{ code: string }>("combined", { language, action }),
+  bill: (language: Lang, action: "open" | "give-up" | "solution", level = 1) =>
+    request<{ code: string }>("combined", { language, action, level }),
   run: (source: Source, topic?: string, stdin?: string) => request<Result>("run", { ...source, topic, stdin }),
   submit: (topic: string, source: Source) =>
     request<Result>("submit", { ...source, topic }),
