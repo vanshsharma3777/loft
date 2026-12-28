@@ -17,6 +17,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const guide = (language && selected.guides?.[language]) ?? selected.guide;
   const title = language && id === "lists-and-dictionaries" ? collectionNames[language] : selected.title;
   const fix = Object.fromEntries(LANGS.filter(lang => code[lang]?.length).map(lang => [lang, getChallenge(id, lang)?.broken]));
-  return Response.json({ id, title, realWorld, idea, differences, guide, bridge, code, fix, predict: { question: predict.question } });
+  return Response.json({ id, title, realWorld, idea, differences, guide, bridge, code, fix, predict: { question: predict.question } }, {
+    headers: { "Cache-Control": "public, max-age=3600" },
+  });
 }
 

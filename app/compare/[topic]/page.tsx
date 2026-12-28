@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -22,6 +23,20 @@ async function ComparePage({ params, searchParams }: Props) {
   const requested = LANGS.find(l => l === query.lang);
   const preferred = requested ?? await preferredLanguage();
   const lang = !requested && !supported.includes(preferred) ? supported[0] : preferred;
+  const other = supported.find(l => l === query.with && l !== lang);
+  if (!hasComparison(topic) || supported.length < 2) {
+    const back = "/learn/" + topic + "?lang=" + lang;
+    if (!supported.includes(lang)) redirect(back);
+    if (!other) redirect(back + "&compare=" + (query.with === undefined ? "choose" : "invalid") + "#compare");
+    if (query.lang !== lang) redirect("/compare/" + topic + "?lang=" + lang + "&with=" + other);
+  }
+  return comparison(topic, lang, other ?? lang);
+}
+
+async function comparison(topic: string, lang: (typeof LANGS)[number], other: (typeof LANGS)[number]) {
+  "use cache";
+  cacheLife("hours");
+  const supported = LANGS.filter(l => available(l, topic) && lessonFor(l, topic)?.code[l]?.length);
   if (hasComparison(topic) && supported.length >= 2) {
     const topics = comparisonTopics.flatMap(id => {
       const valid = LANGS.filter(l => available(l, id) && lessonFor(l, id)?.code[l]?.length);
@@ -30,15 +45,7 @@ async function ComparePage({ params, searchParams }: Props) {
     const code = Object.fromEntries(supported.map(l => [l, lessonFor(l, topic)!.code[l]]));
     return <Comparison key={topic} topic={topic} available={supported} code={code} lang={lang} topics={topics} />;
   }
-  const other = supported.find(l => l === query.with && l !== lang);
   const back = "/learn/" + topic + "?lang=" + lang;
-  if (!supported.includes(lang)) redirect(back);
-  if (!other) {
-    const reason = query.with === undefined ? "choose" : "invalid";
-    redirect(back + "&compare=" + reason + "#compare");
-  }
-  if (query.lang !== lang) redirect("/compare/" + topic + "?lang=" + lang + "&with=" + other);
-
   const selected = lessonFor(lang, topic)!;
   return (
     <>

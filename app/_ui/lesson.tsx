@@ -237,11 +237,10 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
             {content[key]}
           </ChapterRow>
         </section>)}
-        <MarkButton topic={id} lang={lang} />
         <footer className="lessonEnd">
           <Jump to="/learn">← All topics</Jump>
-          <Jump to="/progress">Progress</Jump>
-          {next ? <Jump className="primary" to={"/learn/" + next.id}>Next topic · {next.title} →</Jump>
+          <MarkButton key={lang + id} topic={id} lang={lang} lessonFooter />
+          {next ? <Jump to={"/learn/" + next.id}>Next topic · {next.title} →</Jump>
             : neighbors && <span>End of the available {names[lang]} lessons.</span>}
         </footer>
       </article>

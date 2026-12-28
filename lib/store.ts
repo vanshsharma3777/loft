@@ -1,3 +1,4 @@
+import { cached, invalidate } from "./read-cache";
 import { levels } from "./levels";
 import { inArray } from "drizzle-orm";
 import { available } from "./tracks";
@@ -20,8 +21,16 @@ export async function schedule(owner: Identity, language: Lang, topic: string, c
     const due = new Date(Date.now() + days[box] * 86_400_000);
     await tx.update(reviews).set({ box, due }).where(where);
   });
+  if (owner.userId) await invalidate(owner.userId, "progress:" + language);
 }
 
+export async function progressView(userId: string, language: Lang) {
+  const data = await cached(userId, "progress:" + language, () => getProgress(userId, language));
+  const dueForReview = Object.entries(data.review).filter(([, r]) => r.due <= Date.now()).map(([topic]) => topic);
+  return { ...data, dueForReview };
+}
+
+// Keep unlock checks on the authoritative database.
 export async function getProgress(userId: string, language: Lang) {
   const [topics, schedule, saved] = await Promise.all([
     db.select().from(progress).where(and(eq(progress.userId, userId), eq(progress.language, language))),
@@ -61,5 +70,9 @@ export async function setMark(userId: string, language: Lang, topic: string, don
   const markedAt = done ? new Date() : null;
   await db.insert(progress).values({ userId, language, topic, markedAt })
     .onConflictDoUpdate({ target: [progress.userId, progress.language, progress.topic], set: { markedAt } });
-  if (done) await recordDay(db, userId, zone);
+  try {
+    if (done) await recordDay(db, userId, zone);
+  } finally {
+    await invalidate(userId, "progress:" + language, "activity");
+  }
 }

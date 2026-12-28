@@ -1,11 +1,12 @@
+import { cache } from "react";
 import { createHash, randomBytes } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { auth } from "./auth";
 
-export async function currentUser() {
+export const currentUser = cache(async function currentUser() {
   const session = await auth.api.getSession({ headers: await headers() });
   return session?.user ?? null;
-}
+});
 
 // Guests can keep their attempts, but their cookies cannot name a registered user.
 export async function identity() {

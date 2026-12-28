@@ -1,3 +1,4 @@
+import { invalidate } from "@/lib/read-cache";
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { body, fail } from "@/lib/api";
@@ -14,6 +15,7 @@ export async function POST(req: Request) {
   if (user) {
     await db.insert(preferences).values({ userId: user.id, ...input })
       .onConflictDoUpdate({ target: preferences.userId, set: input });
+    await invalidate(user.id, "language");
   }
   (await cookies()).set("learnstack.language", input.language, {
     path: "/", maxAge: 31536000, httpOnly: true, sameSite: "lax",

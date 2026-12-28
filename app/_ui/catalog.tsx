@@ -42,6 +42,7 @@ export default function Catalog({ compact = false, tracks }: {
   const { data } = authClient.useSession();
   const userId = data?.user.id;
   const initial = tracks?.[lang];
+  const [revision, refresh] = useState(0);
   const load = useCallback(() => Promise.all([
     initial ?? api.track(lang),
     userId ? api.progress(lang).then(p => p.done) : Promise.resolve([] as string[]),
@@ -68,7 +69,7 @@ export default function Catalog({ compact = false, tracks }: {
         )}
         {!shown.length && <p role="status">No topics match. Try another search.</p>}
         {topicGroups(shown).map(([group, items]) => (
-          <section className="topicGroup" key={group}>
+          <section className="topicGroup catalogGroup" key={group}>
             <h2>{group}</h2>
             <div className="topics">
               {items.map(t => {
@@ -85,7 +86,7 @@ export default function Catalog({ compact = false, tracks }: {
                             : lang === "rust" ? rustDescriptions[t.id] : meta?.[2]}</p>
                           <div className="meter">Open lesson <b>→</b></div>
                         </Jump>
-                        {loaded && <MarkButton topic={t.id} lang={lang} initial={done.includes(t.id)} />}
+                        {loaded && <MarkButton topic={t.id} lang={lang} initial={done.includes(t.id)} onSaved={() => refresh(n => n + 1)} />}
                       </>
                     ) : (
                       <div className="topic soon"><h3>{t.title}</h3><small>Planned</small></div>
@@ -104,7 +105,7 @@ export default function Catalog({ compact = false, tracks }: {
       <small>loft / {names[lang]}</small>
       {compact ? <h2>Explore topics</h2> : <h1>Choose a topic<span>.</span></h1>}
       {initial && !userId ? renderTopics(initial, [], true) : (
-        <Load key={lang + userId} load={load} fallback={initial && renderTopics(initial, [], false)}>
+        <Load key={lang + userId} revision={revision} load={load} fallback={initial && renderTopics(initial, [], false)}>
           {([topics, done]) => renderTopics(topics, done, true)}
         </Load>
       )}

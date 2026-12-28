@@ -1,3 +1,4 @@
+import { cached } from "@/lib/read-cache";
 import Loader from "../_ui/components/Loader";
 import { Suspense } from "react";
 import { desc, eq } from "drizzle-orm";
@@ -5,7 +6,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { activityDays } from "@/lib/schema";
 import { currentUser } from "@/lib/identity";
-import { getProgress } from "@/lib/store";
+import { progressView } from "@/lib/store";
 import { track } from "@/lib/tracks";
 import { localDay, streakFor } from "@/lib/activity";
 import { preferredLanguage } from "@/lib/preference";
@@ -33,8 +34,9 @@ async function Dashboard({ searchParams }: Props) {
     <TopicPath lang={lang} topics={topics} />
   </div>;
   const [status, days] = await Promise.all([
-    getProgress(user.id, lang),
-    db.select().from(activityDays).where(eq(activityDays.userId, user.id)).orderBy(desc(activityDays.day)),
+    progressView(user.id, lang),
+    cached(user.id, "activity", async () => db.select({ day: activityDays.day, timeZone: activityDays.timeZone })
+      .from(activityDays).where(eq(activityDays.userId, user.id)).orderBy(desc(activityDays.day))),
   ]);
   const ready = topics.filter(t => t.available);
   const verified = new Set(status.verifiedTopics);

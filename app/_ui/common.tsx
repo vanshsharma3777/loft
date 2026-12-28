@@ -1,4 +1,5 @@
 "use client";
+import ContactMenu from "./components/ContactMenu";
 import Loader from "./components/Loader";
 import { Account } from "./account";
 import Image from "next/image";
@@ -66,6 +67,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 {name}
               </Jump>
             ))}
+            <ContactMenu key={path} />
           </div>
           <div className="navActions">
             <div className="switch">
@@ -135,10 +137,12 @@ export function Lost() {
   );
 }
 export function Load<T>({
+  revision,
   fallback,
   load,
   children,
 }: {
+  revision?: number;
   fallback?: ReactNode;
   load: () => Promise<T>;
   children: (data: T) => ReactNode;
@@ -160,7 +164,7 @@ export function Load<T>({
     return () => {
       active = false;
     };
-  }, [load, attempt]);
+  }, [load, attempt, revision]);
   if (!state) return fallback ?? <Loader />;
   if ("error" in state)
     return state.error instanceof Missing ? (

@@ -1,9 +1,13 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { authClient, SignIn } from "./account";
 import type { Lang } from "./api";
 
-export default function MarkButton({ topic, lang, initial }: { topic: string; lang: Lang; initial?: boolean }) {
+export default function MarkButton({ topic, lang, initial, onSaved, lessonFooter }: {
+  topic: string; lang: Lang; initial?: boolean; onSaved?: () => void; lessonFooter?: boolean;
+}) {
+  const router = useRouter();
   const { data } = authClient.useSession();
   const userId = data?.user.id;
   const [done, setDone] = useState(initial ?? false);
@@ -30,13 +34,16 @@ export default function MarkButton({ topic, lang, initial }: { topic: string; la
         body: JSON.stringify({ language: lang, topic, done: next }),
       });
       if (!res.ok) throw new Error();
+      if (onSaved) onSaved();
+      else if (initial !== undefined) router.refresh();
     } catch { setDone(!next); setError(true); }
     setBusy(false);
   }
 
   return <div className="mark">
     <button type="button" role="checkbox" aria-checked={done} disabled={busy} data-busy={busy} onClick={toggle}>
-      <span aria-hidden>{done ? "✓" : ""}</span>{done ? "Done" : "Mark as done"}
+      <span aria-hidden>{done ? "✓" : ""}</span>
+      {lessonFooter ? (done ? "Completed" : "Mark as completed") : (done ? "Done" : "Mark as done")}
     </button>
     {error && <small role="alert" className="error">Could not save. Try again.</small>}
     <dialog ref={dialog}>

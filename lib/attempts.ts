@@ -1,3 +1,4 @@
+import { invalidate } from "./read-cache";
 import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { db } from "./db";
@@ -24,8 +25,8 @@ export async function status(key: Key): Promise<Attempt> {
   return row ? visible(row) : { left: 3, outcome: "open" };
 }
 
-export function grade(key: Key, passed: boolean) {
-  return db.transaction(async tx => {
+export async function grade(key: Key, passed: boolean) {
+  const result = await db.transaction(async tx => {
     const current = await lock(tx, key);
     if (current.outcome !== "open") return null;
     if (!passed) {
@@ -46,6 +47,8 @@ export function grade(key: Key, passed: boolean) {
     }
     return { attempt: visible(row) };
   });
+  if (key.userId && passed) await invalidate(key.userId, "progress:" + key.language);
+  return result;
 }
 
 // Spend a failed check only when the browser acknowledges its receipt.
@@ -69,4 +72,5 @@ export async function saveBill(userId: string, language: Lang, outcome: "gave-up
       await tx.update(attempts).set({ outcome }).where(match(key));
     }
   });
+  await invalidate(userId, "progress:" + language);
 }

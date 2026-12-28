@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { POST as visualize } from "./api/visualize/route";
 import type { Frame } from "./_ui/api";
 import Demo from "./_ui/demo";
@@ -15,6 +16,8 @@ function example(lang: Lang, id: string) {
 }
 
 export default async function Home() {
+  "use cache";
+  cacheLife("hours");
   const response = await visualize(new Request("http://localhost/api/visualize", {
     method: "POST",
     body: JSON.stringify({ kind: "recursion", n: 4 }),
