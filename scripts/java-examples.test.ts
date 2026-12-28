@@ -20,10 +20,15 @@ function execute(code: string) {
   return { ok: result.status === 0, out: result.stdout.trim().replaceAll("\r\n", "\n"), error: result.stderr };
 }
 
-for (const { id, available } of track("java")) {
-  if (!available) continue;
+for (const { id } of track("java")) {
   const lesson = lessonFor("java", id)!;
   const task = getChallenge(id, "java")!;
+  assert.ok(lesson?.code.java?.length, id + " needs a Java example");
+  assert.ok(task, id + " needs a Java challenge");
+  for (const [line, note] of lesson.code.java!) {
+    const count = note.trim().split(/(?<=[.!?])\s+/).length;
+    assert.ok(count >= 2 && count <= 3, id + " needs 2–3 sentences for " + line);
+  }
   const programs = new Set([lesson.code.java!, ...examples(lesson, "java").map(e => e.lines)]
     .map(lines => lines.map(([line]) => line).join("\n")));
   test(id + " examples (" + programs.size + ")", () => {

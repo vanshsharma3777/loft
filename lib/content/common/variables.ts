@@ -1,6 +1,21 @@
 import type { Topic } from "../../content";
 
 export const variables: Topic = {
+  guides: {
+    java: {
+      category: "Fundamentals",
+      tags: "Variables,Names,Values,Data types,Assignment,Arithmetic",
+      description: "A shop sells two notebooks at 40 each. How can a program work out the bill when the price changes?",
+      overview: "A variable gives a value a name. Think of a price tag that you can replace. Here price holds the cost of one notebook and qty holds how many you buy.",
+      rule: "Give each value a clear name. Write int for a whole number and use = to store a value.",
+      use: "Name a price or a quantity when you need to use it in a calculation.",
+      avoid: "Avoid names like x when a word like price explains the job.",
+      why: "If the price changes, you only need to update one line. The calculation can stay the same.",
+      how: "Store the price and the quantity. Multiply them with the star sign and print the result.",
+      mistakes: "The quotes in \"40\" make it text. Use 40 without quotes to multiply it as a number.",
+      uses: "A shop uses the same calculation for each line on a receipt.",
+    },
+  },
   guide: {
     category: "Fundamentals",
     tags: "Variables,Names,Values,Data types,Assignment,Arithmetic",
@@ -98,31 +113,31 @@ export const variables: Topic = {
     java: [
       [
         "class Main {",
-        "Define a class named Main. Java organizes its program code inside classes. This class will contain the main method, which starts the program, and the instructions for calculating the ticket total."
+        "A class groups code under one name. Main holds the steps that start this program."
       ],
       [
         "  public static void main(String[] args) {",
-        "Define the main method, which is the entry point of the Java program. The public keyword makes it accessible to the Java runtime, static allows it to run without creating a Main object, and void means it does not return a value. The String[] args parameter can receive command-line arguments. The opening curly brace begins the method body."
+        "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."
       ],
       [
         "    int price = 40;",
-        "Declare an integer variable named price and assign 40 to it. The int keyword tells Java that this variable stores whole numbers. Unlike Python, Java requires us to specify the variable's type when declaring it. The semicolon marks the end of the statement."
+        "Give the name price to the cost of one item. The word int means a whole number, and = stores 40 in price."
       ],
       [
         "    int qty = 2;",
-        "Declare another integer variable named qty and assign 2 to it. This variable represents the number of tickets being purchased. Because its type is int, Java expects it to store an integer value."
+        "The name qty is short for quantity, or how many items we have. Store two because the customer buys two items."
       ],
       [
         "    System.out.println(price * qty);",
-        "Use System.out.println() to display the calculation result. The * operator multiplies the values stored in price and qty. Java calculates 40 × 2 and prints 80. The original variables remain unchanged."
+        "The star multiplies the price by the quantity. System.out.println shows the result on the screen."
       ],
       [
         "  }",
-        "Close the main method. All instructions that run when the program starts are now complete."
+        "This closes main. All the starting steps have run."
       ],
       [
         "}",
-        "Close the Main class. The Java class definition is now complete."
+        "This closes the Main class. The program needs no more steps."
       ]
     ],
 

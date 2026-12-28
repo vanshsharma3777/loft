@@ -2,6 +2,21 @@
 import type { Topic } from "../../content";
 
 export const loops: Topic = {
+  guides: {
+    java: {
+      category: "Control flow",
+      tags: "Repetition,Counting,Totals,For,While",
+      description: "A stall sold one item on day one, two on day two and three on day three. How can we add the sales without writing a new line for each day?",
+      overview: "A loop runs the same steps several times. Here i counts the days and total remembers how many items have been sold so far.",
+      rule: "Set the total before the loop. Change the day after each turn so the loop can finish.",
+      use: "Use a loop when the same calculation applies once per day.",
+      avoid: "A single known payment needs only one addition. Do not repeat it.",
+      why: "A running total saves the earlier sales as each new day arrives.",
+      how: "Start at day one. Add the day number to the total, then move to the next day. Stop when the day is above three.",
+      mistakes: "Starting total at zero inside the loop erases earlier sales. Stopping before day three loses the last sale.",
+      uses: "A step counter adds each walk to the daily total.",
+    },
+  },
   guide: {
     category: "Control flow",
     tags: "Repetition,Counting,Totals,For,While",
@@ -146,39 +161,39 @@ export const loops: Topic = {
     java: [
       [
         "class Main {",
-        "Define a class named Main. Java organizes executable code inside classes. This class contains the main method, which is where the program starts running. The opening curly brace begins the class body."
+        "A class groups code under one name. Main holds the steps that start this program."
       ],
       [
         "  public static void main(String[] args) {",
-        "Define the main method, which is the entry point of this Java program. The public keyword makes it accessible to the Java runtime, static means it belongs to the class rather than an object, and void means it does not return a value. String[] args allows command-line arguments to be passed into the program."
+        "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."
       ],
       [
         "    int total = 0;",
-        "Declare an integer variable named total and initialize it to zero. The int keyword specifies that this variable stores a whole number. We declare it before the loop so its value can be updated and preserved across every iteration."
+        "Start with no sales counted. Keep total outside the loop so each turn keeps the earlier sum."
       ],
       [
         "    for (int i = 1; i <= 3; i++) {",
-        "Start a traditional Java for loop. It contains three sections. First, int i = 1 declares the loop variable and gives it the starting value 1. Second, i <= 3 checks whether another iteration should run. Third, i++ increases i by one after each iteration. The loop processes 1, 2, and 3. When i becomes 4, the condition is false and the loop stops."
+        "Start the day number i at one. Repeat while i is at most three. The two plus signs add one after each turn."
       ],
       [
         "        total += i;",
-        "Add the current value of i to total. The += operator is shorthand for total = total + i. The total changes from 0 to 1, then 3, and finally 6. The variable keeps its previous value because it was declared outside the loop."
+        "Here the daily sale equals the day number. The sign += adds it to the total and saves the new sum."
       ],
       [
         "    }",
-        "Close the loop body. Java executes the update section, increases i by one, and checks the condition again. When i reaches 4, the condition becomes false and the loop ends."
+        "This closes one turn of the loop. Java checks whether another turn is needed."
       ],
       [
         "    System.out.println(total);",
-        "Display the final value of total using System.out.println(). This instruction runs after all three iterations have completed. The sum of 1, 2, and 3 is 6, so the program prints 6."
+        "The loop has finished. Print the sum from all three days."
       ],
       [
         "  }",
-        "Close the main method. All instructions inside the program's entry point have finished executing."
+        "This closes main. All the starting steps have run."
       ],
       [
         "}",
-        "Close the Main class. The Java program's class definition is now complete."
+        "This closes the Main class. The program needs no more steps."
       ]
     ]
   },
@@ -202,62 +217,62 @@ export const javaLoops = [
   {
     title: "for",
     lines: [
-      ["class Main {", "Define a class named Main. Java organizes executable code inside classes. This class contains the main method, where the program starts."],
-      ["  public static void main(String[] args) {", "Define the main method, which is the entry point of the Java program. The instructions inside this method execute when the program starts."],
-      ["    int total = 0;", "Initialize total to zero. This variable stores the running sum of all sales. It must be outside the loop so previous values are preserved."],
-      ["    for (int i = 1; i <= 3; i++) {", "Start a traditional for loop. The first section initializes i to 1. The second checks whether i is at most 3. The third increases i by one after each iteration. The loop therefore processes 1, 2, and 3, then stops when i becomes 4."],
-      ["        total += i;", "Add the current value of i to total. The total changes from 0 to 1, then 3, and finally 6. This running total keeps the result of previous iterations."],
-      ["    }", "Close the loop body. Java updates i and checks the condition again before starting another iteration."],
-      ["    System.out.println(total);", "Print the final total after the loop has finished. The result is 6."],
-      ["  }", "Close the main method."],
-      ["}", "Close the Main class."]
+      ["class Main {", "A class groups code under one name. Main holds the steps that start this program."],
+      ["  public static void main(String[] args) {", "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."],
+      ["    int total = 0;", "Start with no sales counted. Keep total outside the loop so each turn keeps the earlier sum."],
+      ["    for (int i = 1; i <= 3; i++) {", "Start the day number i at one. Repeat while i is at most three. The two plus signs add one after each turn."],
+      ["        total += i;", "Here the daily sale equals the day number. The sign += adds it to the total and saves the new sum."],
+      ["    }", "This closes one turn of the loop. Java checks whether another turn is needed."],
+      ["    System.out.println(total);", "The loop has finished. Print the sum from all three days."],
+      ["  }", "This closes main. All the starting steps have run."],
+      ["}", "This closes the Main class. The program needs no more steps."]
     ]
   },
   {
     title: "Enhanced for",
     lines: [
-      ["class Main {", "Define the Main class, which contains the program's entry point."],
-      ["  public static void main(String[] args) {", "Define the main method. Java begins executing the program from this method."],
-      ["    int total = 0;", "Initialize the running total to zero. We keep this variable outside the loop so every sale contributes to the same total."],
-      ["    int[] sales = {1, 2, 3};", "Create an integer array named sales containing three values: 1, 2, and 3. An array stores multiple values of the same type in an ordered structure. We will process each value once."],
-      ["    for (int amount : sales) {", "Start an enhanced for loop, also called a for-each loop. Instead of manually managing an index, Java takes one value from sales at a time and assigns it to amount. The variable receives 1, then 2, then 3. The loop stops automatically after every array element has been processed."],
-      ["        total += amount;", "Add the current amount to total. Each iteration adds one array element to the running sum. The total changes from 0 to 1, then 3, and finally 6."],
-      ["    }", "Close the loop body. Java automatically moves to the next array element until no elements remain."],
-      ["    System.out.println(total);", "Display the final sum after all array elements have been processed. The output is 6."],
-      ["  }", "Close the main method."],
-      ["}", "Close the Main class."]
+      ["class Main {", "A class groups code under one name. Main holds the steps that start this program."],
+      ["  public static void main(String[] args) {", "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."],
+      ["    int total = 0;", "Start with no sales counted. Keep total outside the loop so each turn keeps the earlier sum."],
+      ["    int[] sales = {1, 2, 3};", "An array holds several values in order. These three whole numbers are the daily sales."],
+      ["    for (int amount : sales) {", "Read the colon as ‘in’. Each turn takes the next amount in sales."],
+      ["        total += amount;", "Add this sale to the running sum. The next turn will start with that new sum."],
+      ["    }", "This closes one turn of the loop. Java checks whether another turn is needed."],
+      ["    System.out.println(total);", "The loop has finished. Print the sum from all three days."],
+      ["  }", "This closes main. All the starting steps have run."],
+      ["}", "This closes the Main class. The program needs no more steps."]
     ]
   },
   {
     title: "while",
     lines: [
-      ["class Main {", "Define the Main class, which contains the program's entry point."],
-      ["  public static void main(String[] args) {", "Define the main method. Program execution begins here."],
-      ["    int total = 0;", "Initialize total to zero. This variable will store the sum of all three sales and must remain outside the loop."],
-      ["    int i = 1;", "Create a loop variable named i and initialize it to 1. It represents the current day being processed. We need this variable to control how many times the loop runs."],
-      ["    while (i <= 3) {", "Start a while loop. Java checks the condition before executing the body. As long as i is less than or equal to 3, another iteration runs. When i becomes 4, the condition becomes false and the loop stops."],
-      ["        total += i;", "Add the current value of i to total. The sum changes from 0 to 1, then 3, and finally 6."],
-      ["        i++;", "Increase i by one using the increment operator. This moves the program to the next day. Without this update, i would remain unchanged and the loop could continue forever."],
-      ["    }", "Close the loop body. Java returns to the while condition and checks whether another iteration is needed."],
-      ["    System.out.println(total);", "Display the final total after the loop finishes. The output is 6."],
-      ["  }", "Close the main method."],
-      ["}", "Close the Main class."]
+      ["class Main {", "A class groups code under one name. Main holds the steps that start this program."],
+      ["  public static void main(String[] args) {", "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."],
+      ["    int total = 0;", "Start with no sales counted. Keep total outside the loop so each turn keeps the earlier sum."],
+      ["    int i = 1;", "Start counting days at one. The name i keeps track of the current day."],
+      ["    while (i <= 3) {", "While checks the rule before each turn. The sign <= means less than or equal to."],
+      ["        total += i;", "Here the daily sale equals the day number. The sign += adds it to the total and saves the new sum."],
+      ["        i++;", "Add one to the day number. Without this step the loop would keep visiting the same day."],
+      ["    }", "This closes one turn of the loop. Java checks whether another turn is needed."],
+      ["    System.out.println(total);", "The loop has finished. Print the sum from all three days."],
+      ["  }", "This closes main. All the starting steps have run."],
+      ["}", "This closes the Main class. The program needs no more steps."]
     ]
   },
   {
     title: "do … while",
     lines: [
-      ["class Main {", "Define the Main class, which contains the program's entry point."],
-      ["  public static void main(String[] args) {", "Define the main method. Java starts executing the program from this method."],
-      ["    int total = 0;", "Initialize total to zero. It stores the running sum and is declared before the loop so its value is preserved."],
-      ["    int i = 1;", "Initialize the loop variable i to 1. It represents the current day being processed."],
-      ["    do {", "Start a do-while loop. Unlike a regular while loop, a do-while loop executes its body before checking the condition. This guarantees that the body runs at least once."],
-      ["        total += i;", "Add the current value of i to total. The total changes from 0 to 1, then 3, and finally 6 across the three iterations."],
-      ["        i++;", "Increase i by one so the next iteration processes the next day. This update also helps the loop eventually reach its stopping condition."],
-      ["    } while (i <= 3);", "Check the condition after the loop body executes. If i is still at most 3, another iteration begins. When i becomes 4, the condition is false and the loop ends. Notice the semicolon after the while condition, which is required in Java."],
-      ["    System.out.println(total);", "Display the final sum after the loop finishes. The result is 6."],
-      ["  }", "Close the main method."],
-      ["}", "Close the Main class."]
+      ["class Main {", "A class groups code under one name. Main holds the steps that start this program."],
+      ["  public static void main(String[] args) {", "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."],
+      ["    int total = 0;", "Start with no sales counted. Keep total outside the loop so each turn keeps the earlier sum."],
+      ["    int i = 1;", "Start counting days at one. The name i keeps track of the current day."],
+      ["    do {", "Start the first turn immediately. Java checks whether to repeat only after the steps inside."],
+      ["        total += i;", "Here the daily sale equals the day number. The sign += adds it to the total and saves the new sum."],
+      ["        i++;", "Add one to the day number. Without this step the loop would keep visiting the same day."],
+      ["    } while (i <= 3);", "Repeat if the next day is at most three. The semicolon ends this kind of loop."],
+      ["    System.out.println(total);", "The loop has finished. Print the sum from all three days."],
+      ["  }", "This closes main. All the starting steps have run."],
+      ["}", "This closes the Main class. The program needs no more steps."]
     ]
   }
 ] satisfies { title: string; lines: [string, string][] }[];

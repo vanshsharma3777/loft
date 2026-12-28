@@ -1,6 +1,21 @@
 import type { Topic } from "../../content";
 
 export const conditions: Topic = {
+  guides: {
+    java: {
+      category: "Control flow",
+      tags: "If,Else,Comparison,Decision Making",
+      description: "An order gets free delivery at 50 or more. Does a customer who spends exactly 50 qualify?",
+      overview: "A condition is a question with a yes or no answer. Java calls the two answers true and false. Here the question is whether the total reaches the free delivery limit.",
+      rule: "Run the if steps when the test is true. Use else for the other case.",
+      use: "Choose between two messages when a price reaches a limit.",
+      avoid: "If the message is always the same, print it once without a test.",
+      why: "A single rule makes the checkout agree with the offer, even at exactly 50.",
+      how: "Compare the order with 50. If it reaches that amount, print Free. Otherwise print Paid.",
+      mistakes: "The sign > leaves out 50. Use >= to include it. Try 49, 50 and 51.",
+      uses: "A library can check whether a book is late. A game can check whether a player has enough points.",
+    },
+  },
   guide: {
     category: "Control flow",
     tags: "If,Else,Comparison,Decision Making",
@@ -174,43 +189,43 @@ export const conditions: Topic = {
     java: [
       [
         "class Main {",
-        "Java organizes code using classes. Here, we create a class named Main, which contains the code for our program. The opening curly brace begins the class body."
+        "A class groups code under one name. Main holds the steps that start this program."
       ],
       [
         "    public static void main(String[] args) {",
-        "This is the main method, where Java starts executing our program. The public and static keywords are part of the method declaration, void means it does not return a value, and String[] args allows the program to receive command-line arguments. The opening curly brace begins the method body."
+        "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."
       ],
       [
         "        int total = 50;",
-        "Create an integer variable named total and store the value 50 in it. Unlike Go or Rust, Java requires us to specify the variable's type explicitly. The int keyword tells Java that total stores a whole number. This represents the customer's order amount."
+        "Store the order total in a whole number named total. The test below uses this amount."
       ],
       [
         "        if (total >= 50) {",
-        "Check whether total is greater than or equal to 50. The if keyword starts the decision, and parentheses contain the condition Java must evaluate. Since total is 50, the condition evaluates to true. The opening curly brace begins the if block."
+        "The sign >= means greater than or equal to. Run the steps inside the braces if the order is at least 50."
       ],
       [
         '            System.out.println("Free");',
-        "Display Free on the screen. System.out.println() is Java's standard way of printing text followed by a new line. This instruction executes because the condition is true."
+        "Print Free when the order qualifies. An order of exactly 50 passes the test."
       ],
       [
         "        } else {",
-        "Close the if block and introduce an alternative path using else. This block executes when the condition evaluates to false. The opening curly brace begins the alternative block."
+        "The first brace ends the free delivery steps. The word else starts the other choice."
       ],
       [
         '            System.out.println("Paid");',
-        "Display Paid when the order amount is below 50. This instruction executes only when the if condition is false. Since the current amount is 50, Java skips this line."
+        "Print Paid for a smaller order. Java skips this line when the test succeeds."
       ],
       [
         "        }",
-        "Close the conditional statement. The if and else blocks are now complete. Only the selected branch has executed."
+        "This ends the second choice. The program continues here after either choice."
       ],
       [
         "    }",
-        "Close the main method. The instructions inside the method have finished executing."
+        "This closes main. All the starting steps have run."
       ],
       [
         "}",
-        "Close the Main class. The Java program's class definition is now complete."
+        "This closes the Main class. The program needs no more steps."
       ]
     ]
   },

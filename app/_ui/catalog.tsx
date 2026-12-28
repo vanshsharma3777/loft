@@ -88,6 +88,13 @@ export default function Catalog({ compact = false, tracks }: {
 }
 // Editorial estimates for reading the example and completing the exercises.
 export const info: Record<string, [string, number, string]> = {
+  strings: ["Beginner", 8, "Join a first name and a last name on a school badge."],
+  arrays: ["Beginner", 10, "Read the last temperature kept by a weather station."],
+  enums: ["Intermediate", 12, "Show the current stage of a drink order."],
+  records: ["Intermediate", 12, "Read a row and seat number from a concert ticket."],
+  generics: ["Intermediate", 15, "Use one box design for notes and locker numbers."],
+  lambdas: ["Intermediate", 15, "Apply a gift wrapping fee to a price."],
+  streams: ["Intermediate", 15, "Count runners who finished in under a minute."],
   "constructors": ["Intermediate", 15, "Give each new train ticket a seat number."],
   "encapsulation": ["Intermediate", 15, "Keep a vending machine from selling more cans than it has."],
   "static": ["Intermediate", 15, "Count how many tickets a desk has issued."],

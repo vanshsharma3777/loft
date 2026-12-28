@@ -7,6 +7,21 @@ export const listsDictionaries: Topic = {
     "rust": "Vec stores ordered items and HashMap.get returns an optional value.",
     "go": "A slice stores ordered values. A map looks up a value by key."
   },
+  guides: {
+    java: {
+      category: "Data structures",
+      tags: "Lists,Arrays,Dictionaries,Maps,Collections,KeyValue",
+      description: "A teacher wants a roll call in order and a quick way to correct a mark. How can one program do both?",
+      overview: "A list keeps items in order. A map stores a value under a key, like a score under a name. The key tells Java which value to find.",
+      rule: "Use a position to read a list and a key to read a map. Positions start at zero.",
+      use: "Keep the roll call in a list. Use a map when the name is known but the score is missing.",
+      avoid: "Names are poor keys if two students share one name. Give each student a different number instead.",
+      why: "A list can change length when people join or leave. A map lets you update one score without searching through every position.",
+      how: "Read the first name, correct the second and remove the third. Then make a separate map of scores. Replace the score for Vansh and print the remaining pairs.",
+      mistakes: "A second put with the same key replaces its value. A HashMap can show its pairs in any order. Changing a list does not update a separate map.",
+      uses: "A library can keep a list of new arrivals and a map from book codes to shelf locations.",
+    },
+  },
   guide: {
     category: "Data structures",
     tags: "Lists,Arrays,Dictionaries,Maps,Collections,KeyValue",
@@ -149,147 +164,147 @@ export const listsDictionaries: Topic = {
     java: [
       [
         "import java.util.ArrayList;",
-        "Import ArrayList, a resizable array implementation of the List interface."
+        "An import lets us use a Java tool by its short name. ArrayList keeps items in order and can grow."
       ],
       [
         "import java.util.HashMap;",
-        "Import HashMap, which stores key-value pairs."
+        "HashMap stores pairs of keys and values. Here a name is the key used to find a score."
       ],
       [
         "import java.util.List;",
-        "Import the List interface, which defines common operations for ordered collections."
+        "List describes the actions an ordered group of items supports. We will use it to add names and look them up."
       ],
       [
         "import java.util.Map;",
-        "Import the Map interface, which defines key-value collection behavior."
+        "Map describes how to store values under keys. We will use names to find scores."
       ],
       [
         "public class Main {",
-        "Declare the Main class. Java code is organized inside classes."
+        "A class groups code under one name. Main holds the steps that start this program."
       ],
       [
         "    public static void main(String[] args) {",
-        "Define the main method, which is the entry point of the Java program."
+        "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."
       ],
       [
         "        // Create a list",
-        "Create an ordered collection of student names."
+        "The two slashes start a note for the reader. Java skips this note about making a list."
       ],
       [
         "        List<String> students = new ArrayList<>();",
-        "Declare a List of String values and create it using ArrayList. The List interface allows different list implementations to be used."
+        "List<String> means a list of text values. The word new makes an empty ArrayList called students."
       ],
       [
         "        students.add(\"Vansh\");",
-        "Add Vansh to the end of the list."
+        "Add Vansh at the end of the list. Since the list was empty, Vansh is first."
       ],
       [
         "        students.add(\"Aman\");",
-        "Add Aman to the list."
+        "Add Aman after Vansh. The list now has two names."
       ],
       [
         "        students.add(\"Rahul\");",
-        "Add Rahul to the list."
+        "Add Rahul at the end. Rahul is now the third student."
       ],
       [
         "        // Access list elements",
-        "List elements can be accessed using their indexes."
+        "This note introduces a lookup by position. The first position has number zero."
       ],
       [
         "        System.out.println(students.get(0));",
-        "Retrieve the element at index 0 using get(). This returns Vansh."
+        "Get reads a name by its position. Print the first name without removing it."
       ],
       [
         "        // Update and remove elements",
-        "ArrayList provides methods for modifying and removing elements."
+        "This note introduces two ways to change the list. One replaces a name and one removes a name."
       ],
       [
         "        students.set(1, \"Aman Sharma\");",
-        "Replace the element at index 1 with Aman Sharma."
+        "Set replaces the name at position one. This changes the second student to Aman Sharma."
       ],
       [
         "        students.remove(\"Rahul\");",
-        "Remove the first occurrence of Rahul from the list."
+        "Remove looks for the name Rahul and takes it out. The first two names stay in order."
       ],
       [
         "        // Iterate over a list",
-        "The enhanced for loop can process every element."
+        "This note introduces a loop. A loop repeats the same steps for each name."
       ],
       [
         "        for (String student : students) {",
-        "Iterate through the list. student refers to the current String element."
+        "Read one name at a time from students. The name student holds the current text for this turn."
       ],
       [
         "            System.out.println(student);",
-        "Display the current student."
+        "Print the current student. The next turn prints the next name."
       ],
       [
         "        }",
-        "Close the enhanced for loop."
+        "This ends one turn. The loop finishes after both names have appeared."
       ],
       [
         "        // Create a dictionary-like collection",
-        "Java uses Map implementations such as HashMap to store key-value pairs."
+        "This note begins the score lookup. A map lets us look up each score by name."
       ],
       [
         "        Map<String, Integer> marks = new HashMap<>();",
-        "Create a HashMap where String values are keys and Integer values are marks."
+        "The map uses text keys and whole number values. Integer is the form of a whole number that Java uses in a map."
       ],
       [
         "        marks.put(\"Vansh\", 90);",
-        "Insert a key-value pair associating Vansh with 90 marks."
+        "Put stores a score under a name. A lookup for Vansh now gives 90."
       ],
       [
         "        marks.put(\"Aman\", 85);",
-        "Insert another entry associating Aman with 85 marks."
+        "Add a score of 85 for Aman. This map is separate from the earlier list of names."
       ],
       [
         "        marks.put(\"Rahul\", 88);",
-        "Insert Rahul's marks."
+        "Add a score of 88 for Rahul. The map now holds three entries, or pairs of names and scores."
       ],
       [
         "        // Access and update values",
-        "Use get() to retrieve a value and put() to insert or update an entry."
+        "This note introduces reading and changing scores. The next two lines use the same key."
       ],
       [
         "        System.out.println(marks.get(\"Vansh\"));",
-        "Retrieve the value associated with the Vansh key."
+        "Get reads the score under the name Vansh. This prints the old score before the correction."
       ],
       [
         "        marks.put(\"Vansh\", 96);",
-        "Update Vansh's marks. If the key already exists, put() replaces its previous value."
+        "Put finds the existing name Vansh. It replaces the old score with 96."
       ],
       [
         "        // Remove an entry",
-        "The remove() method deletes a key-value pair using its key."
+        "This note introduces removing a pair. A key selects the pair to remove."
       ],
       [
         "        marks.remove(\"Aman\");",
-        "Remove the Aman entry from the map."
+        "Remove the score stored under Aman. The two other scores stay in the map."
       ],
       [
         "        // Iterate over a map",
-        "The entrySet() method provides key-value entries for iteration."
+        "This note introduces a second loop. This time the loop visits pairs of names and scores."
       ],
       [
         "        for (Map.Entry<String, Integer> entry : marks.entrySet()) {",
-        "Iterate through all map entries. Each entry provides access to its key and value."
+        "The method entrySet gives us all the pairs. Each turn stores one pair in entry. A HashMap does not promise which name comes first."
       ],
       [
         "            System.out.println(entry.getKey() + \" \" + entry.getValue());",
-        "Retrieve and display the key using getKey() and its associated value using getValue()."
+        "Read the name with getKey and the score with getValue. Print them on one line with a space between them."
       ],
       [
         "        }",
-        "Close the map iteration loop."
+        "This closes one turn of the loop. Java stops after visiting each remaining pair."
       ],
       [
         "    }",
-        "Close the main method."
+        "This closes main. All the starting steps have run."
       ],
       [
         "}",
-        "Close the Main class."
+        "This closes the Main class. The program needs no more steps."
       ]
     ],
     rust: [

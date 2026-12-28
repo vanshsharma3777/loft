@@ -1,6 +1,21 @@
 import type { Topic } from "../../content";
 
 export const recursion: Topic = {
+  guides: {
+    java: {
+      category: "Problem solving",
+      tags: "Functions,Base case,Recursive case,Call stack",
+      description: "Four different books go on a shelf. How many ways can you arrange them?",
+      overview: "There are four choices for the first place. For each choice, the three books left form a smaller version of the same problem. Recursion means a method calls itself on that smaller problem.",
+      rule: "Give the method a stopping rule, called a base case. Each call must move closer to that rule.",
+      use: "Use recursion when the same question appears inside itself, such as counting arrangements of the remaining books.",
+      avoid: "For a simple running total, a loop often takes less work to follow.",
+      why: "The number of arrangements is a factorial. For four books, multiply four by three by two by one. The fact method does that for you.",
+      how: "Start with four books. Each call asks for the answer with one fewer book. One book has one arrangement. Multiply the answers as the calls finish.",
+      mistakes: "Calling fact with the same number leaves the question unchanged. Without a stopping rule the program eventually runs out of space for calls.",
+      uses: "A file search can repeat the same steps for every folder it finds.",
+    },
+  },
   guide: {
     category: "Problem solving",
     tags: "Functions,Base case,Recursive case,Call stack",
@@ -129,31 +144,31 @@ export const recursion: Topic = {
     java: [
       [
         "public class Main {",
-        "Define a public class named Main. Java organizes executable code inside classes. This class contains the factorial method and the main method that starts the program. The opening curly brace begins the class body."
+        "A class groups code under one name. Main holds the steps that start this program."
       ],
       [
         "  static int fact(int n) {",
-        "Define a method named fact that accepts an integer parameter called n and returns an integer. The static keyword allows the method to be called directly from the class without creating a Main object. The first int specifies the return type, while the int before n specifies the parameter type. When we call fact(4), n receives the value 4."
+        "The method fact takes a whole number n. It sends back the product of the whole numbers from one to n."
       ],
       [
         "    if (n <= 1) return 1;",
-        "This is the base case, which defines when recursion should stop. The condition checks whether n is less than or equal to 1. If it is, the method immediately returns 1 and does not make another recursive call. In our example, this happens when n reaches 1."
+        "The sign <= means at most. If n is one or less, send back one and stop making calls."
       ],
       [
         "    return n * fact(n - 1);",
-        "This is the recursive case. The method calls itself with n-1, which makes the problem smaller. It waits for the smaller call to return and multiplies that result by the current value of n. The calls continue from 4 to 3, then 2, and finally 1. As the calls return, the results become 2, 6, and 24."
+        "Ask fact for the answer with one less than n. Multiply that answer by n and send it back."
       ],
       [
         "  }",
-        "Close the fact method. The method now contains both the stopping condition and the recursive calculation."
+        "This ends fact. Each waiting call can finish once it gets the smaller answer."
       ],
       [
         "  public static void main(String[] a) { System.out.println(fact(4)); }",
-        "Define the main method, which is the entry point of the Java program. The public keyword makes it accessible to the Java runtime, static allows it to run without creating a Main object, and void means it does not return a value. Inside the method, fact(4) starts the recursive calculation, and System.out.println() displays the returned result. The output is 24."
+        "Java starts in main and asks for fact with four. The print command waits until the answer comes back and shows it."
       ],
       [
         "}",
-        "Close the Main class. The Java program's class definition is now complete."
+        "This closes the Main class. The program needs no more steps."
       ]
     ]
   },

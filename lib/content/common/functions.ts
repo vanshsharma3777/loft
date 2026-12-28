@@ -7,6 +7,21 @@ export const functions: Topic = {
     "rust": "Rust can return the last expression without a semicolon.",
     "java": "Java can give methods the same name if their parameter types differ."
   },
+  guides: {
+    java: {
+      category: "Fundamentals",
+      tags: "Functions,Parameters,Arguments,Return,Scope,Reusability",
+      description: "A shop needs to add prices, multiply quantities and work out change. How can each calculation have a name you can use again?",
+      overview: "A function is a named set of steps. Java calls a function inside a class a method. A call runs it. The values you give it are inputs, and return sends the answer back.",
+      rule: "Match the inputs to the method you call. Use the returned value in a calculation or print it.",
+      use: "Give a calculation a name when you need it more than once.",
+      avoid: "Keep unrelated jobs separate. A method called add should not also print a receipt.",
+      why: "One named calculation can serve many orders. Changing the inputs changes the answer without changing the steps.",
+      how: "Start at main and follow the first add call. The two numbers become a and b. The sum goes back to the print line. Try the other calls one at a time.",
+      mistakes: "Returning an answer does not show it on screen. Use the print command to see it. The order matters when subtracting.",
+      uses: "A checkout can use one method to add prices and another to work out change.",
+    },
+  },
   guide: {
     category: "Fundamentals",
     tags: "Functions,Parameters,Arguments,Return,Scope,Reusability",
@@ -388,119 +403,119 @@ export const functions: Topic = {
     java: [
       [
         "public class Main {",
-        "Define a public class named Main. Java organizes methods inside classes. This class contains our static methods, instance methods, and the main method."
+        "A class groups code under one name. Main holds the steps that start this program."
       ],
       [
         "    static int add(int a, int b) {",
-        "Define a static method named add. The static keyword means the method belongs to the class rather than an individual object. The method accepts two integer parameters and returns an integer."
+        "Define a method, a named set of steps, called add. It accepts two whole numbers called a and b. Static lets us use it without making an object."
       ],
       [
         "        return a + b;",
-        "Calculate the sum of a and b and return the result to the caller."
+        "Add the two inputs. Return sends the result to the line that asked for it."
       ],
       [
         "    }",
-        "Close the add method."
+        "This closes the first add method. It handles whole numbers."
       ],
       [
         "    static double add(double a, double b) {",
-        "Define another method with the same name but different parameter types. This is method overloading. Java allows multiple methods with the same name when their parameter lists differ."
+        "Double means a number that can include a decimal point. This version of add takes two such numbers."
       ],
       [
         "        return a + b;",
-        "Calculate and return the sum of the two double values."
+        "Add the decimal values. Return sends their sum back."
       ],
       [
         "    }",
-        "Close the overloaded add method."
+        "This closes the second add method. Java chooses between the two versions by looking at the inputs."
       ],
       [
         "    static int multiply(int a, int b) {",
-        "Define a static method named multiply that accepts two integers and returns an integer."
+        "Define a method called multiply. It takes two whole numbers and gives back a whole number."
       ],
       [
         "        return a * b;",
-        "Multiply the two values and return the result."
+        "The star means multiply. Send the product back to the caller, the code that asked for it."
       ],
       [
         "    }",
-        "Close the multiply method."
+        "This ends multiply. Calling it again can use a different pair of numbers."
       ],
       [
         "    static int sum(int... numbers) {",
-        "Define a method using Java's varargs feature. The int... syntax allows the method to accept any number of integer arguments. Inside the method, numbers behaves like an array."
+        "Three dots after int mean the method can take several whole numbers. Inside sum, Java groups them into an array called numbers."
       ],
       [
         "        int total = 0;",
-        "Create an integer variable named total and initialize it to zero."
+        "Start a running total at zero. Each call to sum gets a fresh total."
       ],
       [
         "        for (int number : numbers) {",
-        "Use an enhanced for loop to iterate over every integer supplied to the method."
+        "The colon means take one number at a time from numbers. Call that value number for this turn."
       ],
       [
         "            total += number;",
-        "Add the current number to the running total."
+        "Add number to the total. Keep the new sum for the next turn."
       ],
       [
         "        }",
-        "Close the enhanced for loop."
+        "This closes the loop. After the last number, Java goes on to return."
       ],
       [
         "        return total;",
-        "Return the calculated total."
+        "Send the finished total back. If there were no numbers, the total is still zero."
       ],
       [
         "    }",
-        "Close the sum method."
+        "This closes sum. Its temporary names are no longer needed."
       ],
       [
         "    int subtract(int a, int b) {",
-        "Define an instance method named subtract. Unlike static methods, this method belongs to an object of Main and requires an instance to be called."
+        "This method subtracts two whole numbers. It has no static word, so it needs an object, a copy made from the class."
       ],
       [
         "        return a - b;",
-        "Subtract b from a and return the result."
+        "Take b away from a. Return gives the difference back."
       ],
       [
         "    }",
-        "Close the subtract method."
+        "This closes subtract. It can run on an object made from Main."
       ],
       [
         "    public static void main(String[] args) {",
-        "Define the main method, which is the entry point of the Java program. It is static, so the Java runtime can execute it without creating a Main object."
+        "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."
       ],
       [
         "        System.out.println(\"Sum: \" + add(10, 20));",
-        "Call the integer version of add with two integer arguments and display the returned result."
+        "Call add with 10 and 20. Join the returned number to the text Sum and print the line."
       ],
       [
         "        System.out.println(\"Decimal Sum: \" + add(2.5, 3.5));",
-        "Call the overloaded double version of add. Java selects the appropriate method based on the argument types."
+        "The decimal points select the other version of add. Print the result with its label."
       ],
       [
         "        System.out.println(\"Product: \" + multiply(4, 5));",
-        "Call the multiply method and display its returned value."
+        "Pass four and five to multiply. Print the product it sends back."
       ],
       [
         "        System.out.println(\"Total: \" + sum(10, 20, 30));",
-        "Call the varargs method with three integer arguments. The method returns 60."
+        "Pass three numbers to sum. The loop adds all three before the result is printed."
       ],
       [
         "        Main obj = new Main();",
-        "Create an object of the Main class using the new keyword. We need this object to call the instance method."
+        "The word new makes an object from Main. Keep it under the name obj for the next line."
       ],
       [
         "        System.out.println(\"Difference: \" + obj.subtract(20, 5));",
-        "Call the subtract instance method using the obj reference. The method returns 15."
+        "The dot asks obj to run subtract. Print the result of taking five away from twenty."
       ],
       [
         "    }",
-        "Close the main method."
+        "This closes main. All the starting steps have run."
       ],
       [
         "}",
-        "Close the Main class. The Java program is now complete."
+        "This closes the Main class. The program needs no more steps."
       ]
     ]
   },

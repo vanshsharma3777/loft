@@ -1,3 +1,10 @@
+import { strings } from "./content/common/strings";
+import { arrays } from "./content/java/arrays";
+import { enums } from "./content/common/enums";
+import { records } from "./content/java/records";
+import { generics } from "./content/common/generics";
+import { lambdas } from "./content/java/lambdas";
+import { streams } from "./content/java/streams";
 import { functions } from "./content/common/functions";
 import { listsDictionaries } from "./content/common/lists-and-dictionaries";
 import { switchCase } from "./content/common/switch";
@@ -45,6 +52,7 @@ export const lessonSources: Topic[] = [variables, loops, recursion, concurrency,
   functions, listsDictionaries, match, switchCase, structsInterfaces, structsTraits,
   constructors, encapsulation, staticMembers, methodOverloading, inheritance,
   methodOverriding, polymorphism, abstraction, interfaces, exceptions, threads,
+  strings, arrays, enums, records, generics, lambdas, streams,
 ];
 
 // Preserve the topic order and combined code used by comparison and old shares.

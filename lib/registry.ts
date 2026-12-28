@@ -1,3 +1,10 @@
+import commonStrings from "./challenges/common/strings";
+import javaArrays from "./challenges/java/arrays";
+import commonEnums from "./challenges/common/enums";
+import javaRecords from "./challenges/java/records";
+import commonGenerics from "./challenges/common/generics";
+import javaLambdas from "./challenges/java/lambdas";
+import javaStreams from "./challenges/java/streams";
 import pythonConstructors from "./challenges/python/constructors";
 import pythonInheritance from "./challenges/python/inheritance";
 import pythonMethodOverriding from "./challenges/python/method-overriding";
@@ -70,6 +77,13 @@ function registerCommon(id: string, build: (lang: Lang) => Challenge | undefined
   }
 }
 
+registerCommon("strings", commonStrings);
+register("java", "arrays", javaArrays);
+registerCommon("enums", commonEnums);
+register("java", "records", javaRecords);
+registerCommon("generics", commonGenerics);
+register("java", "lambdas", javaLambdas);
+register("java", "streams", javaStreams);
 registerCommon("functions", commonFunctions);
 registerCommon("lists-and-dictionaries", commonListsAndDictionaries);
 registerCommon("switch", commonSwitch);

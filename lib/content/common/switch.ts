@@ -5,6 +5,21 @@ export const switchCase: Topic = {
     "go": "Go stops after the matching case unless you explicitly use fallthrough.",
     "java": "In this Java switch, break stops execution before the next case."
   },
+  guides: {
+    java: {
+      category: "Control flow",
+      tags: "Switch,Case,Default,Break,Fallthrough",
+      description: "A school uses the numbers 1, 2 and 3 for three club days. How can a screen show the day name and catch a wrong number?",
+      overview: "A switch chooses what to do with one value. Each case is a choice with a label. The default is a backup when none of the labels match.",
+      rule: "In this version of switch, use break to leave after a choice. Otherwise Java can run the steps below it too.",
+      use: "Use a switch to look up a small set of known codes.",
+      avoid: "For a range such as every price above 50, an if test is easier to read.",
+      why: "Putting all the day numbers together makes it easy to spot a missing day.",
+      how: "Read day once. Find its matching case, print the name and leave the switch. Try a number outside the list to see the backup.",
+      mistakes: "Without break after Monday, Tuesday may print too. Make sure an unknown day gets a helpful message.",
+      uses: "A vending machine can use a button number to choose a drink.",
+    },
+  },
   guide: {
     category: "Control flow",
     tags: "Switch,Case,Default,Break,Fallthrough",
@@ -94,75 +109,75 @@ export const switchCase: Topic = {
     java: [
       [
         "public class Main {",
-        "Define a public class named Main. Java organizes executable code inside classes. This class contains the main method and the switch statement."
+        "A class groups code under one name. Main holds the steps that start this program."
       ],
       [
         "    public static void main(String[] args) {",
-        "Define the main method, which is the entry point of a Java application. The public keyword makes it accessible to the Java runtime, static allows it to execute without creating an object, and void indicates that it does not return a value."
+        "Java starts in main, a named set of steps. Public and static let Java run it directly, and void means it sends no value back. String[] args holds any words supplied at startup."
       ],
       [
         "        int day = 3;",
-        "Declare an integer variable named day and assign it the value 3. This variable will be evaluated by the switch statement."
+        "The number in day tells us which day to show. Here we start with day three."
       ],
       [
         "        switch (day) {",
-        "Start a switch statement that evaluates the value of day. Java compares this value against the available case labels."
+        "Switch checks one value against several choices. The value to check is day."
       ],
       [
         "            case 1:",
-        "Define a case that matches the integer value 1. If day contains 1, the instructions following this label execute."
+        "Case 1 marks the choice for day 1. The current day is different, so Java keeps looking."
       ],
       [
         "                System.out.println(\"Monday\");",
-        "Display Monday when case 1 matches. System.out.println() prints the text and moves the cursor to a new line."
+        "Print Monday for this choice. Java skips it for day three."
       ],
       [
         "                break;",
-        "Exit the switch statement after executing case 1. Without break, traditional Java switch statements can continue executing subsequent case instructions."
+        "Break ends the switch. It stops Java from running the next choice too."
       ],
       [
         "            case 2:",
-        "Define another case that matches the integer value 2."
+        "Case 2 marks the choice for day 2. The current day is different, so Java keeps looking."
       ],
       [
         "                System.out.println(\"Tuesday\");",
-        "Display Tuesday when day contains 2."
+        "Print Tuesday for this choice. Java skips it for day three."
       ],
       [
         "                break;",
-        "Exit the switch statement after executing case 2 and prevent unintended fallthrough."
+        "Break ends the switch. It stops Java from running the next choice too."
       ],
       [
         "            case 3:",
-        "Define a case that matches the integer value 3. This is the matching case for our current variable."
+        "Case 3 marks the choice for day 3. The current day matches, so Java starts here."
       ],
       [
         "                System.out.println(\"Wednesday\");",
-        "Display Wednesday when day contains 3. This instruction executes in our example."
+        "Print Wednesday for this choice. This is the line we reach for day three."
       ],
       [
         "                break;",
-        "Exit the switch statement after displaying Wednesday. This prevents execution from continuing into the default case."
+        "Break ends the switch. It stops Java from running the next choice too."
       ],
       [
         "            default:",
-        "Define the default case. It executes when the value of day does not match any of the available cases."
+        "Default is the backup choice. It runs when none of the day numbers match."
       ],
       [
         "                System.out.println(\"Invalid day\");",
-        "Display Invalid day when no other case matches."
+        "Show a message for an unknown day. Try day four to reach this line."
       ],
       [
         "        }",
-        "Close the switch statement. Its case definitions and default behavior are now complete."
+        "This brace ends the switch. The program continues after the selected choice."
       ],
       [
         "    }",
-        "Close the main method."
+        "This closes main. All the starting steps have run."
       ],
       [
         "}",
-        "Close the Main class. The Java program is now complete."
+        "This closes the Main class. The program needs no more steps."
       ]
     ]
   },
