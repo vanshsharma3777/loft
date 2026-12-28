@@ -20,6 +20,8 @@ import MarkButton from "./mark";
 import Link from "next/link";
 import Challenge from "./challenge";
 import Code from "./code";
+import Comparison from "./components/Comparison";
+import { hasComparison } from "@/lib/content/common/comparisons";
 import LanguagePicker from "./compare/LanguagePicker";
 
 type Neighbors = ReturnType<typeof lessonLinks>;
@@ -120,10 +122,12 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
   const level = info[id]?.[0];
   const [line, choose] = useState(0);
   const visual = visualizerFor(id, lang);
+  const compare = hasComparison(id) && available.length > 1;
   const sections = [
     ["overview", "Overview"], ["why", "Why it exists"], ["how", "How it works"],
     ["predict", "Predict"], ...(visual ? [["visualize", "Visualizer"]] : []),
-    ["understand", "Code line by line"], ["practice", "Practice"],
+    ["understand", "Code line by line"], ...(compare ? [["compare", "Compare"]] : []),
+    ["practice", "Practice"],
     ["fix", "Fix it"], ["mistakes", "Common mistakes"], ["uses", "Where it is used"],
   ];
   const [active, setActive] = useState("overview");
@@ -195,8 +199,8 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
         {listing}
         {note}
       </div>
-      {lang !== "python" && lesson.bridge && <><h3>Coming from Python?</h3><p>{lesson.bridge}</p></>}
     </>,
+    compare: compare && <Comparison key={id + lang} topic={id} available={available} lang={lang} code={code} />,
     practice: <Editor topic={id} language={lang} initial={full}/>,
     fix: <Challenge topic={id} language={lang}/>,
     mistakes: <p>{guide.mistakes}</p>,
@@ -213,7 +217,7 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
       </p>}
       <p>{guide.description}</p>
       <div className="tags">{guide.tags.split(",").map(tag=><span key={tag}>{tag}</span>)}</div>
-      <LanguagePicker topic={id} lang={lang} available={available} />
+      {!compare && available.length > 1 && <LanguagePicker topic={id} lang={lang} available={available} />}
     </div>
     <div className="reader">
       <div className="contents" role="navigation" aria-label="Lesson sections">

@@ -8,12 +8,12 @@ import { preferredLanguage } from "@/lib/preference";
 import { lessonFor } from "@/lib/registry";
 import { available, collectionNames } from "@/lib/tracks";
 
-import ComparisonStudy from "@/app/_ui/compare/ComparisonStudy";
-import { recursionStudy } from "@/lib/comparisons/recursion";
+import Comparison from "@/app/_ui/components/Comparison";
+import { comparisonTopics, hasComparison } from "@/lib/content/common/comparisons";
 
 type Props = PageProps<"/compare/[topic]">;
 
-async function Comparison({ params, searchParams }: Props) {
+async function ComparePage({ params, searchParams }: Props) {
   const { topic } = await params;
   const query = await searchParams;
   const supported = LANGS.filter(l => available(l, topic) && lessonFor(l, topic)?.code[l]?.length);
@@ -22,6 +22,14 @@ async function Comparison({ params, searchParams }: Props) {
   const requested = LANGS.find(l => l === query.lang);
   const preferred = requested ?? await preferredLanguage();
   const lang = !requested && !supported.includes(preferred) ? supported[0] : preferred;
+  if (hasComparison(topic) && supported.length >= 2) {
+    const topics = comparisonTopics.flatMap(id => {
+      const valid = LANGS.filter(l => available(l, id) && lessonFor(l, id)?.code[l]?.length);
+      return valid.length < 2 ? [] : [{ id, title: lessonFor(valid[0], id)!.title }];
+    });
+    const code = Object.fromEntries(supported.map(l => [l, lessonFor(l, topic)!.code[l]]));
+    return <Comparison key={topic} topic={topic} available={supported} code={code} lang={lang} topics={topics} />;
+  }
   const other = supported.find(l => l === query.with && l !== lang);
   const back = "/learn/" + topic + "?lang=" + lang;
   if (!supported.includes(lang)) redirect(back);
@@ -32,12 +40,6 @@ async function Comparison({ params, searchParams }: Props) {
   if (query.lang !== lang) redirect("/compare/" + topic + "?lang=" + lang + "&with=" + other);
 
   const selected = lessonFor(lang, topic)!;
-  if (topic === "recursion") return (
-    <div style={{ maxWidth: 1080, marginInline: "auto" }}>
-      <Link className="primary" href={back}>← Back to topic</Link>
-      <ComparisonStudy key={lang + other} study={recursionStudy(lang, other)} title={selected.title} />
-    </div>
-  );
   return (
     <>
       <Link className="primary" href={back}>← Back to topic</Link>
@@ -62,6 +64,6 @@ async function Comparison({ params, searchParams }: Props) {
 
 export default function Page(props: Props) {
   return <Suspense fallback={<Loader size="page" label="Loading comparison…" />}>
-    <Comparison {...props} />
+    <ComparePage {...props} />
   </Suspense>;
 }

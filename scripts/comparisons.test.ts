@@ -27,3 +27,39 @@ for (const left of LANGS) {
     });
   }
 }
+
+import { comparisonTopics, matchingLine, steps } from "../lib/content/common/comparisons";
+import { notes, outputs, outputNote, transferTip } from "../lib/comparisons/guide";
+import { available } from "../lib/tracks";
+
+for (const topic of comparisonTopics) {
+  const supported = LANGS.filter(lang => available(lang, topic));
+  for (const known of supported) {
+    for (const target of supported) {
+      if (target === known) continue;
+      test(topic + ": mapped steps from " + known + " to " + target, () => {
+        for (const lang of [known, target]) {
+          const lines = lessonFor(lang, topic)!.code[lang]!;
+          assert.ok(outputs[topic][lang]);
+          assert.ok(notes[lang][topic]);
+          for (const step of steps[topic]) {
+            const index = matchingLine(step, lang, lines);
+            const anchor = step.match[lang];
+            assert.equal(lines[index][0].trim(), typeof anchor === "string" ? anchor : anchor.line);
+            assert.ok(step.meaning && step.notes[lang]);
+            assert.equal(matchingLine(step, lang, [["", ""], ...lines]), index + 1);
+          }
+        }
+        assert.ok(outputNote(topic, [known, target]));
+        assert.ok(transferTip(topic, known, target));
+      });
+    }
+  }
+}
+
+test("Java add highlights the integer return, never the decimal overload", () => {
+  const lines = lessonFor("java", "functions")!.code.java!;
+  const index = matchingLine(steps.functions[1], "java", lines);
+  assert.match(lines[index - 1][0], /int add\(int/);
+  assert.throws(() => matchingLine(steps.functions[1], "java", lines.slice(index + 1)));
+});

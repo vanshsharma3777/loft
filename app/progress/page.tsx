@@ -112,7 +112,7 @@ async function Dashboard({ searchParams }: Props) {
       </div>
     </section>
 
-    <section className={styles.glass}>
+    {/*<section className={styles.glass}>
       <h2 className="review">{streak.count} day streak</h2>
       <p>Best: {best} days. Last 12 weeks:</p>
       <div className={styles.scroll}>
@@ -120,14 +120,14 @@ async function Dashboard({ searchParams }: Props) {
           {calendar.map(day => <span key={day} role="img" aria-label={day + (active.has(day) ? ": active" : ": no activity")} title={day} data-on={active.has(day)} data-today={day === today} />)}
         </div>
       </div>
-    </section>
-
+    </section>*/}
+{/*
     <section className={styles.glass}>
       <h2>Due for review</h2>
       {status.dueForReview.length
         ? status.dueForReview.map(id => <p key={id}><Link href={link("/learn/" + id)}>{title(id)}</Link></p>)
         : <p>No reviews due.</p>}
-    </section>
+    </section>*/}
 
     <TopicPath lang={lang} topics={topics} done={status.done} />
   </div>;
