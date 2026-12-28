@@ -4,6 +4,7 @@ import { generators, decorators } from "./python";
 import { staticMembers, polymorphism, threads } from "./java";
 import { cases, functions } from "./calls-and-cases";
 import type { Lang, Lines } from "../api";
+import { rustFlows } from "./rust";
 import Tabs from "../components/tabs";
 
 export type Frame = { output?: string; at: RegExp; occurrence?: number; text: string; scene: ReactNode };
@@ -129,7 +130,7 @@ type PlaybackProps = {
 };
 
 export default function FlowPlayer({ topic, lines, language, Playback }: { language: Lang; topic: string; lines: Lines; Playback: ComponentType<PlaybackProps> }) {
-  const flow = flows[topic];
+  const flow = (language === "rust" && rustFlows[topic]) || flows[topic];
   const [n, setN] = useState(flow.input?.initial ?? 0);
   const [speed, setSpeed] = useState(1);
   const frames = flow.frames(n, language);

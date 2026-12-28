@@ -132,7 +132,11 @@ const supported: Record<string, Lang[]> = {
   switch: ["go", "java"], match: ["python", "rust"], oop: ["java", "python"],
   concurrency: ["python", "go"], borrowing: ["rust"],
 };
+// Rust topics with their own scenes in app/_ui/visuals/rust.tsx.
+const rust = new Set(["strings", "ownership", "slices", "lists-and-dictionaries", "structs", "enums", "option-and-result",
+  "traits", "generics", "lifetimes", "closures", "iterators", "modules", "smart-pointers", "threads"]);
 export function visualizerFor(topic: string, language?: Lang) {
+  if (language === "rust" && rust.has(topic)) return "flow";
   if (language && Object.hasOwn(supported, topic) && !supported[topic].includes(language)) return null;
   return Object.hasOwn(visualizers, topic) ? visualizers[topic as keyof typeof visualizers] : null;
 }
