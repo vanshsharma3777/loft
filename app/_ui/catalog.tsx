@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import { api, names, type Lang } from "./api";
 import { Load, Jump, useLang } from "./common";
 import { authClient } from "./account";
+import { topicGroups } from "./topic-groups";
 import MarkButton from "./mark";
 
 type Topics = Awaited<ReturnType<typeof api.track>>;
@@ -41,30 +42,35 @@ export default function Catalog({ compact = false, tracks }: {
           </div>
         )}
         {!shown.length && <p role="status">No topics match. Try another search.</p>}
-        <div className="topics">
-          {shown.map(t => {
-            const meta = info[t.id];
-            return (
-              <div key={t.id} className="topicCard">
-                {t.available ? (
-                  <>
-                    <Jump className="topic" to={"/learn/" + t.id}>
-                      <div className="meter"><b>{meta?.[0]}</b></div>
-                      <h3>{t.title}</h3>
-                      <p>{lang === "python" && t.id === "polymorphism"
-                        ? "Let one checkout function calculate delivery fees for different orders."
-                        : meta?.[2]}</p>
-                      <div className="meter">Open lesson <b>→</b></div>
-                    </Jump>
-                    {loaded && <MarkButton topic={t.id} lang={lang} initial={done.includes(t.id)} />}
-                  </>
-                ) : (
-                  <div className="topic soon"><h3>{t.title}</h3><p>Coming soon</p></div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        {topicGroups(shown).map(([group, items]) => (
+          <section className="topicGroup" key={group}>
+            <h2>{group}</h2>
+            <div className="topics">
+              {items.map(t => {
+                const meta = info[t.id];
+                return (
+                  <div key={t.id} className="topicCard">
+                    {t.available ? (
+                      <>
+                        <Jump className="topic" to={"/learn/" + t.id}>
+                          <div className="meter"><b>{meta?.[0]}</b></div>
+                          <h3>{t.title}</h3>
+                          <p>{lang === "python" && t.id === "polymorphism"
+                            ? "Let one checkout function calculate delivery fees for different orders."
+                            : meta?.[2]}</p>
+                          <div className="meter">Open lesson <b>→</b></div>
+                        </Jump>
+                        {loaded && <MarkButton topic={t.id} lang={lang} initial={done.includes(t.id)} />}
+                      </>
+                    ) : (
+                      <div className="topic soon"><h3>{t.title}</h3><small>Planned</small></div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </>
     );
   }

@@ -1453,3 +1453,24 @@ html:has(.largeCode[open]) { overflow: hidden; }
 
 .billInput { display: block; margin: 16px 0; }
 .billInput textarea { display: block; width: 100%; height: 8em; min-height: 0; padding: 10px 14px; font: 16px/1.5 var(--mono); }
+
+.topicGroup { margin-block: 32px; }
+.topicGroup > :is(h2,h3) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.topicGroup > :is(h2,h3)::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--edge);
+}
+.topicGroup .soon small { color: var(--muted); margin-top: 8px; }
+.priorTopic a { text-decoration: underline; text-underline-offset: 3px; }
+.lessonEnd { flex-wrap: wrap; gap: 18px; }
+.lessonEnd .primary { white-space: normal; text-align: center; }
+@media (max-width: 620px) {
+  .lessonEnd .primary { width: 100%; }
+}

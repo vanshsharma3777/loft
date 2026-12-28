@@ -1,3 +1,4 @@
+import type { TrackTopic } from "@/lib/tracks";
 import type { Lang, Topic } from "@/lib/content";
 export type { Lang };
 export const names = { python: "Python", go: "Go", rust: "Rust", java: "Java" };
@@ -60,7 +61,7 @@ export const api = {
   topics: () =>
     request<{ id: string; title: string; languages: Lang[] }[]>("lessons"),
   track: (language: Lang) =>
-    request<{ id: string; title: string; available: boolean }[]>("lessons?lang=" + language),
+    request<TrackTopic[]>("lessons?lang=" + language),
   lesson: (id: string, lang?: Lang) => request<Lesson>("lessons/" + encodeURIComponent(id) + (lang ? "?lang=" + lang : "")),
   progress: (language: Lang) => request<Progress>("progress?lang=" + language),
   predict: (topic: string, language: Lang, answer: string) =>

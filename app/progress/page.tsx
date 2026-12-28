@@ -10,6 +10,7 @@ import { localDay, streakFor } from "@/lib/activity";
 import { preferredLanguage } from "@/lib/preference";
 import { LANGS, type Lang } from "@/lib/content";
 import { SignIn } from "../_ui/account";
+import { topicGroups } from "../_ui/topic-groups";
 import MarkButton from "../_ui/mark";
 import styles from "./progress.module.css";
 
@@ -21,14 +22,19 @@ export default function Page(props: Props) {
 
 async function Dashboard({ searchParams }: Props) {
   const user = await currentUser();
-  if (!user) return <><h1>Your progress</h1><p>Sign in to see your progress.</p><SignIn /></>;
   const query = (await searchParams).lang;
   const lang = LANGS.includes(query as Lang) ? (query as Lang) : await preferredLanguage();
+  const topics = track(lang);
+  if (!user) return <div className={styles.page}>
+    <h1>Your progress</h1>
+    <p>Sign in to see your progress.</p>
+    <SignIn />
+    <TopicPath lang={lang} topics={topics} />
+  </div>;
   const [status, days] = await Promise.all([
     getProgress(user.id, lang),
     db.select().from(activityDays).where(eq(activityDays.userId, user.id)).orderBy(desc(activityDays.day)),
   ]);
-  const topics = track(lang);
   const ready = topics.filter(t => t.available);
   const verified = new Set(status.verifiedTopics);
   const done = ready.filter(t => status.done.includes(t.id));
@@ -122,16 +128,25 @@ async function Dashboard({ searchParams }: Props) {
         : <p>No reviews due.</p>}
     </section>
 
-    <section className={styles.glass}>
-      <h2>Topic path</h2>
-      <ol className="path">
-        {topics.map(t => <li key={t.id} className={status.done.includes(t.id) ? "on" : ""}>
-          {t.available ? <>
-            <Link href={link("/learn/" + t.id)}>{t.title}</Link>
-            <MarkButton key={lang + t.id} topic={t.id} lang={lang} initial={status.done.includes(t.id)} />
-          </> : <span>{t.title} (coming soon)</span>}
-        </li>)}
-      </ol>
-    </section>
+    <TopicPath lang={lang} topics={topics} done={status.done} />
   </div>;
+}
+
+function TopicPath({ lang, topics, done }: { lang: Lang; topics: ReturnType<typeof track>; done?: string[] }) {
+  return <section className={styles.glass}>
+    <h2>Topic path</h2>
+    {topicGroups(topics).map(([group, items]) => (
+      <section key={group} className="topicGroup">
+        <h3>{group}</h3>
+        <ol className="path">
+          {items.map(t => <li key={t.id} className={done?.includes(t.id) ? "on" : ""}>
+            {t.available ? <>
+              <Link href={"/learn/" + t.id + "?lang=" + lang}>{t.title}</Link>
+              {done && <MarkButton key={lang + t.id} topic={t.id} lang={lang} initial={done.includes(t.id)} />}
+            </> : <span>{t.title} (planned)</span>}
+          </li>)}
+        </ol>
+      </section>
+    ))}
+  </section>;
 }

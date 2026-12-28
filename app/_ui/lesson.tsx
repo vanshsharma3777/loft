@@ -1,4 +1,5 @@
 "use client";
+import type { lessonLinks } from "@/lib/tracks";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -26,7 +27,11 @@ export const differences = {
   rust: "Rust sends back the last value without writing return.",
   java: "Java puts fact inside Main. A class is a group of related code.",
 };
-export default function LessonPage({ compare = false }: { compare?: boolean }) {
+type Neighbors = ReturnType<typeof lessonLinks>;
+export default function LessonPage({ compare = false, links }: {
+  compare?: boolean;
+  links?: Record<Lang, Neighbors>;
+}) {
   const { topic } = useParams<{ topic: string }>();
   const lang = useLang();
   const load = useCallback(() => api.lesson(topic, lang), [topic, lang]);
@@ -40,7 +45,7 @@ export default function LessonPage({ compare = false }: { compare?: boolean }) {
             key={lang}
             lesson={lesson}
             lang={lang}
-
+            neighbors={links?.[lang]}
           />
         )
       }
@@ -48,10 +53,11 @@ export default function LessonPage({ compare = false }: { compare?: boolean }) {
   );
 }
 type Props = { lesson: Lesson; lang: Lang };
-function LessonView({ lesson, lang }: Props) {
+function LessonView({ lesson, lang, neighbors }: Props & { neighbors?: Neighbors }) {
+  const { previous, next } = neighbors ?? {};
   const { id, title, code, guide } = lesson;
   const lines = code[lang];
-  const [level] = info[id];
+  const level = info[id]?.[0];
   const [line, choose] = useState(0);
   const visual = visualizerFor(id, lang);
   const sections = [
@@ -139,8 +145,11 @@ function LessonView({ lesson, lang }: Props) {
   };
   return <>
     <div className="intro">
-      <div className="meta"><Jump to="/learn">{guide.category}</Jump> / <span>{level}</span></div>
+      <div className="meta"><Jump to="/learn">{neighbors?.group ?? guide.category}</Jump>{level && <span> / {level}</span>}</div>
       <h1>{title}</h1>
+      {previous && <p className="priorTopic">
+        After <Jump to={"/learn/" + previous.id}>{previous.title}</Jump>, the next step is {title}.
+      </p>}
       <p>{guide.description}</p>
       <div className="tags">{guide.tags.split(",").map(tag=><span key={tag}>{tag}</span>)}</div>
     </div>
@@ -163,7 +172,12 @@ function LessonView({ lesson, lang }: Props) {
           </ChapterRow>
         </section>)}
         <MarkButton topic={id} lang={lang} />
-        <footer><Jump to="/learn">← All topics</Jump><Jump to="/progress">Progress →</Jump></footer>
+        <footer className="lessonEnd">
+          <Jump to="/learn">← All topics</Jump>
+          <Jump to="/progress">Progress</Jump>
+          {next ? <Jump className="primary" to={"/learn/" + next.id}>Next topic · {next.title} →</Jump>
+            : neighbors && <span>End of the available {names[lang]} lessons.</span>}
+        </footer>
       </article>
     </div>
   </>;
