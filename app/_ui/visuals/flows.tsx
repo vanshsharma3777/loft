@@ -1,6 +1,9 @@
 "use client";
 import { useState, type ComponentType, type ReactNode } from "react";
 import { generators, decorators } from "./python";
+import { pythonLessons } from "./python-lessons";
+import { goLessons } from "./go";
+import { javaLessons } from "./java-lessons";
 import { staticMembers, polymorphism, threads } from "./java";
 import { cases, functions } from "./calls-and-cases";
 import type { Lang, Lines } from "../api";
@@ -10,7 +13,7 @@ import Tabs from "../components/tabs";
 export type Frame = { output?: string; at: RegExp; occurrence?: number; text: string; scene: ReactNode };
 export type Flow = {
   input?: { label: string; min: number; max: number; initial: number; options?: never }
-    | { label: string; options: number[]; initial: number };
+    | { label: string; options: number[]; names?: string[]; initial: number };
   guide: string;
   lines?: (lines: Lines, n: number) => Lines;
   frames: (n: number, language: Lang) => Frame[];
@@ -117,7 +120,14 @@ const borrowing: Flow = {
   },
 };
 
-export const flows: Record<string, Flow> = { generators, decorators, static: staticMembers, polymorphism, threads, conditions, oop, concurrency, borrowing, functions, switch: cases("switch"), match: cases("match") };
+export const flows: Record<string, Flow> = { ...pythonLessons, ...goLessons, ...javaLessons, generators, decorators, static: staticMembers, polymorphism, threads, conditions, oop, concurrency, borrowing, functions, switch: cases("switch"), match: cases("match") };
+
+export function flowFor(topic: string, language: Lang): Flow {
+  if (language === "python" && Object.hasOwn(pythonLessons, topic)) return pythonLessons[topic as keyof typeof pythonLessons];
+  if (language === "go" && Object.hasOwn(goLessons, topic)) return goLessons[topic as keyof typeof goLessons];
+  if (language === "rust" && rustFlows[topic]) return rustFlows[topic];
+  return flows[topic];
+}
 
 export function flowLine(lines: Lines, frame: Frame) {
   let remaining = frame.occurrence ?? 1;
@@ -130,10 +140,11 @@ type PlaybackProps = {
 };
 
 export default function FlowPlayer({ topic, lines, language, Playback }: { language: Lang; topic: string; lines: Lines; Playback: ComponentType<PlaybackProps> }) {
-  const flow = (language === "rust" && rustFlows[topic]) || flows[topic];
+  const flow = flowFor(topic, language);
   const [n, setN] = useState(flow.input?.initial ?? 0);
   const [speed, setSpeed] = useState(1);
   const frames = flow.frames(n, language);
+  const names = flow.input?.options && flow.input.names;
   const shown = flow.lines?.(lines, n) ?? lines;
 
   return <section className="lab">
@@ -141,7 +152,7 @@ export default function FlowPlayer({ topic, lines, language, Playback }: { langu
       <small><i /> Live experiment</small>
       {flow.input?.options ? <label>{flow.input.label}
         <select value={n} onChange={e => setN(Number(e.target.value))}>
-          {flow.input.options.map(value => <option key={value}>{value}</option>)}
+          {flow.input.options.map(value => <option key={value} value={value}>{names?.[value] ?? value}</option>)}
         </select>
       </label> : flow.input && <label>{flow.input.label} = <b>{n}</b>{" "}
         <input type="range" min={flow.input.min} max={flow.input.max} value={n} aria-label={flow.input.label} onChange={e => setN(Number(e.target.value))} />

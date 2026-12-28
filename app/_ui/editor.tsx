@@ -133,7 +133,7 @@ function Workspace({
                 {result.passed === false && result.ok && <p className="error">The output does not match.</p>}
                 {result.hint && <p className="hint">
                   {result.line && <span className="error">Line {result.line} — </span>}
-                  {restored && code === initial
+                  {topic === "home-recursion" && restored && code === initial
                     ? "There is no stopping rule. Restore the base case to stop at 1."
                     : result.hint}
                 </p>}
@@ -155,7 +155,7 @@ function Workspace({
         <button disabled={busy || !code.trim()} data-busy={busy && doing === "share"} onClick={() => execute("share")}>Share</button>
         {restored && <button disabled={busy || code === restored} onClick={() => {
           if (code === initial || confirm("Replace your edits with the full example?")) edit(restored);
-        }}>Restore base case</button>}
+        }}>{topic === "home-recursion" ? "Restore base case" : "Restore example"}</button>}
         {combined && <button disabled={busy || !code.trim()} data-busy={busy && doing === "submit"} onClick={() => execute("submit")}>Check answer</button>}
         {open && <>
           <button disabled={busy || !code.trim()} data-busy={busy && doing === "submit"} onClick={() => execute("submit")}>Check my fix</button>

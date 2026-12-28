@@ -1,3 +1,5 @@
+import { goLessons } from "../app/_ui/visuals/go";
+import type { Flow } from "../app/_ui/visuals/flows";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, unlinkSync, rmdirSync } from "node:fs";
@@ -53,5 +55,20 @@ for (const { id } of track("go")) {
     const fixed = execute(task.fixed);
     assert.ok(fixed.ok, fixed.error);
     assert.equal(fixed.out, task.expected);
+  });
+}
+
+for (const [id, scene] of Object.entries(goLessons)) {
+  const flow: Flow = scene;
+  const input = flow.input!;
+  const values = input.options ?? [input.min, input.initial, input.max];
+  const source = lessonFor("go", id)!.code.go!;
+  test(id + " displayed Go matches the final frame", () => {
+    for (const n of new Set(values)) {
+      const lines = flow.lines?.(source, n) ?? source;
+      const result = execute(lines.map(([code]) => code).join("\n"));
+      assert.ok(result.ok, result.error);
+      assert.equal(flow.frames(n, "go").at(-1)?.output, result.out, id + " input " + n);
+    }
   });
 }

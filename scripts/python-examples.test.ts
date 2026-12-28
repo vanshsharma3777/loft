@@ -3,7 +3,8 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { getChallenge, lessonFor } from "../lib/registry";
 import { track } from "../lib/tracks";
-import { flows } from "../app/_ui/visuals/flows";
+import { pythonLessons } from "../app/_ui/visuals/python-lessons";
+import { flowFor } from "../app/_ui/visuals/flows";
 
 function execute(source: string) {
   const result = spawnSync(process.env.PYTHON ?? (process.platform === "win32" ? "python" : "python3"),
@@ -33,9 +34,9 @@ for (const id of [...topics, "concurrency"]) {
     assert.ok(fixed.ok, fixed.error);
     assert.equal(fixed.out, task.expected);
   });
-  if (["oop", "polymorphism", "generators", "decorators", "threads"].includes(id)) {
+  if (Object.hasOwn(pythonLessons, id) || ["oop", "polymorphism", "generators", "decorators", "threads"].includes(id)) {
     test(id + " animated output matches Python", () => {
-      const flow = flows[id];
+      const flow = flowFor(id, "python");
       const input = flow.input;
       const values = !input ? [0] : input.options ?? [input.min, input.initial, input.max];
       for (const n of values) {

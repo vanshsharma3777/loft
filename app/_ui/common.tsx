@@ -4,7 +4,7 @@ import { Account } from "./account";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useState, type ReactNode, useTransition } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode, useTransition } from "react";
 import { languages, names, Missing, type Lang } from "./api";
 export const PreferredLang = createContext<Lang>("python");
 export function useLang() {
@@ -29,6 +29,16 @@ export function Jump({
 }
 export function Shell({ children }: { children: ReactNode }) {
   const [switching, startSwitch] = useTransition();
+  const [switchError, setSwitchError] = useState(false);
+  const languageControl = useRef<HTMLSelectElement>(null);
+  const restoreFocus = useRef(false);
+  useEffect(() => {
+    if (switching || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    if (document.activeElement === document.body) {
+      languageControl.current?.focus({ preventScroll: true });
+    }
+  }, [switching]);
   const path = usePathname(),
     lang = useLang(),
     router = useRouter();
@@ -61,22 +71,36 @@ export function Shell({ children }: { children: ReactNode }) {
             ))}
           </div>
           <div className="navActions">
-            <label className="switch">
+            <div className="switch">
               {switching && <Loader size="inline" label="Switching…" />}
               <select
+                ref={languageControl}
                 disabled={switching}
                 aria-label="Language"
+                onBlur={() => setSwitchError(false)}
                 value={lang}
                 onChange={(e) => {
+                  if (switching) return;
                   const next = e.target.value;
+                  restoreFocus.current = document.activeElement === e.currentTarget;
+                  setSwitchError(false);
                   startSwitch(async () => {
-                  await fetch("/api/preference", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ language: next }),
-                  }).catch(() => {});
-                  router.push(path + "?lang=" + next + location.hash, { scroll: false });
-                  router.refresh();
+                    try {
+                      const response = await fetch("/api/preference", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ language: next }),
+                        signal: AbortSignal.timeout(10000),
+                      });
+                      if (!response.ok) throw new Error("Preference not saved");
+                    } catch {
+                      setSwitchError(true);
+                      return;
+                    }
+                    startSwitch(() => {
+                      router.push(path + "?lang=" + next + location.hash, { scroll: false });
+                      router.refresh();
+                    });
                   });
                 }}
               >
@@ -86,7 +110,8 @@ export function Shell({ children }: { children: ReactNode }) {
                   </option>
                 ))}
               </select>
-            </label>
+              {switchError && <span role="alert">Couldn’t switch languages. Please try again.</span>}
+            </div>
             <Account />
           </div>
         </nav>

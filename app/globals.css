@@ -1275,6 +1275,35 @@ header .brand { font-size: 25px; letter-spacing: -1px; }
   border-radius: 14px;
 }
 .navActions .switch select { min-width: 124px; }
+.navActions .switch { position: relative; display: grid; }
+.navActions .switch select:disabled { visibility: hidden; }
+.navActions .switch [role="status"] {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  animation-delay: 0s;
+}
+.navActions .switch [role="alert"] {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  width: min(220px, 56vw);
+  background: var(--bg, #09090b);
+  color: var(--red, #ff7777);
+  border: 1px solid currentColor;
+  padding: 10px;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .navActions .switch [role="status"] > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
 .navActions .account .primary {
   justify-content: center;
   min-width: 96px;
@@ -1313,6 +1342,7 @@ header .brand { font-size: 25px; letter-spacing: -1px; }
 @media (max-width: 760px) {
   header .brand { font-size: 21px; }
   .navActions { gap: 6px; }
+  .navActions .switch select { width: 94px; }
   .navActions .switch select, .navActions .account .primary {
     min-width: 0;
     padding-inline: 10px;
@@ -1494,3 +1524,22 @@ button[data-busy="true"]::after { content: ""; position: absolute; left: 20%; ri
 @keyframes busyIn { to { opacity: 1; } }
 @keyframes busyRun { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { button[data-busy="true"]::after { animation: busyIn 0s .2s forwards; } }
+
+/* Keep the active value and its label together inside narrow code panels. */
+.flow:has(.traceRows) { padding: 16px; min-width: 0; }
+.traceRows, .traceSlots { display: grid; gap: 8px; min-width: 0; }
+.traceSlots { grid-template-columns: repeat(auto-fit, minmax(min(74px, 100%), 1fr)); }
+.traceSlots .node { flex-direction: column; text-align: center; gap: 4px; padding: 8px; }
+.traceSlots .node span { color: var(--muted); }
+.traceRows .node, .traceSlots .node { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
+.traceRows .node strong { margin-left: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .traceRows .node strong, .traceSlots .node strong { animation: writeValue .22s ease-out; }
+}
+.traceRows .node[data-on=true], .traceSlots .node[data-on=true] { transform: none; }
+.flow:has(.traceRows) .chip { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .lab:has(.traceRows) .labhead { flex-wrap: wrap; gap: 8px; }
+  .lab:has(.traceRows) .labhead label { flex-wrap: wrap; }
+  .traceRows .node { padding: 8px 10px; gap: 6px; }
+}
