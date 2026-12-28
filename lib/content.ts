@@ -10,6 +10,17 @@ import { recursion } from "./content/common/recursion";
 import { concurrency } from "./content/go/concurrency";
 import { borrowing } from "./content/rust/borrowing";
 import { oop } from "./content/java/oop";
+import { constructors } from "./content/java/constructors";
+import { encapsulation } from "./content/java/encapsulation";
+import { staticMembers } from "./content/java/static";
+import { methodOverloading } from "./content/java/method-overloading";
+import { inheritance } from "./content/java/inheritance";
+import { methodOverriding } from "./content/java/method-overriding";
+import { polymorphism } from "./content/java/polymorphism";
+import { abstraction } from "./content/java/abstraction";
+import { interfaces } from "./content/java/interfaces";
+import { exceptions } from "./content/java/exceptions";
+import { threads } from "./content/java/threads";
 import { conditions } from "./content/common/conditions";
 export const LANGS = ["python", "go", "rust", "java"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -32,6 +43,8 @@ export interface Topic {
 
 export const lessonSources: Topic[] = [variables, loops, recursion, concurrency, borrowing, oop, conditions,
   functions, listsDictionaries, match, switchCase, structsInterfaces, structsTraits,
+  constructors, encapsulation, staticMembers, methodOverloading, inheritance,
+  methodOverriding, polymorphism, abstraction, interfaces, exceptions, threads,
 ];
 
 // Preserve the topic order and combined code used by comparison and old shares.
