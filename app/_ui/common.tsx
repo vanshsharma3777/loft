@@ -102,9 +102,11 @@ export function Lost() {
   );
 }
 export function Load<T>({
+  fallback,
   load,
   children,
 }: {
+  fallback?: ReactNode;
   load: () => Promise<T>;
   children: (data: T) => ReactNode;
 }) {
@@ -126,12 +128,13 @@ export function Load<T>({
       active = false;
     };
   }, [load, attempt]);
-  if (!state) return <p className="loadingData" role="status">Loading…</p>;
+  if (!state) return fallback ?? <p className="loadingData" role="status">Loading…</p>;
   if ("error" in state)
     return state.error instanceof Missing ? (
       <Lost />
     ) : (
       <div role="alert">
+        {fallback}
         <p>Could not load this section. {String(state.error)}</p>
         <button
           onClick={() => {

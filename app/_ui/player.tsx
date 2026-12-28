@@ -9,9 +9,11 @@ import FlowPlayer from "./visuals/flows";
 function RecursionPlayer({
   lines,
   home = false,
+  initialFrames,
 }: {
   lines: Lines;
   home?: boolean;
+  initialFrames?: Frame[];
 }) {
   const [n, setN] = useState(4);
   const [speed, setSpeed] = useState(1);
@@ -38,7 +40,9 @@ function RecursionPlayer({
           />
         </label>
       </div>
-      <Load key={n} load={load}>
+      {n === 4 && initialFrames?.length ? (
+        <RecursionPlayback home={home} frames={initialFrames} speed={speed} setSpeed={setSpeed} lines={lines} />
+      ) : <Load key={n} load={load}>
         {({ frames }) =>
           frames.length ? (
             <RecursionPlayback
@@ -55,7 +59,7 @@ function RecursionPlayer({
             <p>No frames available.</p>
           )
         }
-      </Load>
+      </Load>}
       <details className="guide">
         <summary>How do I read this?</summary>
         <p>
@@ -227,16 +231,17 @@ function Playback({ home = false, initial = 0, count, lines, speed, setSpeed, re
   );
 }
 
-export default function Player({ lines, topic = "recursion", home = false }: {
+export default function Player({ lines, topic = "recursion", initialFrames, home = false }: {
   lines: Lines;
   topic?: string;
+  initialFrames?: Frame[];
   home?: boolean;
 }) {
   const language = useLang();
   const experiment = visualizerFor(topic, language);
   if (!experiment) return null;
   if (experiment === "flow") return <FlowPlayer key={topic + language} language={language} topic={topic} lines={lines} Playback={Playback}/>;
-  if (experiment === "recursion") return <RecursionPlayer lines={lines} home={home}/>;
+  if (experiment === "recursion") return <RecursionPlayer lines={lines} home={home} initialFrames={initialFrames}/>;
   return <ValuePlayer key={topic} lines={lines} experiment={experiment}/>;
 }
 

@@ -171,7 +171,7 @@ function LessonView({ lesson, lang }: Props) {
 function number(index: number) {
   return String(index + 1).padStart(2,"0");
 }
-export function Predict({ lesson, lines, showExpandButton = true }: { lesson: Lesson; lines: Lines; showExpandButton?: boolean }) {
+export function Predict({ lesson, lines, showExpandButton = true }: { lesson: Pick<Lesson, "id" | "predict">; lines: Lines; showExpandButton?: boolean }) {
   const lang = useLang();
   const [answer, set] = useState(""),
     [message, show] = useState(""),

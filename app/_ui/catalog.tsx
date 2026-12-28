@@ -1,73 +1,82 @@
 "use client";
 import { useCallback, useState } from "react";
-import { api, names } from "./api";
+import { api, names, type Lang } from "./api";
 import { Load, Jump, useLang } from "./common";
 import { authClient } from "./account";
 import MarkButton from "./mark";
 
-export default function Catalog({ compact = false }: { compact?: boolean }) {
+type Topics = Awaited<ReturnType<typeof api.track>>;
+export default function Catalog({ compact = false, tracks }: {
+  compact?: boolean;
+  tracks?: Record<Lang, Topics>;
+}) {
   const [query, search] = useState("");
   const [level, setLevel] = useState("");
   const lang = useLang();
   const { data } = authClient.useSession();
   const userId = data?.user.id;
+  const initial = tracks?.[lang];
   const load = useCallback(() => Promise.all([
-    api.track(lang),
+    initial ?? api.track(lang),
     userId ? api.progress(lang).then(p => p.done) : Promise.resolve([] as string[]),
-  ]), [lang, userId]);
+  ]), [lang, userId, initial]);
+
+  function renderTopics(topics: Topics, done: string[], loaded: boolean) {
+    const ready = topics.filter(t => t.available);
+    const count = ready.filter(t => done.includes(t.id)).length;
+    const shown = topics.filter(t =>
+      t.title.toLowerCase().includes(query.trim().toLowerCase()) &&
+      (!level || info[t.id]?.[0] === level));
+    return (
+      <>
+        {userId && loaded && <p>{count} of {ready.length} done <progress value={count} max={ready.length} /></p>}
+        {!compact && (
+          <div className="filters">
+            <input type="search" aria-label="Search topics" placeholder="Search topics…" value={query} onChange={e => search(e.target.value)} />
+            <select aria-label="Level" value={level} onChange={e => setLevel(e.target.value)}>
+              <option value="">All levels</option>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+            </select>
+          </div>
+        )}
+        {!shown.length && <p role="status">No topics match. Try another search.</p>}
+        <div className="topics">
+          {shown.map(t => {
+            const meta = info[t.id];
+            return (
+              <div key={t.id} className="topicCard">
+                {t.available ? (
+                  <>
+                    <Jump className="topic" to={"/learn/" + t.id}>
+                      <div className="meter"><b>{meta?.[0]}</b></div>
+                      <h3>{t.title}</h3>
+                      <p>{lang === "python" && t.id === "polymorphism"
+                        ? "Let one checkout function calculate delivery fees for different orders."
+                        : meta?.[2]}</p>
+                      <div className="meter">Open lesson <b>→</b></div>
+                    </Jump>
+                    {loaded && <MarkButton topic={t.id} lang={lang} initial={done.includes(t.id)} />}
+                  </>
+                ) : (
+                  <div className="topic soon"><h3>{t.title}</h3><p>Coming soon</p></div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </>
+    );
+  }
   return (
     <>
       <small>loft / {names[lang]}</small>
       {compact ? <h2>Explore topics</h2> : <h1>Choose a topic<span>.</span></h1>}
-      <Load key={lang + userId} load={load}>
-        {([topics, done]) => {
-          const ready = topics.filter(t => t.available);
-          const count = ready.filter(t => done.includes(t.id)).length;
-          const shown = topics.filter(t =>
-            t.title.toLowerCase().includes(query.trim().toLowerCase()) &&
-            (!level || info[t.id]?.[0] === level));
-          return (
-            <>
-              {userId && <p>{count} of {ready.length} done <progress value={count} max={ready.length} /></p>}
-              {!compact && (
-                <div className="filters">
-                  <input type="search" aria-label="Search topics" placeholder="Search topics…" value={query} onChange={e => search(e.target.value)} />
-                  <select aria-label="Level" value={level} onChange={e => setLevel(e.target.value)}>
-                    <option value="">All levels</option>
-                    <option>Beginner</option>
-                    <option>Intermediate</option>
-                  </select>
-                </div>
-              )}
-              {!shown.length && <p role="status">No topics match. Try another search.</p>}
-              <div className="topics">
-                {shown.map(t => {
-                  const meta = info[t.id];
-                  return (
-                    <div key={t.id} className="topicCard">
-                      {t.available ? (
-                        <>
-                          <Jump className="topic" to={"/learn/" + t.id}>
-                            <div className="meter"><b>{meta?.[0]}</b></div>
-                            <h3>{t.title}</h3>
-                            <p>{lang === "python" && t.id === "polymorphism"
-                              ? "Let one checkout function calculate delivery fees for different orders."
-                              : meta?.[2]}</p>
-                            <div className="meter">Open lesson <b>→</b></div>
-                          </Jump>
-                          <MarkButton topic={t.id} lang={lang} initial={done.includes(t.id)} />
-                        </>
-                      ) : (
-                        <div className="topic soon"><h3>{t.title}</h3><p>Coming soon</p></div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </>
-          );
-        }}
-      </Load>
+      {initial && !userId ? renderTopics(initial, [], true) : (
+        <Load key={lang + userId} load={load} fallback={initial && renderTopics(initial, [], false)}>
+          {([topics, done]) => renderTopics(topics, done, true)}
+        </Load>
+      )}
     </>
   );
 }

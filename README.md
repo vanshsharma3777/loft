@@ -2,6 +2,8 @@
 
 ## Authentication and PostgreSQL
 
+On Windows, `npm run dev` starts the existing embedded cluster in `.local-postgres/data` if the configured database at `127.0.0.1:55483` is offline. It does not create a database or manage hosted servers. For local Google sign-in, open `http://localhost:3000` to match the configured callback.
+
 Use Node 22.13+ or Node 24 and npm. Install with `npm ci --legacy-peer-deps` for this project's React canary. Use PostgreSQL with a dedicated application database. The database serves guest exercises and share links as well as signed-in users.
 
 1. On a fresh checkout, copy `.env.example` to `.env.local`. Keep existing local settings if already configured. Never commit credentials.

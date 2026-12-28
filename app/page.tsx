@@ -2,10 +2,25 @@ import Demo from "./_ui/demo";
 import Catalog from "./_ui/catalog";
 import { Jump } from "./_ui/common";
 
-export default function Home() {
+import { recursion } from "@/lib/content/common/recursion";
+import { track } from "@/lib/tracks";
+import { POST as visualize } from "./api/visualize/route";
+import type { Frame } from "./_ui/api";
+
+export default async function Home() {
+  // Use the existing frame generator in-process for the initial experiment.
+  const response = await visualize(new Request("http://localhost/api/visualize", {
+    method: "POST",
+    body: JSON.stringify({ kind: "recursion", n: 4 }),
+  }));
+  const { frames }: { frames: Frame[] } = await response.json();
+  const { id, code, predict } = recursion;
+  const tracks = {
+    python: track("python"), java: track("java"), go: track("go"), rust: track("rust"),
+  };
   return (
     <>
-      <Demo>
+      <Demo lesson={{ id, code, predict: { question: predict.question } }} frames={frames}>
         <section className="hero bg-red-500">
           <h1 className="">
             <strong ><span>L</span>earn. <span>O</span>bserve.</strong>{" "}
@@ -35,7 +50,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <Catalog compact />
+      <Catalog compact tracks={tracks} />
     </>
   );
 }
