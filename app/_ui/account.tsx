@@ -3,6 +3,7 @@ import Loader from "./components/Loader";
 
 import { createAuthClient } from "better-auth/react";
 import { useState } from "react";
+import AccountMenu from "./components/AccountMenu";
 
 export const authClient = createAuthClient();
 
@@ -45,18 +46,5 @@ export function Account() {
       setError(true);
     }
   }
-  return <details className="account">
-    <summary aria-label="Account" title={name}>
-      {image?.startsWith("https://") ?
-        // Google profile photos are served directly without a server-side proxy.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" referrerPolicy="no-referrer" width={32} height={32}/> :
-        <span>{name.slice(0, 1).toUpperCase()}</span>}
-    </summary>
-    <div className="accountMenu">
-      <strong>{name}</strong>
-      <button onClick={signOut}>Sign out</button>
-      {error && <p role="alert" className="error">Sign out failed. Try again.</p>}
-    </div>
-  </details>;
+  return <AccountMenu user={data.user} />
 }

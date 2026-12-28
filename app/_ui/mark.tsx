@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { authClient, SignIn } from "./account";
 import type { Lang } from "./api";
+import SignInDialog from "./components/SignInDialog";
 
 export default function MarkButton({ topic, lang, initial, onSaved, lessonFooter }: {
   topic: string; lang: Lang; initial?: boolean; onSaved?: () => void; lessonFooter?: boolean;
@@ -46,10 +47,6 @@ export default function MarkButton({ topic, lang, initial, onSaved, lessonFooter
       {lessonFooter ? (done ? "Completed" : "Mark as completed") : (done ? "Done" : "Mark as done")}
     </button>
     {error && <small role="alert" className="error">Could not save. Try again.</small>}
-    <dialog ref={dialog}>
-      <p>Sign in to save your progress.</p>
-      <SignIn />
-      <button type="button" onClick={() => dialog.current?.close()}>Not now</button>
-    </dialog>
+    <SignInDialog ref={dialog} />
   </div>;
 }
