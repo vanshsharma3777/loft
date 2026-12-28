@@ -1244,12 +1244,92 @@ main:has(.compare) > small { color: var(--yellow) }
 .glassTabs button { border: 0; border-radius: 999px; background: transparent; padding: 6px 16px; }
 .glassTabs button[aria-pressed="true"] { background: rgb(139 124 255 / .3); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
 .flowGuide { padding: 8px 24px 24px; }
-.flow { display: flex; flex-direction: column; gap: 14px; align-items: stretch; min-height: 260px; justify-content: center; }
-.node { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px solid rgb(255 255 255 / .14); border-radius: 16px; background: rgb(255 255 255 / .04); transition: .35s; }
-.node[data-on="true"] { border-color: var(--primary); background: rgb(139 124 255 / .18); box-shadow: 0 0 28px rgb(139 124 255 / .35); transform: scale(1.03); }
-.node strong { color: var(--green); animation: pop .35s; }
-.branches { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.branches .node { flex-direction: column; }
+.flowLab {
+  --inset: clamp(14px, 2vw, 24px);
+  border-radius: 18px;
+  background: #101014;
+  box-shadow: 0 12px 36px #0003;
+}
+.flowLab .labhead {
+  flex-wrap: wrap;
+  padding: 14px var(--inset);
+  background: #16161b;
+}
+.flowLab .glassTabs { margin: 0; padding: 3px; background: #0d0e12; }
+.flowLab .glassTabs button { padding: 7px 13px; font: 500 12px var(--mono); color: var(--muted); }
+.flowLab .glassTabs button[aria-pressed="true"] {
+  background: #00d5f519;
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px #00d5f538;
+}
+.flowLab .labhead label { flex-wrap: wrap; gap: 10px; min-width: 0; }
+.flowLab .labhead label b { font-variant-numeric: tabular-nums; }
+.flowLab .labhead label select { margin: 0; max-width: 100%; }
+.flowLab .labhead input[type="range"] { flex: 1 1 100px; min-width: 70px; max-width: 160px; }
+.flowLab .bench > * { min-width: 0; }
+.flowLab .bench .meter { padding: 16px var(--inset) 0; font: 12px/1.5 var(--mono); }
+.flowLab .scene {
+  background: radial-gradient(#ffffff14 1px, transparent 1px) center / 16px 16px, #0d0e12;
+}
+.flowSteps { display: flex; gap: 4px; max-width: 42%; }
+.flowSteps i { width: 14px; height: 3px; border-radius: 2px; background: #363740; }
+.flowSteps i[data-filled="true"] { background: var(--primary); }
+.flow {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 246px;
+  padding: var(--inset);
+  overflow-wrap: anywhere;
+}
+.node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 14px 16px;
+  min-width: 0;
+  border: 1px solid #34353e;
+  border-radius: 10px;
+  background: #191a20;
+  color: #c9cbd6;
+  font: 13px/1.55 var(--mono);
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+.node[data-on="true"] {
+  color: #f1fcff;
+  background: #0b272f;
+  border-color: var(--primary);
+  box-shadow: inset 3px 0 var(--primary), 0 4px 16px #00d5f510;
+}
+.node strong { font: 600 14px/1.5 var(--mono); color: var(--green); }
+.flow > .node strong { margin-left: auto; text-align: right; }
+.branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.branches .node { flex-direction: column; align-items: flex-start; }
+.flowLab .readout { overflow-wrap: anywhere; padding-inline: var(--inset); }
+.flowLab .deck { padding-inline: var(--inset); }
+.flowLab .deck button, .flowLab .deck select { border-radius: 7px; }
+.flowLab .flowGuide { margin: 0; padding: var(--inset); border-top: 1px solid var(--edge); }
+@media (max-width: 1020px) {
+  .chapter .flowLab .scene { border-left: 0; border-top: 1px solid var(--edge); }
+}
+@media (max-width: 760px) {
+  .flowLab .labhead { gap: 12px; }
+  .flowLab .labhead label { flex: 1 1 100%; justify-content: space-between; }
+  .flowLab .glassTabs { display: flex; width: 100%; }
+  .flowLab .glassTabs button { flex: 1; padding-inline: 5px; }
+  .flowLab .deck { order: 0; padding: 10px; gap: 5px; }
+  .flowLab .deck button, .flowLab .deck select { padding-inline: 5px; font-size: 11px; }
+  .flowLab .source .code { max-height: 205px; }
+  .flowLab .bench .meter { padding-top: 10px; }
+  .flow { min-height: 174px; gap: 9px; }
+  .node { padding: 10px 12px; font-size: 12px; }
+  .node strong { font-size: 13px; }
+}
 .object { border: 1px dashed var(--yellow); border-radius: 20px; padding: 16px; display: grid; gap: 10px; }
 .chip { align-self: center; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--yellow); color: var(--yellow); animation: drop .45s; }
 .lane { display: grid; grid-template-columns: 110px 1fr 60px; gap: 10px; align-items: center; font-size: 12px; }
@@ -1258,7 +1338,6 @@ main:has(.compare) > small { color: var(--yellow) }
 .lane[data-stage="2"] i, .lane[data-stage="3"] i { background: var(--green); }
 .arrow { text-align: center; opacity: .25; transition: .35s; }
 .arrow[data-on="true"] { opacity: 1; color: var(--yellow); }
-@keyframes pop { from { transform: scale(1.5); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-24px); } }
 @keyframes run { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .node strong, .chip, .lane i { animation: none !important; } .node { transition: none; } }
@@ -1471,7 +1550,7 @@ html:has(.largeCode[open]) { overflow: hidden; }
 /* Function calls and case selection */
 .labhead label select { margin-left: 10px; padding: 6px 14px; color: var(--primary); }
 .callDiagram, .caseDiagram {
-  width: min(92%, 380px);
+  width: min(100%, 380px);
   margin: 18px auto;
   font: 14px/1.5 var(--mono);
   text-align: center;
@@ -1557,7 +1636,6 @@ button[data-busy="true"]::after { content: ""; position: absolute; left: 20%; ri
 @media (prefers-reduced-motion: reduce) { button[data-busy="true"]::after { animation: busyIn 0s .2s forwards; } }
 
 /* Keep the active value and its label together inside narrow code panels. */
-.flow:has(.traceRows) { padding: 16px; min-width: 0; }
 .traceRows, .traceSlots { display: grid; gap: 8px; min-width: 0; }
 .traceSlots { grid-template-columns: repeat(auto-fit, minmax(min(74px, 100%), 1fr)); }
 .traceSlots .node { flex-direction: column; text-align: center; gap: 4px; padding: 8px; }
@@ -1565,12 +1643,9 @@ button[data-busy="true"]::after { content: ""; position: absolute; left: 20%; ri
 .traceRows .node, .traceSlots .node { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
 .traceRows .node strong { margin-left: auto; }
 @media (prefers-reduced-motion: no-preference) {
-  .traceRows .node strong, .traceSlots .node strong { animation: writeValue .22s ease-out; }
+  .node strong { animation: writeValue .22s ease-out; }
 }
-.traceRows .node[data-on=true], .traceSlots .node[data-on=true] { transform: none; }
 .flow:has(.traceRows) .chip { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
-  .lab:has(.traceRows) .labhead { flex-wrap: wrap; gap: 8px; }
-  .lab:has(.traceRows) .labhead label { flex-wrap: wrap; }
   .traceRows .node { padding: 8px 10px; gap: 6px; }
 }

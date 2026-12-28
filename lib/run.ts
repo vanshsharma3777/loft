@@ -1,7 +1,16 @@
+import { setTimeout as delay } from "node:timers/promises";
+import { z } from "zod";
 import type { Lang } from "./content";
 
-const API = "https://wandbox.org/api";
-const NAME: Record<Lang, string> = { python: "Python", go: "Go", rust: "Rust", java: "Java" };
+// Judge0 CE preview IDs from /languages. No API key or paid provider fallback.
+const API = "https://ce.judge0.com/submissions";
+const LANGUAGE_ID: Record<Lang, number> = {
+  python: 109, // Python 3.13
+  go: 107, // Go 1.23
+  rust: 108, // Rust 1.85
+  java: 91, // JDK 17
+};
+
 const HINTS: [RegExp, string][] = [
   [/cannot join thread before it is started/i, "You called join() before start(). Start the thread first."],
   [/NameError|cannot find symbol|undefined:|cannot find value/i, "Check the name in the error. Use the same spelling and capital letters as the line where you created it."],
@@ -14,37 +23,77 @@ const HINTS: [RegExp, string][] = [
   [/E0382/, "This value was moved. Borrow it with & or clone it."],
   [/TypeError|cannot use .* as .* value|incompatible types/, "Type mismatch: a value has a different type than expected."],
 ];
-type Compiler = { name: string; language: string };
-let cache: Compiler[] | null = null;
 
-async function compilerFor(language: Lang) {
-  if (!cache) {
-    const res = await fetch(`${API}/list.json`, { signal: AbortSignal.timeout(10_000) });
-    if (!res.ok) throw new Error(`Wandbox returned ${res.status}`);
-    cache = (await res.json()) as Compiler[];
+export class RunnerUnavailable extends Error {
+  constructor(message = "Judge0 is unavailable. Please try again shortly.") {
+    super(message);
   }
-  const found = cache.find((c) => c.language === NAME[language] && !c.name.includes("head")
-    && (language !== "python" || c.name.startsWith("cpython-3")));
-  if (!found) throw new Error(`No compiler for ${language}`);
-  return found.name;
+}
+
+const responseSchema = z.object({
+  token: z.string().uuid().optional(),
+  status: z.object({ id: z.number().int(), description: z.string() }).optional(),
+  stdout: z.string().nullish(),
+  stderr: z.string().nullish(),
+  compile_output: z.string().nullish(),
+  message: z.string().nullish(),
+});
+
+function decode(value?: string | null) {
+  return value ? Buffer.from(value, "base64").toString("utf8") : "";
+}
+
+async function request(url: string, options: RequestInit) {
+  const response = await fetch(url, { ...options, cache: "no-store" });
+  if (!response.ok) {
+    // Keep user code, inputs and submission tokens out of logs.
+    console.warn("Judge0 request failed", options.method ?? "GET", response.status);
+    if (response.status === 429 || response.status === 503)
+      throw new RunnerUnavailable("Judge0 is busy. Wait a minute and try again.");
+    throw new RunnerUnavailable();
+  }
+  return responseSchema.parse(await response.json());
+}
+
+async function submit(language: Lang, code: string, stdin: string) {
+  const signal = AbortSignal.timeout(30_000);
+  let result = await request(API + "?base64_encoded=true&wait=true", {
+    method: "POST", signal, headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      language_id: LANGUAGE_ID[language],
+      source_code: Buffer.from(code).toString("base64"),
+      stdin: Buffer.from(stdin).toString("base64"),
+    }),
+  });
+  // A busy server can return a token before execution finishes. Never resubmit the code.
+  const token = result.token;
+  for (let poll = 0; !result.status || result.status.id < 3; poll++) {
+    if (!token || poll >= 16) throw new RunnerUnavailable();
+    await delay(Math.min(400 * (poll + 1), 1500), undefined, { signal });
+    result = await request(API + "/" + token + "?base64_encoded=true", { signal });
+  }
+  const { id, description } = result.status;
+  if (id === 13 || id > 14) throw new RunnerUnavailable();
+  const ok = id === 3;
+  const stdout = decode(result.stdout);
+  const diagnostics = [decode(result.compile_output), decode(result.stderr), decode(result.message)]
+    .filter(Boolean).join("\n");
+  const stderr = ok ? decode(result.stderr) : diagnostics || description;
+  const line = stderr.match(/\b(?:main|prog|source)\.(?:go|rs|java):(\d+)/i)?.[1]
+    ?? [...stderr.matchAll(/\.py", line (\d+)/g)].pop()?.[1];
+  const hint = ok ? null : id === 5 ? "Your program took too long. Check for a loop that never ends."
+    : HINTS.find(([re]) => re.test(stderr))?.[1]
+      ?? (stderr.split("\n").find(s => /error|exception/i.test(s))?.slice(0, 180)
+        || "Check that your program starts and prints a value.");
+  return { ok, stdout, stderr, line: line ? Number(line) : null, hint };
 }
 
 export async function run(language: Lang, code: string, stdin = "") {
-  // Wandbox saves Java as prog.java, so a public class named Main will not compile.
-  const source = language === "java" ? code.replace(/public\s+class\s+Main\b/, "class Main") : code;
-  const res = await fetch(`${API}/compile.json`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ compiler: await compilerFor(language), code: source, stdin }),
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) throw new Error(`Wandbox returned ${res.status}`);
-  const d = await res.json();
-  if (d.status == null && !d.signal) throw Error("Missing runner status");
-  const ok = d.status === "0" && !d.signal;
-  const stderr: string = ok ? (d.program_error ?? "") : [d.compiler_error, d.program_error].filter(Boolean).join("\n");
-  const line = stderr.match(/prog\.(?:go|rs|java):(\d+)/)?.[1]
-    ?? [...stderr.matchAll(/prog\.py", line (\d+)/g)].pop()?.[1];
-  const hint = ok ? null : HINTS.find(([re]) => re.test(stderr))?.[1]
-    ?? (d.signal ? "Stopped: it ran too long or used too much memory." : stderr.split("\n").find((s: string) => /error|exception/i.test(s))?.slice(0, 180) || "Check that your program starts and prints a value.");
-  return { ok, stdout: (d.program_output ?? "") as string, stderr, line: line ? Number(line) : null, hint };
+  try {
+    return await submit(language, code, stdin);
+  } catch (error) {
+    if (error instanceof RunnerUnavailable) throw error;
+    console.warn("Judge0 execution failed", error instanceof Error ? error.name : "Unknown error");
+    throw new RunnerUnavailable();
+  }
 }

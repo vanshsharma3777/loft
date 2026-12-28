@@ -147,22 +147,26 @@ export default function FlowPlayer({ topic, lines, language, Playback }: { langu
   const names = flow.input?.options && flow.input.names;
   const shown = flow.lines?.(lines, n) ?? lines;
 
-  return <section className="lab">
-    <div className="labhead">
-      <small><i /> Live experiment</small>
-      {flow.input?.options ? <label>{flow.input.label}
+  return <section className="lab flowLab">
+    <Tabs controls={flow.input?.options ? <label>{flow.input.label}
         <select value={n} onChange={e => setN(Number(e.target.value))}>
           {flow.input.options.map(value => <option key={value} value={value}>{names?.[value] ?? value}</option>)}
         </select>
-      </label> : flow.input && <label>{flow.input.label} = <b>{n}</b>{" "}
+      </label> : flow.input ? <label>{flow.input.label} = <b>{n}</b>{" "}
         <input type="range" min={flow.input.min} max={flow.input.max} value={n} aria-label={flow.input.label} onChange={e => setN(Number(e.target.value))} />
-      </label>}
-    </div>
-    <Tabs items={[
+      </label> : null} items={[
       { label: "Animation", content: <Playback key={n + language} count={frames.length} lines={shown} speed={speed} setSpeed={setSpeed}
         renderStep={i => {
           const line = flowLine(shown, frames[i]);
-          return { line, label: "Line " + (line + 1), text: frames[i].text, scene: <div className="flow">{frames[i].scene}</div> };
+          return { line, label: "Line " + (line + 1), text: frames[i].text, scene: <>
+            <div className="meter flowHeading">
+              <span>Live experiment</span>
+              <span className="flowSteps" aria-hidden="true">
+                {frames.map((_, step) => <i key={step} data-filled={step <= i} />)}
+              </span>
+            </div>
+            <div className="flow">{frames[i].scene}</div>
+          </> };
         }} /> },
       { label: "How to read", content: <p className="flowGuide">{flow.guide}</p> },
     ]} />

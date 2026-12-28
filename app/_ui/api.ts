@@ -51,8 +51,10 @@ async function request<T>(path: string, data?: object): Promise<T> {
     const wait = seconds > 0 ? "in " + seconds + (seconds === 1 ? " second" : " seconds") : "shortly";
     throw Error("You reached the minute limit. Please try again " + wait + ".");
   }
-  if (r.status === 502)
-    throw Error("The code runner is unavailable (502). Try again shortly.");
+  if (r.status === 502) {
+    const failure = await r.json().catch(() => null);
+    throw Error(failure?.error || "The code runner is unavailable. Try again shortly.");
+  }
   const value = await r.json();
   if (!r.ok) throw Error(value.error || "Request failed. Try again.");
   return value as T;

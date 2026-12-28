@@ -4,7 +4,7 @@ import { eq, sql } from "drizzle-orm";
 import { db } from "./db";
 import { rateLimits } from "./schema";
 import { fail } from "./api";
-import { run } from "./run";
+import { run, RunnerUnavailable } from "./run";
 
 function guestAddress(req: Request) {
   // Trust only a header overwritten by the hosting edge. Direct local
@@ -44,16 +44,10 @@ export async function consume(req: Request, userId: string | null, scope: "run" 
   if (retry) throw new Throttled(retry);
 }
 
-class RunnerUnavailable extends Error {}
-
 export function limitedRunner(req: Request, userId: string | null): typeof run {
   return async (...args) => {
     await consume(req, userId, "run");
-    try {
-      return await run(...args);
-    } catch {
-      throw new RunnerUnavailable();
-    }
+    return run(...args);
   };
 }
 
@@ -69,7 +63,7 @@ export function guarded(handler: (req: Request) => Promise<Response>) {
           retryAfter,
         }, { status: 429, headers: { "Retry-After": String(retryAfter), "Cache-Control": "no-store" } });
       }
-      if (error instanceof RunnerUnavailable) return fail("Code runner is unavailable", 502);
+      if (error instanceof RunnerUnavailable) return fail(error.message, 502);
       return fail("We could not process this request. Please try again shortly.", 503);
     }
   };
