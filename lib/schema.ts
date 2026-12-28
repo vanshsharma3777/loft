@@ -147,3 +147,11 @@ export const topicRequests = pgTable("topic_request", {
   language: language().notNull(),
   topic: text().notNull(),
 }, t => [check("topic_length", sql`char_length(trim(${t.topic})) between 2 and 100`)]);
+
+
+export const visits = pgTable("visits", {
+  id: text("id").primaryKey(),           // one per browser tab
+  visitor: text("visitor").notNull(),    // one per browser
+  startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+  lastSeen: timestamp("last_seen", { withTimezone: true }).notNull().defaultNow(),
+});

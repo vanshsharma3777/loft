@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, useTransition } from "react";
 import { languages, names, Missing, type Lang } from "./api";
+import Visitors from "./visitors";
 export const PreferredLang = createContext<Lang>("python");
 export function useLang() {
   const saved = useContext(PreferredLang);
@@ -121,6 +122,9 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
       </header>
       <main>{children}</main>
+      <footer style={{ display: "flex", justifyContent: "center", width: "100%" }}>
+        <Visitors />
+      </footer>
     </div>
   );
 }

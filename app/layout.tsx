@@ -4,6 +4,7 @@ import Loader from "./_ui/components/Loader";
 import "./globals.css";
 import localFont from "next/font/local";
 import { Suspense } from "react";
+import { Analytics } from "@vercel/analytics/next"
 import { Shell } from "./_ui/common";
 import Preference from "./_ui/preference";
 import { preferredLanguage } from "@/lib/preference";
@@ -48,6 +49,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Suspense fallback={<main><Loader size="page" label="Loading loft…" /></main>}>
           <Preferred><Shell>{children}</Shell></Preferred>
         </Suspense>
+        <Analytics />
       </body>
     </html>
   );

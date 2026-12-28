@@ -29,6 +29,13 @@
       "when": 1798470906144,
       "tag": "0003_community",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798491632877,
+      "tag": "0004_smiling_tomas",
+      "breakpoints": true
     }
   ]
 }
