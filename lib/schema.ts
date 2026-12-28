@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   boolean, check, date, index, integer, jsonb, pgEnum, pgTable, primaryKey,
-  text, timestamp, uniqueIndex,
+  text, timestamp, uniqueIndex, uuid,
 } from "drizzle-orm/pg-core";
 
 const dates = () => ({
@@ -130,3 +130,20 @@ export const rateLimits = pgTable("runner_rate_limit", {
   bucket: text().primaryKey(),
   hits: jsonb().$type<number[]>().notNull().default([]),
 });
+
+const submissionFields = () => ({
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const feedback = pgTable("feedback", {
+  ...submissionFields(),
+  message: text().notNull(),
+}, t => [check("feedback_length", sql`char_length(trim(${t.message})) between 5 and 2000`)]);
+
+export const topicRequests = pgTable("topic_request", {
+  ...submissionFields(),
+  language: language().notNull(),
+  topic: text().notNull(),
+}, t => [check("topic_length", sql`char_length(trim(${t.topic})) between 2 and 100`)]);

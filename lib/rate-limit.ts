@@ -20,8 +20,8 @@ class Throttled extends Error {
   constructor(readonly seconds: number) { super("Too many requests"); }
 }
 
-export async function consume(req: Request, userId: string | null, scope: "run" | "challenge") {
-  const limit = userId ? 30 : 10;
+export async function consume(req: Request, userId: string | null, scope: "run" | "challenge" | "feedback" | "topic-requests") {
+  const limit = scope === "feedback" || scope === "topic-requests" ? 3 : userId ? 30 : 10;
   const actor = userId ? "account:" + userId : "ip:" + guestAddress(req);
   const secret = process.env.BETTER_AUTH_SECRET;
   if (!secret) throw new Error("Missing server configuration");

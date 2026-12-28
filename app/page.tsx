@@ -1,9 +1,9 @@
 import { POST as visualize } from "./api/visualize/route";
 import type { Frame } from "./_ui/api";
 import Demo from "./_ui/demo";
-import Catalog from "./_ui/catalog";
+import Community from "./_ui/components/Community";
+import WhyLoft from "./_ui/components/WhyLoft";
 import { lessonFor } from "@/lib/registry";
-import { track } from "@/lib/tracks";
 import type { Lang } from "@/lib/content";
 
 function example(lang: Lang, id: string) {
@@ -26,9 +26,6 @@ export default async function Home() {
     rust: example("rust", "ownership"),
     borrowing: example("rust", "borrowing"),
   };
-  const tracks = {
-    python: track("python"), java: track("java"), go: track("go"), rust: track("rust"),
-  };
   const comparison = {
     python: lessonFor("python", "variables")?.code.python,
     java: lessonFor("java", "variables")?.code.java,
@@ -38,7 +35,8 @@ export default async function Home() {
   return (
     <>
       <Demo frames={frames} examples={examples} comparison={comparison} />
-      <Catalog compact tracks={tracks} />
+      <WhyLoft />
+      <Community />
     </>
   );
 }
