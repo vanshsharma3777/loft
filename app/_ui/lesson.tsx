@@ -189,8 +189,8 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
   const content: Record<string, React.ReactNode> = {
     overview: <>
       <p>{guide.overview}</p>
-      <div className="rule"><small>Key rule</small>{guide.rule}</div>
-      <div className="choices"><div><h3>When to use</h3><p>{guide.use}</p></div>
+      <div className="my-[26px] [border:1px_solid_color-mix(in_srgb,var(--yellow)_30%,var(--edge))] [border-left:3px_solid_var(--yellow)]! bg-[color-mix(in_srgb,var(--yellow)_6%,var(--panel))] px-[24px] py-[20px] text-[18px] compact:p-[16px] compact:text-[16px] [&_small]:mb-[6px] [&_small]:text-[color:var(--yellow)]!"><small>Key rule</small>{guide.rule}</div>
+      <div className="choices grid grid-cols-[1fr_1fr] gap-[28px] compact:grid-cols-[1fr] compact:gap-[20px] [@media(width>760px)]:[&>div+div]:pl-[28px] [@media(width>760px)]:[&>div+div]:[border-left:1px_solid_var(--edge)] [&_h3]:m-0! [&_h3]:text-[18px]! [&_p]:mt-[6px]! [&_p]:text-[16px]!"><div><h3>When to use</h3><p>{guide.use}</p></div>
         <div><h3>When not to use</h3><p>{guide.avoid}</p></div></div>
     </>,
     why: <p>{guide.why}</p>,
@@ -211,37 +211,37 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
     uses: <p>{guide.uses}</p>,
   };
   return <>
-    <div className="intro">
-      <div className="meta"><Jump to="/learn">{neighbors?.group ?? guide.category}</Jump>{level && <><span className="slash"> / </span><span className="level">{level}</span></>}</div>
-      <h1>{title}</h1>
-      {previous && <p className="priorTopic">
+    <div className="intro [border-bottom:1px_solid_var(--edge)] pt-[10px] pb-[36px] compact:pt-0 compact:pb-[24px] [&_p]:m-[0_0_22px]! [&_p]:max-w-[800px]! [&_p]:text-[clamp(17px,2vw,21px)]!">
+      <div className="meta [word-spacing:5px] compact:[word-spacing:0] compact:text-[10px]!"><Jump to="/learn">{neighbors?.group ?? guide.category}</Jump>{level && <><span className="slash"> / </span><span className="level">{level}</span></>}</div>
+      <h1 className="m-[24px_0_5px]! text-[clamp(52px,7vw,88px)]! leading-none! compact:text-[clamp(40px,11vw,60px)]!">{title}</h1>
+      {previous && <p className="[&_a]:underline! [&_a]:underline-offset-[3px]">
         {connection
           ? <>In <Jump to={"/learn/" + previous.id}>{previous.title}</Jump>, {connection}</>
           : <>After <Jump to={"/learn/" + previous.id}>{previous.title}</Jump>, the next step is {title}.</>}
       </p>}
       <p>{guide.description}</p>
-      <div className="tags">{guide.tags.split(",").map(tag=><span key={tag}>{tag}</span>)}</div>
+      <div className="tags flex flex-wrap gap-[8px]">{guide.tags.split(",").map(tag=><span key={tag} className="rounded-[999px] [border:1px_solid_var(--tag-edge)] bg-(--tag-fill) px-[14px] py-[6px] text-(--tag-text) shadow-(--tag-shadow) [transition:box-shadow_.2s] supports-[backdrop-filter:blur(1px)]:bg-(--tag-glass) supports-[backdrop-filter:blur(1px)]:backdrop-blur-[12px] hover:shadow-(--tag-hover)">{tag}</span>)}</div>
       {!compare && available.length > 1 && <LanguagePicker topic={id} lang={lang} available={available} />}
     </div>
-    <div className="reader">
-      <div className="contents" role="navigation" aria-label="Lesson sections">
-        <small>On this page</small>
-        <select aria-label="Jump to section" value={active} onChange={e=>{
+    <div className="reader grid grid-cols-[245px_minmax(0,1fr)] items-start gap-[clamp(30px,5vw,80px)] pt-[42px] [@media(max-width:1020px)]:grid-cols-[200px_minmax(0,1fr)] [@media(max-width:1020px)]:gap-[22px] compact:[display:block] compact:p-0">
+      <div className="contents sticky top-[94px] max-h-[calc(100dvh-110px)] overflow-auto compact:top-[97px] compact:z-5 compact:mb-[26px] compact:[border-bottom:1px_solid_var(--edge)] compact:bg-canvas compact:py-[10px]" role="navigation" aria-label="Lesson sections">
+        <small className="mb-[18px] text-(--sidebar-label)! compact:hidden!">On this page</small>
+        <select className="hidden compact:[display:block] compact:w-full compact:text-accent!" aria-label="Jump to section" value={active} onChange={e=>{
           location.hash=e.target.value;
           document.getElementById(e.target.value)?.focus();
         }}>
           {sections.map(([key,label],i)=><option key={key} value={key}>{number(i)} / {label}</option>)}
         </select>
-        {sections.map(([key,label],i)=><a href={"#"+key} key={key} aria-current={active===key?"location":undefined}>
-          <span>{number(i)}</span>{label}</a>)}
+        {sections.map(([key,label],i)=><a className="flex items-center gap-[14px] [border-left:1px_solid_var(--edge)] px-[14px] py-[9px] text-[14px] text-(--sidebar-link)! [@media(max-width:1020px)]:gap-[9px] [@media(max-width:1020px)]:p-[8px] compact:hidden! [&:is(:hover,[aria-current])]:text-accent! [&:is(:hover,[aria-current])]:border-current! [&:is(:hover,[aria-current])]:bg-[color-mix(in_srgb,var(--primary)_7%,transparent)]" href={"#"+key} key={key} aria-current={active===key?"location":undefined}>
+          <span className="opacity-72">{number(i)}</span>{label}</a>)}
       </div>
-      <article>
-        {sections.map(([key,label],i)=><section className="chapter" id={key} tabIndex={-1} key={key}>
+      <article className="min-w-0">
+        {sections.map(([key,label],i)=><section className="chapter scroll-mt-[106px] [border-bottom:1px_solid_var(--edge)] py-[clamp(46px,4vw,56px)] outline-none! first:pt-0! compact:scroll-mt-[176px] compact:py-[38px]" id={key} tabIndex={-1} key={key}>
           <ChapterRow heading={<h2><span>{number(i)}</span>{label}</h2>}>
             {content[key]}
           </ChapterRow>
         </section>)}
-        <footer className="lessonEnd">
+        <footer className="lessonEnd m-0! grid! grid-cols-3 items-stretch! gap-[12px] border-0! py-[24px]! [@media(max-width:680px)]:grid-cols-1 [@media(max-width:680px)]:gap-[10px]! [&>.mark]:grid [&>.mark]:gap-[6px] [&>span]:self-center [&>span]:text-center [&>span]:text-muted">
           <Jump to="/learn">← All topics</Jump>
           <MarkButton key={lang + id} topic={id} lang={lang} lessonFooter />
           {next ? <Jump to={"/learn/" + next.id}>Next topic · {next.title} →</Jump>
