@@ -23,7 +23,7 @@ const mono = localFont({
   src: "../fonts/JetBrainsMono-Regular.woff2",
   display: "swap",
 });
-export const viewport: Viewport = { themeColor: "#09090b", colorScheme: "dark" };
+export const viewport: Viewport = { colorScheme: "dark light" };
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   applicationName: "LOFT",
@@ -42,7 +42,12 @@ async function Preferred({ children }: { children: React.ReactNode }) {
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="theme-color" content="#09090b" />
+        {/* Set the saved palette before the browser paints the streamed shell. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("loft.theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f8f9ff"}}catch{}` }} />
+      </head>
       <body
         className={[mono.variable, sans.variable, display.variable].join(" ")}
       >

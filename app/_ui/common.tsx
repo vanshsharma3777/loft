@@ -1,5 +1,6 @@
 "use client";
 import ContactMenu from "./components/ContactMenu";
+import ThemeToggle from "./components/ThemeToggle";
 import Loader from "./components/Loader";
 import { Account } from "./account";
 import Image from "next/image";
@@ -46,13 +47,13 @@ export function Shell({ children }: { children: ReactNode }) {
     router = useRouter();
   return (
     <div data-lang={lang}>
-      <header>
-        <nav>
-          <Jump to="/" className="brand">
-            <Image src="/loft-icon.png" alt="" width={30} height={34} unoptimized />
+      <header className="sticky top-0 z-10 [border-bottom:1px_solid_var(--edge)] bg-masthead [backdrop-filter:blur(22px)_saturate(150%)]">
+        <nav className="m-auto flex h-[66px] w-[min(1216px,92%)] items-center justify-between gap-[12px] min-[901px]:grid min-[901px]:grid-cols-[1fr_auto_1fr] compact:h-[96px] compact:w-[calc(100%-32px)] compact:flex-wrap compact:gap-0 compact:pt-[8px]">
+          <Jump to="/" className="flex items-center justify-self-start gap-[9px] text-[25px] font-[750] tracking-[-1px] compact:gap-[5px] compact:text-[21px]">
+            <Image src="/loft-icon.png" alt="" width={30} height={34} unoptimized className="compact:h-auto compact:w-[25px]" />
             loft
           </Jump>
-          <div className="links">
+          <div className="flex items-center gap-[14px] text-[14px] text-nav min-[901px]:gap-[36px] compact:order-3 compact:w-full compact:justify-between compact:text-[13px] [&>a]:[border-bottom:2px_solid_transparent] [&>a]:py-[21px] compact:[&>a]:py-[10px]">
             {Object.entries({
               Home: "/",
               Learn: "/learn",
@@ -62,7 +63,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 key={name}
                 to={url}
                 className={
-                  path.split("/")[1] === url.split("/")[1] ? "active" : ""
+                  path.split("/")[1] === url.split("/")[1] ? "nav-link active" : "nav-link"
                 }
               >
                 {name}
@@ -70,8 +71,8 @@ export function Shell({ children }: { children: ReactNode }) {
             ))}
             <ContactMenu key={path} />
           </div>
-          <div className="navActions">
-            <div className="switch">
+          <div className="navActions flex items-center justify-self-end gap-[10px] compact:gap-[6px]">
+            <div className="switch relative grid">
               {switching && <Loader size="inline" label="Switching…" />}
               <select
                 ref={languageControl}
@@ -117,6 +118,7 @@ export function Shell({ children }: { children: ReactNode }) {
               </select>
               {switchError && <span role="alert">Couldn’t switch languages. Please try again.</span>}
             </div>
+            <ThemeToggle />
             <Account />
           </div>
         </nav>
