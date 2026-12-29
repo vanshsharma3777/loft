@@ -1,4 +1,5 @@
 "use client";
+import Lab from "../components/Lab";
 import { useState, type ComponentType, type ReactNode } from "react";
 import { generators, decorators } from "./python";
 import { pythonLessons } from "./python-lessons";
@@ -147,7 +148,7 @@ export default function FlowPlayer({ topic, lines, language, Playback }: { langu
   const names = flow.input?.options && flow.input.names;
   const shown = flow.lines?.(lines, n) ?? lines;
 
-  return <section className="lab flowLab">
+  return <Lab kind="flow">
     <Tabs controls={flow.input?.options ? <label>{flow.input.label}
         <select value={n} onChange={e => setN(Number(e.target.value))}>
           {flow.input.options.map(value => <option key={value} value={value}>{names?.[value] ?? value}</option>)}
@@ -161,14 +162,14 @@ export default function FlowPlayer({ topic, lines, language, Playback }: { langu
           return { line, label: "Line " + (line + 1), text: frames[i].text, scene: <>
             <div className="meter flowHeading">
               <span>Live experiment</span>
-              <span className="flowSteps" aria-hidden="true">
+              <span className="flex max-w-[42%] gap-[4px] [&_i]:h-[3px]! [&_i]:w-[14px]! [&_i]:rounded-[2px] [&_i]:bg-(--flow-step)! [&_i[data-filled=true]]:bg-accent!" aria-hidden="true">
                 {frames.map((_, step) => <i key={step} data-filled={step <= i} />)}
               </span>
             </div>
-            <div className="flow">{frames[i].scene}</div>
+            <div className="flow flex min-h-[246px] min-w-0 flex-1 flex-col justify-center gap-[12px] p-(--inset) [overflow-wrap:anywhere] compact:min-h-[174px] compact:gap-[9px]">{frames[i].scene}</div>
           </> };
         }} /> },
       { label: "How to read", content: <p className="flowGuide">{flow.guide}</p> },
     ]} />
-  </section>;
+  </Lab>;
 }

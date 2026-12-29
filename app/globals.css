@@ -32,8 +32,7 @@
 }
 /* Keep legacy dark surfaces readable until their own migration step. */
 :root,
-:where(.lab,
-  div:has(> .comparisonPicker)) {
+:where(div:has(> .comparisonPicker)) {
   color-scheme: dark;
   --canvas: #080809;
   --wash: none;
@@ -174,7 +173,37 @@
   --lesson-link-edge: #aa9eff45;
   --lesson-link-bg: linear-gradient(145deg, #aa9eff12, transparent), #111116;
 }
+:root {
+  --lab-fill: linear-gradient(160deg, rgb(255 255 255 / .07), rgb(139 124 255 / .05));
+  --lab-edge: rgb(255 255 255 / .14);
+  --lab-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 20px 48px rgb(0 0 0 / .4);
+  --flow-fill: #101014;
+  --flow-shadow: 0 12px 36px #0003;
+  --flow-head: #16161b;
+  --flow-dot: #ffffff14;
+  --flow-canvas: #0d0e12;
+  --flow-step: #363740;
+  --node-edge: #34353e;
+  --node-bg: #191a20;
+  --node-text: #c9cbd6;
+  --node-active: #f1fcff;
+  --node-highlight: #0b272f;
+}
 :root[data-theme="light"] {
+  --lab-fill: var(--feature-fill);
+  --lab-edge: var(--edge);
+  --lab-shadow: var(--card-shadow);
+  --flow-fill: white;
+  --flow-shadow: var(--card-shadow);
+  --flow-head: #f4f3ff;
+  --flow-dot: #5b4ab325;
+  --flow-canvas: #f7f9ff;
+  --flow-step: #d3d2e8;
+  --node-edge: var(--edge);
+  --node-bg: white;
+  --node-text: var(--copy);
+  --node-active: #003847;
+  --node-highlight: #dcf8fb;
   --tag-edge: var(--edge);
   --tag-fill: var(--panel);
   --tag-text: var(--ink);
@@ -284,10 +313,10 @@
   --selection-base: var(--panel);
 }
 
-:root[data-theme="light"] :is(.lab, div:has(> .comparisonPicker)) {
+:root[data-theme="light"] :is(div:has(> .comparisonPicker)) {
   color: var(--ink);
 }
-:root[data-theme="light"] .lab { background-color: var(--panel); }
+
 :root[data-theme="light"] .filters select {
   color: var(--ink);
   border-color: var(--edge);
@@ -305,14 +334,14 @@
 :root[data-theme="light"] .navActions :is(.switch select, .account .primary):is(:hover, :focus-visible, :open) {
   border-color: var(--primary);
 }
-:root[data-theme="light"] :is(.switch,.filters) select::picker(select) {
+:root[data-theme="light"] :is(.switch,.filters,.labhead) select::picker(select) {
   background: linear-gradient(155deg, #fff, #f1f5fffa);
   border-color: var(--glass-edge);
   box-shadow: 0 18px 42px #39326722;
 }
-:root[data-theme="light"] :is(.switch,.filters) select option { color: var(--ink); }
-:root[data-theme="light"] :is(.switch,.filters) select option:is(:hover, :focus-visible) { background: #e8e5ff; }
-:root[data-theme="light"] :is(.switch,.filters) select option:checked {
+:root[data-theme="light"] :is(.switch,.filters,.labhead) select option { color: var(--ink); }
+:root[data-theme="light"] :is(.switch,.filters,.labhead) select option:is(:hover, :focus-visible) { background: #e8e5ff; }
+:root[data-theme="light"] :is(.switch,.filters,.labhead) select option:checked {
   background: linear-gradient(135deg, #d2f4fc, #d4f8ea);
   color: #045565;
 }
@@ -490,12 +519,6 @@ p {
   @apply inline-flex items-center justify-center bg-accent border-accent text-(--on-accent) font-bold px-[19px] py-[10px];
 }
 .primary:hover { @apply bg-white text-black border-white; }
-.lab {
-  position: relative;
-  background: #0c0c0e;
-  border: 1px solid #343438;
-  margin: 24px auto;
-}
 .labhead,
 .deck,
 .readout {
@@ -538,43 +561,6 @@ input[type="range"] {
 .scene {
   border-left: 1px solid var(--edge);
   background: radial-gradient(color-mix(in srgb, var(--yellow) 32%, transparent) 1px, transparent 1px) center/16px 16px;
-}
-.stack {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 5px;
-  position: relative;
-  margin: 6px 0 16px;
-}
-.block {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: min(68%, 290px);
-  background: var(--primary);
-  font: bold 14px var(--mono);
-  color: #080809;
-  padding: 0 12px;
-  box-shadow: inset 0 -3px #0003;
-}
-.block span {
-  font-size: 10px;
-  min-width: 40px;
-}
-.block span:last-child {
-  text-align: right;
-}
-.block[data-visible="false"] {
-  opacity: 0;
-  transform: translateY(-12px);
-}
-.stack strong {
-  position: absolute;
-  top: 40%;
-  font: 18px var(--mono);
-  color: var(--primary);
 }
 .readout {
   border-bottom: 1px solid var(--edge);
@@ -742,11 +728,6 @@ pre {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .block {
-    transition:
-      transform 0.24s ease-out,
-      opacity 0.2s;
-  }
   button,
   a,
   select,
@@ -778,9 +759,6 @@ pre {
   .scene {
     border: 0;
     border-top: 1px solid var(--edge);
-  }
-  .lab {
-    margin: 16px auto;
   }
   .labhead,
   .deck,
@@ -814,9 +792,6 @@ pre {
   }
   .code {
     font-size: 12px;
-  }
-  .stack {
-    margin: 2px 0 10px;
   }
   .readout {
     font-size: 11px;
@@ -871,20 +846,8 @@ pre {
 .guide summary {
   width: fit-content;
 }
-.scene {
-  display: flex;
-  flex-direction: column;
-}
-.stack {
-  flex: 1;
-  justify-content: center;
-}
 @media (max-width: 760px) {
 
-  .lab {
-    display: flex;
-    flex-direction: column;
-  }
   .labhead {
     order: -2;
   }
@@ -909,13 +872,6 @@ pre {
   }
   .lab .guide {
     padding: 9px 12px;
-  }
-  .stack .block {
-    max-height: 28px;
-  }
-  .stack {
-    min-height: unset !important;
-    padding-block: 6px;
   }
   .readout {
     border: 0;
@@ -1048,17 +1004,10 @@ main:has(.compare) > small { color: var(--yellow) }
 
 /* The value players share the recursion player's code pane and controls. */
 .valuesLab .labhead { flex-wrap: wrap }
-.valueControls, .valueBoxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.valueControls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
 .valueControls { flex: 1; max-width: 490px }
 .valueControls label { flex-wrap: wrap; gap: 4px 12px; white-space: nowrap }
 .valueControls input[type="range"] { flex: 1; min-width: 70px; width: 100%; max-width: 145px }
-.valueBoxes {
-  flex: 1;
-  align-content: center;
-  padding: 20px;
-  gap: 12px;
-  font: 14px/1.5 var(--mono), monospace;
-}
 .valueBox, .valueOutput {
   border: 1px solid var(--edge);
   background: var(--panel);
@@ -1066,7 +1015,7 @@ main:has(.compare) > small { color: var(--yellow) }
 }
 .valueBox > strong { display: block; font-size: 22px; white-space: nowrap }
 .valueBox strong span { font-weight: normal; font-size: 16px }
-.valueBox[data-changed="true"] { color: #080809; background: var(--primary); border-color: var(--primary) }
+.valueBox[data-changed="true"] { color: var(--path-text); background: var(--primary); border-color: var(--primary) }
 .valueOutput { grid-column: 1/-1; display: flex; justify-content: space-between; color: var(--muted) }
 .valueOutput[data-ready="true"] { color: var(--green); border-color: currentColor }
 @media (prefers-reduced-motion: no-preference) {
@@ -1078,7 +1027,6 @@ main:has(.compare) > small { color: var(--yellow) }
   .valueControls { flex-basis: 100%; max-width: none }
   .valueControls label { flex-direction: column; align-items: stretch; gap: 0 }
   .valueControls input[type="range"] { flex: none; max-width: none; height: 26px }
-  .valueBoxes { gap: 7px; padding: 10px 12px; font-size: 12px }
   .valueBox, .valueOutput { padding: 6px 10px }
   .valueBox > strong { font-size: 18px }
   .valueBox strong span { font-size: 14px }
@@ -1259,18 +1207,11 @@ main:has(.compare) > small { color: var(--yellow) }
 }
 /* Glass search bar */
 /* Liquid glass visualizer */
-.lab { border: 1px solid rgb(255 255 255 / .14); border-radius: 24px; background: linear-gradient(160deg, rgb(255 255 255 / .07), rgb(139 124 255 / .05)); backdrop-filter: blur(20px) saturate(160%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 20px 48px rgb(0 0 0 / .4); overflow: hidden; }
 .flowGuide { padding: 8px 24px 24px; }
-.flowLab {
-  --inset: clamp(14px, 2vw, 24px);
-  border-radius: 18px;
-  background: #101014;
-  box-shadow: 0 12px 36px #0003;
-}
 .flowLab .labhead {
   flex-wrap: wrap;
   padding: 14px var(--inset);
-  background: #16161b;
+  background: var(--flow-head);
 }
 
 .flowLab .labhead label { flex-wrap: wrap; gap: 10px; min-width: 0; }
@@ -1280,21 +1221,7 @@ main:has(.compare) > small { color: var(--yellow) }
 .flowLab .bench > * { min-width: 0; }
 .flowLab .bench .meter { padding: 16px var(--inset) 0; font: 12px/1.5 var(--mono); }
 .flowLab .scene {
-  background: radial-gradient(#ffffff14 1px, transparent 1px) center / 16px 16px, #0d0e12;
-}
-.flowSteps { display: flex; gap: 4px; max-width: 42%; }
-.flowSteps i { width: 14px; height: 3px; border-radius: 2px; background: #363740; }
-.flowSteps i[data-filled="true"] { background: var(--primary); }
-.flow {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  min-width: 0;
-  min-height: 246px;
-  padding: var(--inset);
-  overflow-wrap: anywhere;
+  background: radial-gradient(var(--flow-dot) 1px, transparent 1px) center / 16px 16px, var(--flow-canvas);
 }
 .node {
   display: flex;
@@ -1304,16 +1231,16 @@ main:has(.compare) > small { color: var(--yellow) }
   gap: 6px 14px;
   padding: 14px 16px;
   min-width: 0;
-  border: 1px solid #34353e;
+  border: 1px solid var(--node-edge);
   border-radius: 10px;
-  background: #191a20;
-  color: #c9cbd6;
+  background: var(--node-bg);
+  color: var(--node-text);
   font: 13px/1.55 var(--mono);
   transition: background-color .2s, border-color .2s, box-shadow .2s;
 }
 .node[data-on="true"] {
-  color: #f1fcff;
-  background: #0b272f;
+  color: var(--node-active);
+  background: var(--node-highlight);
   border-color: var(--primary);
   box-shadow: inset 3px 0 var(--primary), 0 4px 16px #00d5f510;
 }
@@ -1335,7 +1262,6 @@ main:has(.compare) > small { color: var(--yellow) }
   .flowLab .deck button, .flowLab .deck select { padding-inline: 5px; font-size: 11px; }
   .flowLab .source .code { max-height: 205px; }
   .flowLab .bench .meter { padding-top: 10px; }
-  .flow { min-height: 174px; gap: 9px; }
   .node { padding: 10px 12px; font-size: 12px; }
   .node strong { font-size: 13px; }
 }
@@ -1471,7 +1397,7 @@ html:has(.largeCode[open]) { overflow: hidden; }
 }
 
 /* Function calls and case selection */
-.labhead label select { margin-left: 10px; padding: 8px 14px; color: white; }
+.labhead label select { margin-left: 10px; padding: 8px 14px; color: var(--search-text); }
 .callDiagram, .caseDiagram {
   width: min(100%, 380px);
   margin: 18px auto;

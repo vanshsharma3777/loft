@@ -1,4 +1,5 @@
 "use client";
+import Lab from "./components/Lab";
 import { buildTrace, recursionLine, visualizerFor, type Experiment, type ValueFrame } from "@/lib/visualizers";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "./common";
@@ -20,7 +21,7 @@ function RecursionPlayer({
   const load = useCallback(() => api.visualize(n), [n]);
 
   return (
-    <section className="lab">
+    <Lab kind="stack">
       <div className="labhead">
         <div>
           <small>
@@ -73,7 +74,7 @@ function RecursionPlayer({
           answer back to the one below.
         </p>
       </details>
-    </section>
+    </Lab>
   );
 }
 function RecursionPlayback({
@@ -113,13 +114,13 @@ function RecursionPlayback({
             </span>
           </div>
           <div
-            className="stack"
+            className="relative m-[6px_0_16px] flex flex-1 flex-col-reverse items-center justify-center gap-[5px] compact:m-[2px_0_10px] compact:min-h-[unset]! compact:py-[6px] [&_strong]:absolute [&_strong]:top-[40%] [&_strong]:text-accent [&_strong]:[font:18px_var(--mono)]"
             style={{ minHeight: Math.max(166, peak * 29 + 12) }}
           >
             {Array.from({ length: peak }, (_, i) => (
               <div
                 key={i}
-                className="block"
+                className="flex w-[min(68%,290px)] items-center justify-between bg-accent px-[12px] text-(--path-text) shadow-[inset_0_-3px_#0003] [font:bold_14px_var(--mono)] data-[visible=false]:opacity-0 data-[visible=false]:[transform:translateY(-12px)] motion-safe:[transition:transform_.24s_ease-out,opacity_.2s] compact:max-h-[28px] [&_span]:min-w-[40px] [&_span]:text-[10px] [&_span:last-child]:text-right"
                 data-depth={i % 4}
                 data-visible={i < state.length}
                 aria-hidden={i >= state.length}
@@ -187,7 +188,7 @@ function Playback({ home = false, initial = 0, count, lines, speed, setSpeed, re
           </div>
           <Code lines={lines} active={step.line} />
         </div>
-        <div className="scene">
+        <div className="scene flex flex-col">
           {step.scene}
         </div>
       </div>
@@ -256,7 +257,7 @@ function ValuePlayer({ lines, experiment }: {
   const trace = buildTrace(experiment, lines, lang, first, second);
 
   return (
-    <section className="lab valuesLab">
+    <Lab kind="values">
       <div className="labhead">
         <small><i /> Live experiment</small>
         <div className="valueControls">
@@ -288,7 +289,7 @@ function ValuePlayer({ lines, experiment }: {
         <p>{experiment.guide(lang, second)}</p>
         <p>A dash means there is no value here yet or the name is no longer in use. Move a slider to start again.</p>
       </details>
-    </section>
+    </Lab>
   );
 }
 
@@ -296,7 +297,7 @@ function ValueBoxes({ frame, previous }: { frame: ValueFrame; previous?: ValueFr
   return (
     <>
       <div className="meter"><span>Values</span><span>{frame.calculation}</span></div>
-      <div className="valueBoxes">
+      <div className="grid flex-1 grid-cols-2 content-center gap-[12px] p-[20px] [font:14px/1.5_var(--mono),monospace] compact:gap-[7px] compact:px-[12px] compact:py-[10px] compact:text-[12px]">
         {Object.entries(frame.values).map(([name, value]) => {
           const old = previous?.values[name];
           const changed = value !== null && value !== old;
