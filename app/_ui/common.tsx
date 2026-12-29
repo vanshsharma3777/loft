@@ -124,9 +124,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
       </header>
       <main>{children}</main>
-      <footer className="flex w-full justify-center!">
-        <Visitors />
-      </footer>
+      <Visitors showStats={path === "/"} />
     </div>
   );
 }

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 type Stats = { total: number; online: number; seconds: number; totalSeconds: number };
-export default function Visitors() {
+export default function Visitors({ showStats }: { showStats: boolean }) {
   const [stats, setStats] = useState<Stats | null>(null);
 
   useEffect(() => {
@@ -20,11 +20,12 @@ export default function Visitors() {
     return () => clearInterval(timer);
   }, []);
 
-  if (!stats) return null;
+  if (!showStats || !stats) return null;
   return (
-    <p aria-live="off">
-      🟢 {stats.online} online · {stats.total} visitors · average visit {Math.floor(stats.seconds / 60)}m {stats.seconds % 60}s
-      {" "}
-    </p>
+    <footer className="flex w-full justify-center!">
+      <p aria-live="off">
+        🟢 {stats.online} online · {stats.total} visitors · average visit {Math.floor(stats.seconds / 60)}m {stats.seconds % 60}s
+      </p>
+    </footer>
   );
 }
