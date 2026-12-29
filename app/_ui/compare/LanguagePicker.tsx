@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { languages, names, type Lang } from "../api";
-import styles from "./LanguagePicker.module.css";
 
 export default function LanguagePicker({ topic, lang, available }: {
   topic: string;
@@ -51,3 +50,9 @@ export default function LanguagePicker({ topic, lang, available }: {
     </div>
   );
 }
+
+const styles = {
+  picker: "pick-picker [margin-top:22px]! [width:fit-content]! [max-width:100%]! [scroll-margin-top:120px]! [&_button]:[border:1px_solid_rgb(0_213_245_/_30%)]! [&_button]:[background:linear-gradient(120deg,rgb(0_213_245_/_10%),rgb(139_124_255_/_7%))]! [&_button]:[border-radius:14px]! [&_button]:[box-shadow:inset_0_1px_rgb(255_255_255_/_10%)]! [&_button]:flex! [&_button]:w-full! [&_button]:items-center! [&_button]:justify-center! [&_button]:[color:var(--primary)]! [&_button]:[gap:12px]! [&_button]:[min-height:46px]! [&_button]:[white-space:normal]! [&_svg]:[flex:none]! [&_button[aria-expanded=true]_span]:[transform:rotate(180deg)]! [&_button:is(:hover,:focus-visible):enabled]:[border-color:var(--primary)]! [&_button:disabled]:[color:var(--compare-disabled)]! [&_button:disabled]:[opacity:1]! [&_button:disabled]:[border-color:var(--edge)]! [@media(max-width:_480px)]:w-full! [@media(max-width:_480px)]:[&_button]:[font-size:12px]! [@media(max-width:_480px)]:[&_button]:[gap:7px]! [@media(max-width:_480px)]:[&_button]:[padding-inline:8px]!",
+  options: "pick-options [border:1px_solid_rgb(0_213_245_/_30%)]! [background:linear-gradient(120deg,rgb(0_213_245_/_10%),rgb(139_124_255_/_7%))]! [border-radius:14px]! [box-shadow:inset_0_1px_rgb(255_255_255_/_10%)]! [padding:8px]! [margin-top:8px]! [background-color:var(--compare-inset)]! [&_small]:[padding:8px_10px]! [&_a]:flex! [&_a]:justify-between! [&_a]:items-center! [&_a]:[padding:10px]! [&_a]:[border-radius:8px]! [&_a]:[font:14px/1.6_var(--mono),monospace]! [&_a]:[min-height:44px]! [&_div]:flex! [&_div]:justify-between! [&_div]:items-center! [&_div]:[padding:10px]! [&_div]:[border-radius:8px]! [&_div]:[font:14px/1.6_var(--mono),monospace]! [&_div]:[min-height:44px]! [&_div]:[color:var(--muted)]! [&_div_span]:[font-size:12px]! [&_a:is(:hover,:focus-visible)]:[background:rgb(139_124_255_/_15%)]!",
+  note: "pick-note [margin-top:8px]! [color:var(--muted)]! [font-size:14px]!",
+} as const;

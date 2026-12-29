@@ -30,9 +30,7 @@
 * {
   box-sizing: border-box;
 }
-/* Keep legacy dark surfaces readable until their own migration step. */
-:root,
-:where(div:has(> .comparisonPicker)) {
+:root {
   color-scheme: dark;
   --canvas: #080809;
   --wash: none;
@@ -202,7 +200,39 @@
   --progress-slot: rgb(255 255 255 / .1);
   --progress-card: rgb(255 255 255 / .04);
 }
+:root {
+  --compare-edge: #ffffff21;
+  --compare-fill: linear-gradient(125deg, #ffffff09, #9382ff06), #101014;
+  --compare-inset: #101015;
+  --compare-code: #0c0d11;
+  --compare-results: #15151c;
+  --compare-violet: #baafff;
+  --compare-label: #c8c8d4;
+  --compare-small: #bcbcc9;
+  --compare-description: #dedee7;
+  --compare-note: #bfbfce;
+  --compare-help: #bcbcca;
+  --compare-cell: #d1d1dc;
+  --compare-disabled: #b5b5c2;
+  --compare-run: #031113;
+  --compare-active: #00d5f513;
+}
 :root[data-theme="light"] {
+  --compare-edge: var(--edge);
+  --compare-fill: var(--feature-fill);
+  --compare-inset: var(--panel);
+  --compare-code: #fcfcff;
+  --compare-results: white;
+  --compare-violet: var(--purple);
+  --compare-label: var(--copy);
+  --compare-small: var(--muted);
+  --compare-description: var(--ink);
+  --compare-note: var(--copy);
+  --compare-help: var(--copy);
+  --compare-cell: var(--ink);
+  --compare-disabled: var(--muted);
+  --compare-run: white;
+  --compare-active: #d7f8ff;
   --progress-panel: var(--feature-fill);
   --progress-shadow: var(--card-shadow);
   --progress-track: #e2e0f5;
@@ -336,9 +366,7 @@
   --selection-base: var(--panel);
 }
 
-:root[data-theme="light"] :is(div:has(> .comparisonPicker)) {
-  color: var(--ink);
-}
+
 
 :root[data-theme="light"] .filters select {
   color: var(--ink);
@@ -357,14 +385,14 @@
 :root[data-theme="light"] .navActions :is(.switch select, .account .primary):is(:hover, :focus-visible, :open) {
   border-color: var(--primary);
 }
-:root[data-theme="light"] :is(.switch,.filters,.labhead) select::picker(select) {
+:root[data-theme="light"] :is(.switch,.filters,.labhead,.comparisonPicker) select::picker(select) {
   background: linear-gradient(155deg, #fff, #f1f5fffa);
   border-color: var(--glass-edge);
   box-shadow: 0 18px 42px #39326722;
 }
-:root[data-theme="light"] :is(.switch,.filters,.labhead) select option { color: var(--ink); }
-:root[data-theme="light"] :is(.switch,.filters,.labhead) select option:is(:hover, :focus-visible) { background: #e8e5ff; }
-:root[data-theme="light"] :is(.switch,.filters,.labhead) select option:checked {
+:root[data-theme="light"] :is(.switch,.filters,.labhead,.comparisonPicker) select option { color: var(--ink); }
+:root[data-theme="light"] :is(.switch,.filters,.labhead,.comparisonPicker) select option:is(:hover, :focus-visible) { background: #e8e5ff; }
+:root[data-theme="light"] :is(.switch,.filters,.labhead,.comparisonPicker) select option:checked {
   background: linear-gradient(135deg, #d2f4fc, #d4f8ea);
   color: #045565;
 }
