@@ -28,10 +28,10 @@ export default function Code({
                       key={j}
                       className={
                         s === "fact"
-                          ? "function"
+                          ? "text-success"
                           : /^\d/.test(s)
-                            ? "number"
-                            : "keyword"
+                            ? "text-[color:var(--yellow)]"
+                            : "text-accent"
                       }
                     >
                       {s}
@@ -43,7 +43,7 @@ export default function Code({
             </code>
           </>
         );
-        const className = "line" + (active === i || changed.includes(i) ? " selected" : "");
+        const className = active === i || changed.includes(i) ? "line selected" : "line";
         return choose && lines[i][1] ? (
           <button
             key={i}

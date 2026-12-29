@@ -10,7 +10,7 @@ const ActionSlot = createContext<HTMLDivElement | null>(null);
 export function ChapterRow({ heading, children }: { heading: ReactNode; children: ReactNode }) {
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   return <>
-    <div className="chapterRow">
+    <div className="chapterRow mb-[16px] flex items-center justify-between gap-[10px] [&>div]:flex-none [&_h2]:m-0! [@media(max-width:480px)]:[&_h2]:text-[26px]! [@media(max-width:480px)]:[&_h2]:gap-[8px]!">
       {heading}
       <div ref={setSlot} />
     </div>
@@ -50,7 +50,7 @@ export default function Expand({ title, children, large, showButton = true, edit
 
   const slot = useContext(ActionSlot);
   const action = (
-      <button type="button" className={[expandControl, "expandButton [@media(max-width:480px)]:in-[.chapterRow]:px-[8px]!"].join(" ")} ref={trigger} onClick={expand}
+      <button type="button" className={[expandControl, "expandButton [.expandable>&]:m-[0_0_8px_auto] [@media(max-width:480px)]:in-[.chapterRow]:px-[8px]!"].join(" ")} ref={trigger} onClick={expand}
         aria-label={"Expand " + title} aria-haspopup="dialog">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
@@ -59,9 +59,9 @@ export default function Expand({ title, children, large, showButton = true, edit
       </button>
   );
   return (
-    <div className={editor ? "expandable editPanel" : "expandable"}>
+    <div className={editor ? "expandable min-w-0 editPanel" : "expandable min-w-0"}>
       {showButton && (slot ? createPortal(action, slot) : action)}
-      <div ref={panel} className="inlineCode" onClick={event => {
+      <div ref={panel} className="[&_.code]:cursor-zoom-in [&_.code_.line]:cursor-zoom-in!" onClick={event => {
         if (!(event.target instanceof Element) || !event.target.closest(".code, textarea")) return;
         if (event.target instanceof HTMLTextAreaElement && event.target.selectionStart !== event.target.selectionEnd) return;
         if (!window.getSelection()?.isCollapsed) return;
