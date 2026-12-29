@@ -59,9 +59,9 @@ export default function Catalog({ compact = false, tracks }: {
       <>
         {userId && loaded && <p>{count} of {ready.length} done <progress value={count} max={ready.length} /></p>}
         {!compact && (
-          <div className="filters">
-            <input type="search" aria-label="Search topics" placeholder="Search topics…" value={query} onChange={e => search(e.target.value)} />
-            <select aria-label="Level" value={level} onChange={e => setLevel(e.target.value)}>
+          <div className="filters flex flex-wrap items-center gap-[12px] compact:gap-[6px]">
+            <input className="m-0! min-w-[220px]! flex-1 rounded-[14px]! [border:1px_solid_var(--search-edge)]! [background:var(--search-fill)]! px-[18px]! py-[12px]! text-(--search-text)! shadow-(--search-shadow) [backdrop-filter:blur(18px)_saturate(180%)] [transition:border-color_.2s,box-shadow_.2s]! compact:basis-full light:placeholder:text-muted [&:is(:hover,:focus-visible)]:border-(--search-hover-edge)! [&:is(:hover,:focus-visible)]:shadow-(--search-hover-shadow)" type="search" aria-label="Search topics" placeholder="Search topics…" value={query} onChange={e => search(e.target.value)} />
+            <select className="compact:flex-1" aria-label="Level" value={level} onChange={e => setLevel(e.target.value)}>
               <option value="">All levels</option>
               <option>Beginner</option>
               <option>Intermediate</option>
@@ -70,9 +70,9 @@ export default function Catalog({ compact = false, tracks }: {
         )}
         {!shown.length && <p role="status">No topics match. Try another search.</p>}
         {topicGroups(shown).map(([group, items]) => (
-          <section className="topicGroup catalogGroup" key={group}>
-            <h2>{group}</h2>
-            <div className="topics">
+          <section className="catalogGroup my-[32px] [.catalogGroup+&]:mt-[clamp(44px,4vw,60px)]" key={group}>
+            <h2 className="mb-[16px]! flex items-center gap-[16px] after:h-px after:flex-1 after:bg-edge">{group}</h2>
+            <div className="my-[22px] grid grid-cols-3 items-stretch gap-[24px] [@media(max-width:940px)]:grid-cols-2 compact:grid-cols-[100%]!">
               {items.map(t => {
                 const meta = info[t.id];
                 return (
@@ -85,12 +85,12 @@ export default function Catalog({ compact = false, tracks }: {
                           <p>{lang === "python" && t.id === "polymorphism"
                             ? "Let one checkout function calculate delivery fees for different orders."
                             : lang === "rust" ? rustDescriptions[t.id] : meta?.[2]}</p>
-                          <div className="meter">Open lesson <b>→</b></div>
+                          <div className="meter mt-[24px] [border-top:1px_solid_var(--edge)] pt-[16px] text-(--glass-text)!">Open lesson <b>→</b></div>
                         </Jump>
                         {loaded && <MarkButton topic={t.id} lang={lang} initial={done.includes(t.id)} onSaved={() => refresh(n => n + 1)} />}
                       </>
                     ) : (
-                      <div className="topic soon"><h3>{t.title}</h3><small>Planned</small></div>
+                      <div className="topic opacity-55 [&_small]:mt-[8px] [&_small]:text-muted!"><h3>{t.title}</h3><small>Planned</small></div>
                     )}
                   </TopicCard>
                 );
