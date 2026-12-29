@@ -42,8 +42,8 @@ export default function MarkButton({ topic, lang, initial, onSaved, lessonFooter
   }
 
   return <div className="mark">
-    <button type="button" role="checkbox" aria-checked={done} disabled={busy} data-busy={busy} onClick={toggle}>
-      <span aria-hidden>{done ? "✓" : ""}</span>
+    <button className="inline-flex items-center gap-[8px] aria-checked:text-success! aria-checked:border-success!" type="button" role="checkbox" aria-checked={done} disabled={busy} data-busy={busy} onClick={toggle}>
+      <span className="size-[20px] rounded-full [border:2px_solid_currentColor] text-center leading-[16px]" aria-hidden>{done ? "✓" : ""}</span>
       {lessonFooter ? (done ? "Completed" : "Mark as completed") : (done ? "Done" : "Mark as done")}
     </button>
     {error && <small role="alert" className="error">Could not save. Try again.</small>}

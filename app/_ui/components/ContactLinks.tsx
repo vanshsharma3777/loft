@@ -26,14 +26,19 @@ const contacts = [
   },
 ];
 
-export default function ContactLinks() {
+export default function ContactLinks({ menu = false }: { menu?: boolean }) {
   return (
-    <ul>
+    <ul className={menu
+      ? "m-0 list-none rounded-[18px] [border:1px_solid_var(--menu-edge)] [background:var(--contact-fill)] p-[6px] [backdrop-filter:blur(24px)_saturate(180%)] shadow-(--contact-shadow) motion-safe:animate-[contactReveal_.18s_ease-out]"
+      : "m-0 flex list-none flex-wrap items-center gap-x-[clamp(14px,2vw,28px)] p-0 [@media(max-width:830px)]:justify-center [@media(max-width:520px)]:w-full [@media(max-width:520px)]:justify-between! [@media(max-width:520px)]:gap-0"}>
       {contacts.map(({ name, href, icon }) => {
         const external = href.startsWith("https:");
         return (
           <li key={name}>
-            <a href={href} target={external ? "_blank" : undefined}
+            <a className={menu
+              ? "flex min-h-[44px]! items-center gap-[12px] rounded-[12px] border-0! px-[14px]! py-0! text-(--contact-link)! [font:500_13px/1.4_var(--mono),monospace]! [&_svg]:size-[16px] [&:is(:hover,:focus-visible)]:text-accent! [&:is(:hover,:focus-visible)]:[background:var(--menu-hover)] [&:is(:hover,:focus-visible)]:shadow-[inset_0_1px_#ffffff33]"
+              : "flex min-h-[40px] items-center gap-[7px] text-(--footer-link)! hover:text-accent! focus-visible:text-accent! motion-safe:[transition:color_.2s]! [&_svg]:size-[15px] [@media(max-width:520px)]:text-[12px] [@media(max-width:520px)]:[&_svg]:hidden"}
+              href={href} target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
               aria-label={external ? name + " (opens in a new tab)" : "Email Vansh Sharma"}>
               <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor">{icon}</svg>

@@ -124,7 +124,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
       </header>
       <main>{children}</main>
-      <footer style={{ display: "flex", justifyContent: "center", width: "100%" }}>
+      <footer className="flex w-full justify-center!">
         <Visitors />
       </footer>
     </div>

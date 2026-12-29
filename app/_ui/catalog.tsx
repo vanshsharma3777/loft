@@ -4,6 +4,7 @@ import { api, names, type Lang } from "./api";
 import { Load, Jump, useLang } from "./common";
 import { authClient } from "./account";
 import { topicGroups } from "./topic-groups";
+import TopicCard from "./components/TopicCard";
 import MarkButton from "./mark";
 
 const rustDescriptions: Record<string, string> = {
@@ -75,7 +76,7 @@ export default function Catalog({ compact = false, tracks }: {
               {items.map(t => {
                 const meta = info[t.id];
                 return (
-                  <div key={t.id} className="topicCard">
+                  <TopicCard key={t.id}>
                     {t.available ? (
                       <>
                         <Jump className="topic" to={"/learn/" + t.id}>
@@ -91,7 +92,7 @@ export default function Catalog({ compact = false, tracks }: {
                     ) : (
                       <div className="topic soon"><h3>{t.title}</h3><small>Planned</small></div>
                     )}
-                  </div>
+                  </TopicCard>
                 );
               })}
             </div>
