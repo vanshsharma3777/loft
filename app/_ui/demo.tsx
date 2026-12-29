@@ -1,4 +1,5 @@
 "use client";
+import HomeSection from "./components/HomeSection";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -72,25 +73,25 @@ function Featured({ examples, comparison, frames, lang }: Props & { lang: Lang }
   const broken = demo.breakCode(full);
   return (
     <>
-      <div className="homeIntro">
-        <section className="hero">
-          <h1>
+      <div className="homeIntro relative isolate flow-root before:pointer-events-none before:absolute before:inset-[-34px_0_0] before:-z-1 before:[background-image:var(--hero-grid)] before:[background-size:48px_48px] after:pointer-events-none after:absolute after:inset-[-34px_0_0] after:-z-1 after:[background:var(--sparkles)] after:opacity-0 motion-safe:after:animate-[sparkle_1.6s_ease-out_both] [&>.lab]:max-w-[928px]">
+        <section className="hero text-center [&>p]:m-[0_auto_30px]! [&>p]:max-w-[660px]! [&>p]:text-[17px]! [&>p]:text-balance compact:[&>p]:mb-[16px]! compact:[&>p]:text-[14px]! compact:[&>p]:leading-[1.5]! [@media(min-width:761px)_and_(max-height:800px)]:[&>p]:mb-[16px]! motion-safe:[&>*]:animate-[rise_.46s_ease-out_backwards] motion-safe:[&>:nth-child(2)]:[animation-delay:.06s]! motion-safe:[&>p:last-child]:[animation-delay:.18s]!">
+          <h1 className="m-[35px_auto_16px]! [background:none]! text-[clamp(42px,6vw,84px)]! leading-[1.1]! text-(--hero-text)! [-webkit-text-fill-color:currentColor]! compact:text-[clamp(34px,11vw,56px)]! [&_strong]:inline-block [&_strong]:[font-weight:inherit] compact:[&_strong]:block">
             <strong><span>L</span>earn. <span>O</span>bserve.</strong>{" "}
             <strong><span>F</span>eel. <span>T</span>ry.</strong>
           </h1>
           <p>At loft, you learn one idea and watch the code run line by line.
             Change an input to get a feel for how it works. Then try a challenge on your own.</p>
-          <small>{names[lang]} / {lang === "rust" ? "Ownership and Borrowing" : lesson?.title ?? "Live example"}</small>
-          {lang === "rust" && <div className="switcher" style={{ justifyContent: "center", marginTop: 12 }} role="group" aria-label="Rust example">
+          <small className="mx-auto w-fit max-w-full rounded-[999px] [border:1px_solid_var(--hero-edge)] [background:var(--hero-badge)] px-[16px] py-[8px] text-balance text-accent! shadow-(--hero-shadow) [backdrop-filter:blur(14px)_saturate(160%)] motion-safe:[animation-delay:.12s]! [@media(max-width:420px)]:px-[12px] [@media(max-width:420px)]:text-[11px]! [@media(max-width:420px)]:tracking-[.7px]!">{names[lang]} / {lang === "rust" ? "Ownership and Borrowing" : lesson?.title ?? "Live example"}</small>
+          {lang === "rust" && <div className="switcher mt-[12px] justify-center motion-safe:[animation-delay:.12s]! motion-safe:focus-within:animate-none!" role="group" aria-label="Rust example">
             <button aria-pressed={!borrow} onClick={() => setBorrow(false)}>Ownership</button>
             <button aria-pressed={borrow} onClick={() => setBorrow(true)}>Borrowing</button>
           </div>}
           <p aria-live="polite">{lesson ? demo.intro : "This example is unavailable right now. You can still open the lessons below."}</p>
         </section>
         {lesson && <Player key={lesson.id} lines={lesson.lines} topic={lesson.id} initialFrames={frames} home />}
-        <div className="start"><Jump to="/learn" className="primary">Start learning →</Jump></div>
+        <div className="m-[24px_0_64px] text-center"><Jump to="/learn" className="primary px-[26px]! py-[13px]!">Start learning →</Jump></div>
       </div>
-      {compare?.length ? <section className="band">
+      {compare?.length ? <HomeSection>
         <small>01 / Compare</small>
         <h2>One problem, different languages.</h2>
         <p>Two tickets cost 40 each. See how each language stores the price and quantity, then multiplies them.</p>
@@ -106,31 +107,31 @@ function Featured({ examples, comparison, frames, lang }: Props & { lang: Lang }
             <p><Link href={"/learn/variables?lang=" + lang + "&compare=choose#compare"}>Compare with another language →</Link></p>
           </aside>
         </div>
-      </section> : null}
+      </HomeSection> : null}
       {lesson && <>
-        <section className="band">
+        <HomeSection>
           <small>02 / Predict</small>
           <h2>Guess the output.</h2>
           <p>Read the original {lesson.title} example. What will it print?</p>
           <Predict showExpandButton={false} key={lesson.id} lesson={lesson} lines={lesson.lines} />
-        </section>
-        <section className="band">
+        </HomeSection>
+        <HomeSection>
           <small>03 / Break it</small>
           <h2>{demo.problem}</h2>
           <p>{demo.hint}</p>
           <Editor key={lesson.id} topic={"home-" + lesson.id} initial={broken} restored={full} language={lang} />
-        </section>
-        <section className="band">
+        </HomeSection>
+        <HomeSection>
           <small>How it works</small>
           <h2>Five steps to learn a new idea.</h2>
-          <div className="loop">
+          <div className="mt-[26px] flex flex-wrap items-center gap-[12px] [&_small]:mb-[6px]">
             {["Problem", "Predict", "Watch", "Change", "Fix"].map((label, i) => (
-              <Jump key={label} to={"/learn/" + lesson.id + "#" + ["overview", "predict", "visualize", "practice", "fix"][i]}>
+              <Jump className="min-w-[120px] flex-1 [border-left:2px_solid_var(--primary)] bg-panel p-[14px] text-accent! motion-safe:relative motion-safe:[transition:transform_.2s,border-color_.2s]! motion-safe:after:absolute motion-safe:after:inset-[auto_0_0] motion-safe:after:h-[2px] motion-safe:after:origin-left motion-safe:after:[background:linear-gradient(90deg,var(--primary),var(--purple))] motion-safe:after:[transform:scaleX(0)] motion-safe:after:[transition:transform_.25s_ease-out] motion-safe:[&:is(:hover,:focus-visible)]:after:[transform:scaleX(1)] motion-safe:[&:is(:hover,:focus-visible)]:[transform:translateY(-3px)]" key={label} to={"/learn/" + lesson.id + "#" + ["overview", "predict", "visualize", "practice", "fix"][i]}>
                 <small>0{i + 1}</small>{label} ↗
               </Jump>
             ))}
           </div>
-        </section>
+        </HomeSection>
       </>}
     </>
   );
