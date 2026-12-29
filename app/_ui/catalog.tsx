@@ -6,6 +6,17 @@ import { authClient } from "./account";
 import { topicGroups } from "./topic-groups";
 import TopicCard from "./components/TopicCard";
 import MarkButton from "./mark";
+import { useMisses } from "./misses";
+
+function Retries({topics, user, lang}: {topics: Topics; user?: string; lang: Lang}) {
+  const { lines } = useMisses(user, lang, topics.map(topic => topic.id));
+  if (!lines.some(line => line !== null)) return null;
+  return <section className="my-6 grid gap-3 rounded-2xl border border-edge p-5">
+    <h2>Retry predictions</h2>
+    {topics.map((topic, i) => lines[i] !== null &&
+      <Jump key={topic.id} to={"/learn/" + topic.id + "#predict"}>{topic.title} · Line {lines[i] + 1} →</Jump>)}
+  </section>;
+}
 
 const rustDescriptions: Record<string, string> = {
   "variables": "Two tickets cost 40 each. What is the bill?",
@@ -40,7 +51,7 @@ export default function Catalog({ compact = false, tracks }: {
   const [query, search] = useState("");
   const [level, setLevel] = useState("");
   const lang = useLang();
-  const { data } = authClient.useSession();
+  const { data, isPending } = authClient.useSession();
   const userId = data?.user.id;
   const initial = tracks?.[lang];
   const [revision, refresh] = useState(0);
@@ -68,6 +79,7 @@ export default function Catalog({ compact = false, tracks }: {
             </select>
           </div>
         )}
+        {!compact && !isPending && <Retries topics={ready} user={userId} lang={lang}/>}
         {!shown.length && <p role="status">No topics match. Try another search.</p>}
         {topicGroups(shown).map(([group, items]) => (
           <section className="catalogGroup my-[32px] [.catalogGroup+&]:mt-[clamp(44px,4vw,60px)]" key={group}>

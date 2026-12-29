@@ -23,6 +23,9 @@ import Code from "./code";
 import Comparison from "./components/Comparison";
 import { hasComparison } from "@/lib/content/common/comparisons";
 import LanguagePicker from "./compare/LanguagePicker";
+import { authClient } from "./account";
+import { useMisses } from "./misses";
+import { Replay } from "./replay";
 
 type Neighbors = ReturnType<typeof lessonLinks>;
 const rustConnections: Record<string, string> = {
@@ -256,24 +259,40 @@ function number(index: number) {
 }
 export function Predict({ lesson, lines, showExpandButton = true }: { lesson: Pick<Lesson, "id" | "predict">; lines: Lines; showExpandButton?: boolean }) {
   const lang = useLang();
+  const { data, isPending } = authClient.useSession();
+  const user = data?.user.id;
+  return <Prediction key={JSON.stringify([user, lang, lesson.id])} {...{lesson, lines, showExpandButton, lang, user, isPending}} />;
+}
+
+function Prediction({ lesson, lines, showExpandButton, lang, user, isPending }: Parameters<typeof Predict>[0] & {lang: Lang; user?: string; isPending: boolean}) {
+  const misses = useMisses(user, lang, [lesson.id]);
+  const saved = isPending ? null : misses.lines[0];
+  const [selected, select] = useState<number>();
+  const [warning, warn] = useState("");
   const [answer, set] = useState(""),
     [message, show] = useState(""),
     [busy, wait] = useState(false);
+  const wrong = message === "Not quite.";
+  const code = <Code lines={lines} active={wrong ? selected ?? saved ?? undefined : undefined}
+    choose={wrong && !busy ? line => {
+      select(line);
+      warn(misses.save(lesson.id, line) ? "" : "This browser could not save the line.");
+    } : undefined}/>;
+  const replay = wrong && selected !== undefined && <Replay key={selected} topic={lesson.id} lang={lang} lines={lines} line={selected}/>;
   return (
     <div className="split">
-      <Expand showButton={showExpandButton} title={names[lang] + " / Predict"} large={<><Code lines={lines}/><p>{lesson.predict.question}</p></>}>
-        <Code lines={lines}/>
+      <Expand showButton={showExpandButton} title={names[lang] + " / Predict"} large={<>{code}<p>{lesson.predict.question}</p>{replay}</>}>
+        {code}
       </Expand>
       <form
         onSubmit={async (e) => {
           e.preventDefault();
           wait(true);
           try {
-            show(
-              (await api.predict(lesson.id, lang, answer)).correct
-                ? "Correct!"
-                : "Not quite.",
-            );
+            const { correct } = await api.predict(lesson.id, lang, answer);
+            show(correct ? "Correct!" : "Not quite.");
+            select(undefined);
+            if (correct) warn(misses.save(lesson.id, null) ? "" : "Could not clear the saved retry.");
           } catch (err) {
             show(String(err));
           } finally {
@@ -294,11 +313,14 @@ export function Predict({ lesson, lines, showExpandButton = true }: { lesson: Pi
             }}
           />
         </label>
-        <button className="primary" disabled={busy || !answer.trim()} data-busy={busy}>
+        <button className="primary" disabled={busy || isPending || !answer.trim()} data-busy={busy}>
           Check answer
         </button>
         <p role="status" className={message === "Correct!" ? "success" : message ? "error" : ""}>{message}</p>
-        {message === "Not quite." && (
+        {saved !== null && lines[saved] && message !== "Correct!" && <p>Line {saved + 1} saved for retry in Learn on this browser. A correct answer clears it.</p>}
+        {warning && <p role="alert">{warning}</p>}
+        {wrong && <p>Pick the first line where you got lost. We’ll save it for later.</p>}
+        {wrong && (
           <div className="controls">
             {visualizerFor(lesson.id, lang) ? <Jump to={"/learn/" + lesson.id + "#visualize"}>Watch it run</Jump> : <a href="#understand">Review the code</a>}
             <button
@@ -314,6 +336,7 @@ export function Predict({ lesson, lines, showExpandButton = true }: { lesson: Pi
           </div>
         )}
       </form>
+      {replay}
     </div>
   );
 }
