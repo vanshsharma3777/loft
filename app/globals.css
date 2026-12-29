@@ -189,7 +189,30 @@
   --node-active: #f1fcff;
   --node-highlight: #0b272f;
 }
+@keyframes drawProgress { from { stroke-dasharray: 0 100; } }
+:root {
+  --progress-panel: linear-gradient(150deg, rgb(255 255 255 / .07), rgb(139 124 255 / .05));
+  --progress-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 18px 40px rgb(0 0 0 / .35);
+  --progress-track: rgb(255 255 255 / .09);
+  --progress-button-edge: rgb(0 213 245 / .5);
+  --progress-button: linear-gradient(135deg, rgb(0 213 245 / .25), rgb(139 124 255 / .3));
+  --progress-action-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 8px 22px rgb(0 0 0 / .3);
+  --progress-action-text: white;
+  --progress-hover: inset 0 1px 0 rgb(255 255 255 / .35), 0 0 24px rgb(0 213 245 / .35);
+  --progress-slot: rgb(255 255 255 / .1);
+  --progress-card: rgb(255 255 255 / .04);
+}
 :root[data-theme="light"] {
+  --progress-panel: var(--feature-fill);
+  --progress-shadow: var(--card-shadow);
+  --progress-track: #e2e0f5;
+  --progress-button-edge: var(--primary);
+  --progress-button: linear-gradient(135deg, #d1faff, #f0ebff);
+  --progress-action-shadow: var(--toggle-shadow);
+  --progress-action-text: var(--ink);
+  --progress-hover: var(--card-hover-shadow);
+  --progress-slot: #dcd9ed;
+  --progress-card: white;
   --lab-fill: var(--feature-fill);
   --lab-edge: var(--edge);
   --lab-shadow: var(--card-shadow);
@@ -1443,21 +1466,7 @@ html:has(.largeCode[open]) { overflow: hidden; }
 .billInput { display: block; margin: 16px 0; }
 .billInput textarea { display: block; width: 100%; height: 8em; min-height: 0; padding: 10px 14px; font: 16px/1.5 var(--mono); }
 
-.topicGroup { margin-block: 32px; }
-.topicGroup > :is(h2,h3) {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-.topicGroup > :is(h2,h3)::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--edge);
-}
-.topicGroup .soon small { color: var(--muted); margin-top: 8px; }
-.lessonEnd > a, .lessonEnd .mark > button[aria-checked] {
+.lessonEnd .mark > button[aria-checked] {
   display: flex;
   align-items: center;
   justify-content: center;
