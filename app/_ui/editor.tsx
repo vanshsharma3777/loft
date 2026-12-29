@@ -1,4 +1,5 @@
 "use client";
+import WorkspaceLayout from "./components/Workspace";
 import Loader from "./components/Loader";
 import { useCallback, useEffect, useState } from "react";
 import { api, names, outcomeText, type Challenge, type Result, type Lang } from "./api";
@@ -104,18 +105,18 @@ function Workspace({
     <>
       {task && attempt && <>
         <p><b>Goal</b> {task.goal}</p>
-        <div className="challengeInfo">
+        <div className={[notice, "[font:13px/1.6_var(--mono),monospace] [&_span:last-child]:text-(--challenge-alert)"].join(" ")}>
           <span>Expected output: <b>{task.displayOutput}</b></span>
           <span aria-live="polite">Chances left: {attempt.left}</span>
         </div>
-        <p className="checkNote">Run as often as you like. Only “Check my fix” uses a chance.</p>
+        <p className="in-[.chapter]:[font:13px/1.6_var(--mono),monospace]!">Run as often as you like. Only “Check my fix” uses a chance.</p>
       </>}
-      {combined && <label className="billInput">
+      {combined && <label className="my-[16px] [display:block] [&_textarea]:[display:block] [&_textarea]:h-[8em]! [&_textarea]:w-full! [&_textarea]:min-h-0! [&_textarea]:px-[14px]! [&_textarea]:py-[10px]! [&_textarea]:[font:16px/1.5_var(--mono)]!">
         <small>Input for Run · one number per line</small>
         <textarea rows={4} maxLength={5000} value={stdin} spellCheck={false} readOnly={busy}
           onChange={e => { clear(); setStdin(e.target.value); }} />
       </label>}
-      <div className="workspace">
+      <WorkspaceLayout>
         <div>
           <small>{names[language]} / Editor</small>
           <textarea ref={large ? expandedArea : area} className="scrollArea" wrap="off"
@@ -144,8 +145,8 @@ function Workspace({
             {url && <input aria-label="Share link" readOnly value={url} onFocus={e => e.target.select()}/>}
           </Scroll>
         </div>
-      </div>
-      <div className="controls">
+      </WorkspaceLayout>
+      <div className="controls flex flex-wrap items-center gap-[10px]!">
         <button disabled={busy || !code.trim()} className="primary" data-busy={busy && doing === "run"} onClick={() => execute("run")}>
           ▶ {restored && code === initial ? "Run broken code" : "Run"}
         </button>
@@ -162,7 +163,7 @@ function Workspace({
           <button disabled={busy} onClick={() => execute("give-up")}>Give up</button>
         </>}
       </div>
-      {attempt && !open && <div className="verdict" role="status">
+      {attempt && !open && <div className={[notice, "verdict"].join(" ")} role="status">
         <span className={attempt.outcome === "solved" ? "success" : ""}>{outcomeText[attempt.outcome]}</span>
         <a className="primary" target="_blank" rel="noopener noreferrer"
           href={"/learn/" + topic + "/solution?lang=" + language}>View solution</a>
@@ -178,3 +179,5 @@ function Workspace({
     </Expand>
   );
 }
+
+const notice = "flex flex-wrap items-center justify-between gap-[10px] py-[14px] [border-block:1px_solid_var(--edge)]";

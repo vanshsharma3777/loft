@@ -50,7 +50,7 @@ export default function Expand({ title, children, large, showButton = true, edit
 
   const slot = useContext(ActionSlot);
   const action = (
-      <button type="button" className={[expandControl, "expandButton [@media(max-width:480px)]:px-[8px]!"].join(" ")} ref={trigger} onClick={expand}
+      <button type="button" className={[expandControl, "expandButton [@media(max-width:480px)]:in-[.chapterRow]:px-[8px]!"].join(" ")} ref={trigger} onClick={expand}
         aria-label={"Expand " + title} aria-haspopup="dialog">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />

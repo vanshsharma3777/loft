@@ -1,5 +1,6 @@
 "use client";
 
+import Workspace from "@/app/_ui/components/Workspace";
 import { useCallback } from "react";
 import { useParams } from "next/navigation";
 import { api, names, outcomeText, type Lines } from "@/app/_ui/api";
@@ -21,15 +22,15 @@ export default function Solution() {
     const fixed = data.fixed.split("\n");
     const changed = broken.flatMap((s, i) => s === fixed[i] ? [] : [i]);
     const lines = (code: string[]): Lines => code.map(s => [s, ""]);
-    return <article className="solution">
+    return <article className="solution [&_a]:text-accent [&_ol]:pl-[22px] [&_li]:my-[10px]">
       <small>{names[language]} / {topic}</small>
       <h1>Solution</h1>
       <p>{outcomeText[data.attempt.outcome]}</p>
       <p><b>Goal</b> {data.goal}</p>
-      <div className="workspace">
+      <Workspace>
         <div><small>Broken code</small><Code lines={lines(broken)} changed={changed}/></div>
         <div><small>Fixed code</small><Code lines={lines(fixed)} changed={changed}/></div>
-      </div>
+      </Workspace>
       <h2>What went wrong</h2><p>{data.meaning}</p>
       <h2>Why it happened</h2><p>{data.cause}</p>
       <h2>How to fix it</h2>
