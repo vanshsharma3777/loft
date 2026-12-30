@@ -21,6 +21,8 @@ import Link from "next/link";
 import Challenge from "./challenge";
 import Code from "./code";
 import Comparison from "./components/Comparison";
+import DeepCompare from "./components/DeepCompare";
+import { deep } from "@/lib/comparisons/deep";
 import { hasComparison } from "@/lib/content/common/comparisons";
 import LanguagePicker from "./compare/LanguagePicker";
 import { authClient } from "./account";
@@ -152,7 +154,8 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
   const [line, choose] = useState(0);
   const visual = visualizerFor(id, lang);
   const comparable = available.filter(l => l !== "cpp");
-  const compare = lang !== "cpp" && hasComparison(id) && comparable.length > 1;
+  const stepped = lang !== "cpp" && hasComparison(id) && comparable.length > 1;
+  const compare = id in deep && available.length > 1;
   const sections = [
     ["overview", "Overview"], ["why", "Why it exists"], ["how", "How it works"],
     ["predict", "Predict"], ...(visual ? [["visualize", "Visualizer"]] : []),
@@ -230,7 +233,11 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
         {note}
       </div>
     </>,
-    compare: compare && <Comparison key={id + lang} topic={id} available={comparable} lang={lang} code={code} />,
+    compare: compare && <>
+      {stepped && <Comparison key={id + lang} topic={id} available={comparable} lang={lang} code={code} />}
+      <DeepCompare topic={id} lang={lang} />
+      <Link className="primary" href={"/compare/" + id + "?lang=" + lang + "&with=" + available.find(l => l !== lang)}>See the code side by side →</Link>
+    </>,
     practice: <Editor topic={id} language={lang} initial={full}/>,
     fix: <Challenge topic={id} language={lang}/>,
     mistakes: <p>{guide.mistakes}</p>,
