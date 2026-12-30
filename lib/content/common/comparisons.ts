@@ -1,6 +1,7 @@
 import type { Lang } from "../../content";
 
-type PerLanguage<T> = Record<Lang, T>;
+// C++ joins comparisons in a later phase.
+type PerLanguage<T> = Record<Exclude<Lang, "cpp">, T> & Partial<Record<"cpp", T>>;
 type Anchor = string | { line: string; inside: string };
 type Step = {
   title: string;
@@ -131,7 +132,7 @@ export const steps: Record<ComparisonTopic, Step[]> = {
 };
 
 export function matchingLine(step: Step, lang: Lang, lines: [string, string][]) {
-  const anchor = step.match[lang];
+  const anchor = step.match[lang]!;
   const text = typeof anchor === "string" ? anchor : anchor.line;
   const matches = lines.flatMap(([line], i) => {
     if (line.trim() !== text) return [];

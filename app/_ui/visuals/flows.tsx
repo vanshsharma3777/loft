@@ -9,6 +9,7 @@ import { staticMembers, polymorphism, threads } from "./java";
 import { cases, functions } from "./calls-and-cases";
 import type { Lang, Lines } from "../api";
 import { rustFlows } from "./rust";
+import { cppFlows } from "./cpp";
 import Tabs from "../components/tabs";
 
 export type Frame = { output?: string; at: RegExp; occurrence?: number; text: string; scene: ReactNode };
@@ -127,6 +128,7 @@ export function flowFor(topic: string, language: Lang): Flow {
   if (language === "python" && Object.hasOwn(pythonLessons, topic)) return pythonLessons[topic as keyof typeof pythonLessons];
   if (language === "go" && Object.hasOwn(goLessons, topic)) return goLessons[topic as keyof typeof goLessons];
   if (language === "rust" && rustFlows[topic]) return rustFlows[topic];
+  if (language === "cpp" && cppFlows[topic]) return cppFlows[topic];
   return flows[topic];
 }
 

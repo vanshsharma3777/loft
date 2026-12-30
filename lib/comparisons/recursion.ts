@@ -53,7 +53,7 @@ function example(lang: Lang) {
   const declaration = extract(/(?:fn|func|def|static int) fact\(.+/);
   const product = extract(/(?:return )?n \* fact\(n\s*-\s*1\);?/);
   return {
-    lang, lines, ...syntax[lang], declarationLine: declaration,
+    lang, lines, ...syntax[lang as Exclude<Lang, "cpp">], declarationLine: declaration,
     types: extract(/fact\(n(?:: u64| int)?\)(?: -> u64| int)?|int fact\(int n\)/),
     base: extract(/if .+return 1.*/),
     call: extract(/fact\(n\s*-\s*1\)/),

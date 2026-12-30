@@ -75,6 +75,7 @@ test("Java scene coverage", () => {
   }
 });
 
+// C++ animations are compared with real program output in cpp-examples.test.ts.
 for (const topic of TOPICS) {
   const visual = visualizerFor(topic.id);
   if (!visual) continue;
@@ -126,14 +127,14 @@ for (const topic of TOPICS) {
               assert.equal(new Set(edits).size, 7);
             }
           }
-          if (topic.id === "functions") {
+          if (topic.id === "functions" && language !== "cpp") {
             assert.ok(lines[hits[0]][0].includes("add(" + n + ", 20)"));
             assert.match(lines[hits[1]][0], /add\(.*a.*b/);
             assert.match(lines[hits[2]][0], /a \+ b/);
             assert.equal(hits[3], hits[0]);
             assert.equal(frames.at(-1)?.output, (language === "python" ? "" : "Sum: ") + (n + 20));
           }
-          if (topic.id === "switch" || topic.id === "match") {
+          if ((topic.id === "switch" || topic.id === "match") && language !== "cpp") {
             const expected = topic.id === "switch"
               ? ["Invalid day", "Monday", "Tuesday", "Wednesday"][n] ?? "Invalid day"
               : n === 200 ? "Request successful" : n === 404 ? "Resource not found"
@@ -148,8 +149,8 @@ for (const topic of TOPICS) {
           if (topic.id === "generators") assert.equal(frames.at(-1)?.output, n + "\n" + (n + 1));
           if (topic.id === "decorators") assert.equal(frames.at(-1)?.output, "Total: " + n * 4);
           if (topic.id === "static") assert.equal(frames.at(-1)?.output, String(n + 2));
-          if (topic.id === "polymorphism") assert.equal(frames.at(-1)?.output, String(n));
-          if (topic.id === "threads" && language !== "rust") assert.equal(frames.at(-1)?.output, "Saved\nDone");
+          if (topic.id === "polymorphism" && language !== "cpp") assert.equal(frames.at(-1)?.output, String(n));
+          if (topic.id === "threads" && language !== "rust" && language !== "cpp") assert.equal(frames.at(-1)?.output, "Saved\nDone");
           if (topic.id === "oop") assert.ok(hits[1] < hits[2]);
           if (topic.id === "concurrency") {
             assert.equal(new Set(hits).size, hits.length);
@@ -177,7 +178,7 @@ for (const topic of TOPICS) {
 }
 
 test("flow coverage and input limits", () => {
-  for (const lang of LANGS) {
+  for (const lang of LANGS.filter(l => l !== "cpp")) {
     assert.equal(visualizerFor("functions", lang), "flow");
     const usesSwitch = lang === "java" || lang === "go";
     assert.equal(visualizerFor("switch", lang), usesSwitch ? "flow" : null);

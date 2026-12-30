@@ -101,6 +101,28 @@ const pythonConnections: Record<string, string> = {
   threads: "you saw when a file closes, and now you’ll wait for a worker to finish saving.",
   async: "you waited for a worker, and now you’ll pause one task while others can run.",
 };
+const cppConnections: Record<string, string> = {
+  "references": "you repeated a function on smaller problems, and now a function will change your own variable.",
+  "pointers": "you gave a box a second name, and now you’ll store its address.",
+  "memory": "you followed an address, and now you’ll ask for new memory and return it.",
+  "lists-and-dictionaries": "you managed boxes by hand, and now containers will manage them for you.",
+  "sets": "you kept items by position and key, and now you’ll keep only the unique ones.",
+  "iterators": "you stored values in containers, and now you’ll walk through them with a bookmark.",
+  "algorithms": "you moved an iterator yourself, and now ready-made functions will do the walking.",
+  "oop": "you used types from the library, and now you’ll design your own.",
+  "constructors": "you made an object with a default balance, and now you’ll give each object its own start.",
+  "encapsulation": "you set a starting value, and now you’ll control how it changes.",
+  "inheritance": "you protected one class’s data, and now a second class will reuse a class.",
+  "method-overloading": "you reused methods from a base class, and now one name will accept different inputs.",
+  "method-overriding": "you chose a method by its inputs, and now the object itself will choose.",
+  "polymorphism": "you replaced a method, and now one function will serve many kinds of object.",
+  "abstraction": "you gave a base method a default, and now you’ll require each class to write its own.",
+  "templates": "you wrote one function for many classes, and now you’ll write one for many types.",
+  "exceptions": "you let the compiler check types, and now you’ll handle problems found while running.",
+  "lambdas": "you handled errors in a block, and now you’ll write tiny functions in place.",
+  "smart-pointers": "you captured values in a lambda, and now a pointer will look after memory for you.",
+  "threads": "you shared ownership of data, and now you’ll run work alongside main.",
+};
 export default function LessonPage({ links, initial, language }: { initial: Lesson; language: Lang; links: Record<Lang, Neighbors> }) {
   const { topic } = useParams<{ topic: string }>();
   const lang = useLang();
@@ -124,12 +146,13 @@ type Props = { lesson: Lesson; lang: Lang };
 function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors: Neighbors; available: Lang[] }) {
   const { previous, next } = neighbors ?? {};
   const { id, title, code, guide } = lesson;
-  const connection = lang === "rust" ? rustConnections[id] : lang === "go" ? goConnections[id] : lang === "python" ? pythonConnections[id] : undefined;
+  const connection = lang === "rust" ? rustConnections[id] : lang === "go" ? goConnections[id] : lang === "python" ? pythonConnections[id] : lang === "cpp" ? cppConnections[id] : undefined;
   const lines = code[lang];
   const level = info[id]?.[0];
   const [line, choose] = useState(0);
   const visual = visualizerFor(id, lang);
-  const compare = hasComparison(id) && available.length > 1;
+  const comparable = available.filter(l => l !== "cpp");
+  const compare = lang !== "cpp" && hasComparison(id) && comparable.length > 1;
   const sections = [
     ["overview", "Overview"], ["why", "Why it exists"], ["how", "How it works"],
     ["predict", "Predict"], ...(visual ? [["visualize", "Visualizer"]] : []),
@@ -207,7 +230,7 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
         {note}
       </div>
     </>,
-    compare: compare && <Comparison key={id + lang} topic={id} available={available} lang={lang} code={code} />,
+    compare: compare && <Comparison key={id + lang} topic={id} available={comparable} lang={lang} code={code} />,
     practice: <Editor topic={id} language={lang} initial={full}/>,
     fix: <Challenge topic={id} language={lang}/>,
     mistakes: <p>{guide.mistakes}</p>,
@@ -224,7 +247,7 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
       </p>}
       <p>{guide.description}</p>
       <div className="tags flex flex-wrap gap-[8px]">{guide.tags.split(",").map(tag=><span key={tag} className="rounded-[999px] [border:1px_solid_var(--tag-edge)] bg-(--tag-fill) px-[14px] py-[6px] text-(--tag-text) shadow-(--tag-shadow) [transition:box-shadow_.2s] supports-[backdrop-filter:blur(1px)]:bg-(--tag-glass) supports-[backdrop-filter:blur(1px)]:backdrop-blur-[12px] hover:shadow-(--tag-hover)">{tag}</span>)}</div>
-      {!compare && available.length > 1 && <LanguagePicker topic={id} lang={lang} available={available} />}
+      {!compare && lang !== "cpp" && comparable.length > 1 && <LanguagePicker topic={id} lang={lang} available={comparable} />}
     </div>
     <div className="reader grid grid-cols-[245px_minmax(0,1fr)] items-start gap-[clamp(30px,5vw,80px)] pt-[42px] [@media(max-width:1020px)]:grid-cols-[200px_minmax(0,1fr)] [@media(max-width:1020px)]:gap-[22px] compact:[display:block] compact:p-0">
       <div className="contents sticky top-[94px] max-h-[calc(100dvh-110px)] overflow-auto compact:top-[97px] compact:z-5 compact:mb-[26px] compact:[border-bottom:1px_solid_var(--edge)] compact:bg-canvas compact:py-[10px]" role="navigation" aria-label="Lesson sections">

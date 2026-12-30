@@ -18,7 +18,7 @@ type Props = {
   topics?: TopicChoice[];
 };
 
-const suggested: Record<Lang, Lang> = { python: "go", go: "rust", rust: "go", java: "python" };
+const suggested: Record<Lang, Lang> = { python: "go", go: "rust", rust: "go", java: "python", cpp: "java" };
 const preference = "loft.comparison";
 function savedPair() {
   try { return localStorage.getItem(preference); } catch { return null; }
@@ -205,9 +205,9 @@ function Workspace({ picker, topic, known, target, code, available, compact }: W
         <thead><tr><th>Compare</th>{pair.map(l => <th key={l}>{names[l]}</th>)}</tr></thead>
         <tbody>
           {(["type", "syntax", "errors"] as const).map((field, i) => <tr key={field}>
-            <th scope="row">{["Types", "Syntax", "Errors"][i]}</th>{pair.map(l => <td key={l}>{notes[l][field]}</td>)}
+            <th scope="row">{["Types", "Syntax", "Errors"][i]}</th>{pair.map(l => <td key={l}>{notes[l as Exclude<Lang, "cpp">][field]}</td>)}
           </tr>)}
-          <tr><th scope="row">Common mistake</th><td>{notes[known][topic]}</td><td>{transferTip(topic, known, target)}</td></tr>
+          <tr><th scope="row">Common mistake</th><td>{notes[known as Exclude<Lang, "cpp">][topic]}</td><td>{transferTip(topic, known, target)}</td></tr>
         </tbody>
       </table>
     </>}

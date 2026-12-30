@@ -36,6 +36,12 @@ const demos = {
     hint: "The stopping rule is missing. Restore the base case so the function returns 1 when n reaches 1.",
     breakCode: (code: string) => code.replace(/^ *if \(n <= 1\).*[\r\n]+/m, ""),
   },
+  cpp: {
+    intro: "C++ variables have a fixed type. Change the code, run it and see the result.",
+    problem: "What if a name is used before it exists?",
+    hint: "The compiler does not know this name. Declare it first, with its type.",
+    breakCode: (code: string) => code.replace("int qty", "int quantity"),
+  },
   rust: {
     intro: "Moving a string gives it a new owner. Switch to Borrowing to see how another name can read the text while the owner keeps it.",
     problem: "Can the old owner still use the string?",
@@ -54,6 +60,7 @@ const differences = {
   python: "Python uses two assignments. The numbers tell Python what kind of values to store.",
   go: "Go uses := to create price and qty together. Each name gets the value in the same position.",
   java: "Java uses int to say that price and qty hold whole numbers.",
+  cpp: "C++ writes the type first. int means price and qty hold whole numbers.",
   rust: "Rust uses let to give each number a name. The values stay fixed unless you add mut.",
 };
 

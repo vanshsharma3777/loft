@@ -11,6 +11,7 @@
     "test:rust": "node --import tsx --test scripts/rust-examples.test.ts",
     "test:go": "node --import tsx --test scripts/go-examples.test.ts",
     "test:java": "node --import tsx --test scripts/java-examples.test.ts",
+    "test:cpp": "node --import tsx --test scripts/cpp-examples.test.ts",
     "test:content": "node --import tsx --test scripts/content.test.ts",
     "test:visualizers": "node --import tsx --test scripts/visualizers.test.ts",
     "lint": "eslint",

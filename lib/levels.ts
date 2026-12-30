@@ -1,5 +1,5 @@
 import type { Lang } from "./content";
-const special: Record<Lang, string> = { python: "oop", java: "oop", go: "concurrency", rust: "borrowing" };
+const special: Record<Lang, string> = { python: "oop", java: "oop", go: "concurrency", rust: "borrowing", cpp: "oop" };
 
 export function levels(language: Lang) {
   return [

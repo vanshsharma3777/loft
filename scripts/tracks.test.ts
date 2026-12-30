@@ -6,6 +6,13 @@ import { levels } from "../lib/levels";
 import { lessonLinks, track } from "../lib/tracks";
 
 const curriculum = {
+  cpp: {
+    Basics: "variables strings conditions switch loops arrays functions recursion",
+    Memory: "references pointers memory",
+    "Standard library": "lists-and-dictionaries sets iterators algorithms",
+    OOP: "oop constructors encapsulation inheritance method-overloading method-overriding polymorphism abstraction",
+    Advanced: "templates exceptions lambdas smart-pointers threads",
+  },
   java: {
     "Basics": "variables strings conditions switch loops arrays functions recursion",
     "Collections": "lists-and-dictionaries",

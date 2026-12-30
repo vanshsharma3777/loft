@@ -48,12 +48,13 @@ const loops: Experiment = {
     const init = statement(source, /total\s*:?=\s*0/);
     const loop = statement(source, /^\s*for\b/);
     const add = statement(source, /total\s*\+=\s*i/);
-    const print = statement(source, /print.*total/i);
+    const print = statement(source, /(print|cout).*total/i);
     const headers = {
       python: `for i in range(${start}, ${end + 1}):`,
       go: `for i := ${start}; i <= ${end}; i++ {`,
       rust: `for i in ${start}..=${end} {`,
       java: `for (int i = ${start}; i <= ${end}; i++) {`,
+      cpp: `for (int i = ${start}; i <= ${end}; i++) {`,
     };
     const lines: Lines = source.map(([line, note], index) => [
       index === loop ? line.replace(/for\b.*/, headers[lang]) : line, note,
@@ -194,10 +195,18 @@ const supported: Record<string, Lang[]> = {
   switch: ["go", "java"], match: ["python", "rust"], oop: ["java", "python"],
   concurrency: ["python", "go"], borrowing: ["rust"],
 };
+// C++ topics with their own scenes in app/_ui/visuals/cpp.tsx.
+const cpp = new Set(["references", "pointers", "memory", "lists-and-dictionaries", "sets", "iterators", "algorithms",
+  "strings", "conditions", "switch", "arrays", "functions", "oop", "constructors", "encapsulation", "inheritance", "method-overloading", "method-overriding", "polymorphism", "abstraction", "templates", "exceptions", "lambdas", "smart-pointers", "threads"]);
 // Rust topics with their own scenes in app/_ui/visuals/rust.tsx.
 const rust = new Set(["strings", "ownership", "slices", "lists-and-dictionaries", "structs", "enums", "option-and-result",
   "traits", "generics", "lifetimes", "closures", "iterators", "modules", "smart-pointers", "threads"]);
 export function visualizerFor(topic: string, language?: Lang) {
+  // C++ has its own scenes, plus the shared value and call stack players.
+  if (language === "cpp") {
+    if (cpp.has(topic)) return "flow";
+    if (!["variables", "loops", "recursion"].includes(topic)) return null;
+  }
   if (language === "rust" && rust.has(topic)) return "flow";
   if (language && Object.hasOwn(supported, topic) && !supported[topic].includes(language)) return null;
   return Object.hasOwn(visualizers, topic) ? visualizers[topic as keyof typeof visualizers] : null;

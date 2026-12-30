@@ -178,6 +178,11 @@ export const info: Record<string, [string, number, string]> = {
   "lifetimes": ["Intermediate", 15, rustDescriptions["lifetimes"]],
   "iterators": ["Intermediate", 15, rustDescriptions["iterators"]],
   "smart-pointers": ["Intermediate", 15, rustDescriptions["smart-pointers"]],
+  references: ["Intermediate", 12, "Let a function add bonus marks to the real score."],
+  memory: ["Intermediate", 15, "Make exactly as many boxes as a class needs, then give them back."],
+  sets: ["Beginner", 10, "Count different guests even when passes are scanned twice."],
+  algorithms: ["Intermediate", 15, "Sort, search and total race times with ready-made tools."],
+  templates: ["Intermediate", 15, "Use one comparison for both scores and names."],
   recursion: [
     "Intermediate",
     15,

@@ -4,8 +4,8 @@ import { LANGS } from "../lib/content";
 import { lessonFor } from "../lib/registry";
 import { recursionStudy } from "../lib/comparisons/recursion";
 
-for (const left of LANGS) {
-  for (const right of LANGS) {
+for (const left of LANGS.filter(l => l !== "cpp")) {
+  for (const right of LANGS.filter(l => l !== "cpp")) {
     if (left === right) continue;
     test(`Recursion: ${left} → ${right}`, () => {
       const study = recursionStudy(left, right);
@@ -33,7 +33,7 @@ import { notes, outputs, outputNote, transferTip } from "../lib/comparisons/guid
 import { available } from "../lib/tracks";
 
 for (const topic of comparisonTopics) {
-  const supported = LANGS.filter(lang => available(lang, topic));
+  const supported = LANGS.filter(lang => lang !== "cpp" && available(lang, topic));
   for (const known of supported) {
     for (const target of supported) {
       if (target === known) continue;
@@ -41,10 +41,10 @@ for (const topic of comparisonTopics) {
         for (const lang of [known, target]) {
           const lines = lessonFor(lang, topic)!.code[lang]!;
           assert.ok(outputs[topic][lang]);
-          assert.ok(notes[lang][topic]);
+          assert.ok(notes[lang as Exclude<typeof lang, "cpp">][topic]);
           for (const step of steps[topic]) {
             const index = matchingLine(step, lang, lines);
-            const anchor = step.match[lang];
+            const anchor = step.match[lang]!;
             assert.equal(lines[index][0].trim(), typeof anchor === "string" ? anchor : anchor.line);
             assert.ok(step.meaning && step.notes[lang]);
             assert.equal(matchingLine(step, lang, [["", ""], ...lines]), index + 1);

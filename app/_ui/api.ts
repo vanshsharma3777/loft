@@ -1,7 +1,7 @@
 import type { TrackTopic } from "@/lib/tracks";
 import type { Lang, Topic } from "@/lib/content";
 export type { Lang };
-export const names = { python: "Python", go: "Go", rust: "Rust", java: "Java" };
+export const names = { python: "Python", go: "Go", rust: "Rust", java: "Java", cpp: "C++" };
 export const languages = Object.keys(names) as Lang[];
 export type Lesson = Omit<Topic, "predict" | "expected"> & {
   predict: { question: string };
