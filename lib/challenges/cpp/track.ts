@@ -1,4 +1,24 @@
 import type { Challenge } from "../define";
+import cppOop from "./oop";
+import cppConstructors from "./constructors";
+import cppEncapsulation from "./encapsulation";
+import cppInheritance from "./inheritance";
+import cppMethodOverloading from "./method-overloading";
+import cppMethodOverriding from "./method-overriding";
+import cppPolymorphism from "./polymorphism";
+import cppAbstraction from "./abstraction";
+import cppTemplates from "./templates";
+import cppExceptions from "./exceptions";
+import cppLambdas from "./lambdas";
+import cppSmartPointers from "./smart-pointers";
+import cppThreads from "./threads";
+import cppReferences from "./references";
+import cppPointers from "./pointers";
+import cppMemory from "./memory";
+import cppListsAndDictionaries from "./lists-and-dictionaries";
+import cppSets from "./sets";
+import cppIterators from "./iterators";
+import cppAlgorithms from "./algorithms";
 
 export const cppChallenges: (Challenge & { id: string })[] = [
  {
@@ -128,5 +148,7 @@ export const cppChallenges: (Challenge & { id: string })[] = [
   "avoid": "Every recursion needs a stop rule, called a base case.",
   "broken": "#include <iostream>\nint sum(int n) {\n    if (n <= 0) return 1;\n    return n + sum(n - 1);\n}\nint main() { std::cout << sum(3) << \"\\n\"; }",
   "fixed": "#include <iostream>\nint sum(int n) {\n    if (n <= 0) return 0;\n    return n + sum(n - 1);\n}\nint main() { std::cout << sum(3) << \"\\n\"; }"
- }
+ },
+ cppReferences, cppPointers, cppMemory, cppListsAndDictionaries, cppSets, cppIterators, cppAlgorithms,
+ cppOop, cppConstructors, cppEncapsulation, cppInheritance, cppMethodOverloading, cppMethodOverriding, cppPolymorphism, cppAbstraction, cppTemplates, cppExceptions, cppLambdas, cppSmartPointers, cppThreads,
 ];
