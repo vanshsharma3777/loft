@@ -25,7 +25,7 @@ export const oop: Topic = {
     "Object-oriented programming organizes code around objects. A class is a blueprint that describes the data and actions an object will have. An object is an actual instance created from that blueprint. The data an object stores is called its state, and the actions it can perform are called methods. For example, an Account class can define a balance field and a deposit() method. Each account object has its own balance, but all accounts follow the same deposit rules. Encapsulation means keeping internal data protected and allowing it to be accessed or changed through controlled methods.",
 
   bridge:
-    "The main OOP ideas are shared across languages such as Java, Python, Go, and Rust, but each language implements them differently. Java and Python support classes and objects directly. Go commonly uses structs with methods and interfaces rather than traditional classes. Rust uses structs and impl blocks to define data and associated behavior. Regardless of the syntax, the central idea is to organize related data and behavior while controlling how that data is accessed and changed.",
+    "The main OOP ideas are shared across languages such as Java, Python, Go, C++ and Rust, but each language implements them differently. Java and Python support classes and objects directly. Go commonly uses structs with methods and interfaces rather than traditional classes. Rust uses structs and impl blocks to define data and associated behavior. Regardless of the syntax, the central idea is to organize related data and behavior while controlling how that data is accessed and changed.",
 
   predict: {
     question: "What balance is printed after the two deposits?",

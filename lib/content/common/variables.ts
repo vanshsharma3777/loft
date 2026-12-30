@@ -71,7 +71,7 @@ export const variables: Topic = {
     "A variable is a named place where a program stores information. The name helps you refer to that information without repeatedly writing the original value. For example, price can store 40 and qty can store 2. When you write price * qty, the program reads the values stored in both variables and multiplies them. Variables make information reusable and easier to update.",
 
   bridge:
-    "The basic idea is the same in Python, Go, Java, and Rust: give a value a name and use that name later. The syntax differs. Python uses simple assignment and determines the type at runtime. Go uses := to declare and initialize variables inside functions, while Java declares the type explicitly using keywords such as int. Rust uses let to create a variable and infers its type from the assigned value. Rust variables are immutable by default, so changing their values requires the mut keyword.",
+    "The basic idea is the same in Python, Go, C++ Java, and Rust: give a value a name and use that name later. The syntax differs. Python uses simple assignment and determines the type at runtime. Go uses := to declare and initialize variables inside functions, while Java declares the type explicitly using keywords such as int. Rust uses let to create a variable and infers its type from the assigned value. Rust variables are immutable by default, so changing their values requires the mut keyword.",
 
   predict: {
     question: "The variable price stores 40 and qty stores 2. The program prints price * qty. What does it print?",

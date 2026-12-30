@@ -11,7 +11,7 @@ const features = [
   },
   {
     title: "One concept. Four languages.",
-    description: "Compare Python, Go, Java and Rust side by side. Understand how different languages solve the same problem.",
+    description: "Compare Python, Go, Java, C++ and Rust side by side. Understand how different languages solve the same problem.",
     icon: "M4 3h16v18H4z M12 3v18 M4 9h16",
     art: <div className="mt-auto grid min-h-[144px] rounded-[12px] bg-(--feature-code) px-[16px] py-[6px] [font:13px/1.45_var(--mono),monospace] [@media(max-width:640px)]:px-[10px] [@media(max-width:640px)]:text-[12px]" aria-hidden="true">
       {Object.entries({Python: "price = 40", Go: "price := 40", Java: "int price = 40;", Rust: "let price = 40;"}).map(([lang, code]) =>
