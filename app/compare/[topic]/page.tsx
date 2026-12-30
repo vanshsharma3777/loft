@@ -17,7 +17,7 @@ type Props = PageProps<"/compare/[topic]">;
 
 export async function generateMetadata({ params }: Props) {
   const { topic } = await params;
-  const languages = LANGS.filter(l => available(l, topic));
+  const languages = LANGS.filter(l => l !== "cpp" && available(l, topic));
   if (!hasComparison(topic) || languages.length < 2) return {};
   const title = lessonFor(languages[0], topic)!.title;
   const list = languages.map(l => names[l]).join(", ");
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props) {
 async function ComparePage({ params, searchParams }: Props) {
   const { topic } = await params;
   const query = await searchParams;
-  const supported = LANGS.filter(l => available(l, topic) && lessonFor(l, topic)?.code[l]?.length);
+  const supported = LANGS.filter(l => l !== "cpp" && available(l, topic) && lessonFor(l, topic)?.code[l]?.length);
   if (!supported.length) notFound();
 
   const requested = LANGS.find(l => l === query.lang);
@@ -47,10 +47,10 @@ async function ComparePage({ params, searchParams }: Props) {
 async function comparison(topic: string, lang: (typeof LANGS)[number], other: (typeof LANGS)[number]) {
   "use cache";
   cacheLife("hours");
-  const supported = LANGS.filter(l => available(l, topic) && lessonFor(l, topic)?.code[l]?.length);
+  const supported = LANGS.filter(l => l !== "cpp" && available(l, topic) && lessonFor(l, topic)?.code[l]?.length);
   if (hasComparison(topic) && supported.length >= 2) {
     const topics = comparisonTopics.flatMap(id => {
-      const valid = LANGS.filter(l => available(l, id) && lessonFor(l, id)?.code[l]?.length);
+      const valid = LANGS.filter(l => l !== "cpp" && available(l, id) && lessonFor(l, id)?.code[l]?.length);
       return valid.length < 2 ? [] : [{ id, title: lessonFor(valid[0], id)!.title }];
     });
     const code = Object.fromEntries(supported.map(l => [l, lessonFor(l, topic)!.code[l]]));

@@ -41,6 +41,20 @@ fn main() {
     // Apply the discount here.
     println!("{}", total);
 }`,
+  cpp: `#include <iostream>
+
+int main() {
+    int count;
+    std::cin >> count;
+    long long total = 0;
+    for (int i = 0; i < count; i++) {
+        long long price;
+        std::cin >> price;
+        // Add this price to total.
+    }
+    // Apply the discount here.
+    std::cout << total << "\\n";
+}`,
   java: `import java.util.Scanner;
 
 class Main {
@@ -61,11 +75,11 @@ class Main {
 export function shopCode(language: Lang, reveal = false) {
   const starter = templates[language];
   if (!reveal) return starter;
-  const end = language === "java" || language === "rust" ? ";" : "";
+  const end = language === "java" || language === "rust" || language === "cpp" ? ";" : "";
   const indent = language === "java" ? "        " : "    ";
   const discount = language === "python"
     ? "if total > 500:\n    total -= total // 10"
-    : (language === "java" ? "if (total > 500)" : "if total > 500") +
+    : (language === "java" || language === "cpp" ? "if (total > 500)" : "if total > 500") +
       " {\n" + indent + "    total -= total / 10" + end + "\n" + indent + "}";
   return starter.replace(/(#|\/\/) Add this price to total\./, "total += price" + end)
     .replace(/(#|\/\/) Apply the discount here\./, discount);

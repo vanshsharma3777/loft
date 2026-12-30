@@ -48,12 +48,13 @@ const loops: Experiment = {
     const init = statement(source, /total\s*:?=\s*0/);
     const loop = statement(source, /^\s*for\b/);
     const add = statement(source, /total\s*\+=\s*i/);
-    const print = statement(source, /print.*total/i);
+    const print = statement(source, /(print|cout).*total/i);
     const headers = {
       python: `for i in range(${start}, ${end + 1}):`,
       go: `for i := ${start}; i <= ${end}; i++ {`,
       rust: `for i in ${start}..=${end} {`,
       java: `for (int i = ${start}; i <= ${end}; i++) {`,
+      cpp: `for (int i = ${start}; i <= ${end}; i++) {`,
     };
     const lines: Lines = source.map(([line, note], index) => [
       index === loop ? line.replace(/for\b.*/, headers[lang]) : line, note,
@@ -198,6 +199,8 @@ const supported: Record<string, Lang[]> = {
 const rust = new Set(["strings", "ownership", "slices", "lists-and-dictionaries", "structs", "enums", "option-and-result",
   "traits", "generics", "lifetimes", "closures", "iterators", "modules", "smart-pointers", "threads"]);
 export function visualizerFor(topic: string, language?: Lang) {
+  // C++ animations are added topic by topic. Only these match its lessons so far.
+  if (language === "cpp" && !["variables", "loops", "recursion"].includes(topic)) return null;
   if (language === "rust" && rust.has(topic)) return "flow";
   if (language && Object.hasOwn(supported, topic) && !supported[topic].includes(language)) return null;
   return Object.hasOwn(visualizers, topic) ? visualizers[topic as keyof typeof visualizers] : null;

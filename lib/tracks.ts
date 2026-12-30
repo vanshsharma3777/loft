@@ -2,6 +2,13 @@ import type { Lang } from "./content";
 import { lessonFor } from "./registry";
 
 const order: Record<Lang, Record<string, string[]>> = {
+  cpp: {
+    Basics: ["variables", "strings", "conditions", "switch", "loops", "arrays", "functions", "recursion"],
+    Memory: ["references", "pointers", "memory"],
+    "Standard library": ["lists-and-dictionaries", "sets", "iterators", "algorithms"],
+    OOP: ["oop", "constructors", "encapsulation", "inheritance", "method-overloading", "method-overriding", "polymorphism", "abstraction"],
+    Advanced: ["templates", "exceptions", "lambdas", "smart-pointers", "threads"],
+  },
   java: {
     Basics: ["variables", "strings", "conditions", "switch", "loops", "arrays", "functions", "recursion"],
     Collections: ["lists-and-dictionaries"],
@@ -36,7 +43,7 @@ const labels: Record<string, string> = {
   "mutex-and-waitgroup": "Mutex and WaitGroup", "option-and-result": "Option and Result",
 };
 
-export const collectionNames = { python: "Lists and dictionaries", go: "Slices and maps", java: "Lists and maps", rust: "Vectors and hash maps" };
+export const collectionNames = { python: "Lists and dictionaries", go: "Slices and maps", java: "Lists and maps", rust: "Vectors and hash maps", cpp: "Vectors and maps" };
 
 export function track(language: Lang) {
   return Object.entries(order[language]).flatMap(([group, ids]) => ids.map(id => {

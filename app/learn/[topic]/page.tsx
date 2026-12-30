@@ -37,6 +37,7 @@ async function Lesson({ params, searchParams }: Props) {
     python: lessonLinks("python", topic),
     go: lessonLinks("go", topic),
     rust: lessonLinks("rust", topic),
+    cpp: lessonLinks("cpp", topic),
   }} />;
 }
 

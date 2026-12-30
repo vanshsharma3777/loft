@@ -38,10 +38,12 @@ export default async function Home() {
     go: example("go", "mutex-and-waitgroup"),
     rust: example("rust", "ownership"),
     borrowing: example("rust", "borrowing"),
+    cpp: example("cpp", "variables"),
   };
   const comparison = {
     python: lessonFor("python", "variables")?.code.python,
     java: lessonFor("java", "variables")?.code.java,
+    cpp: lessonFor("cpp", "variables")?.code.cpp,
     go: lessonFor("go", "variables")?.code.go,
     rust: lessonFor("rust", "variables")?.code.rust,
   };

@@ -2,7 +2,7 @@ import type { Lang } from "../content";
 import type { ComparisonTopic } from "../content/common/comparisons";
 
 // Captured from the full lesson programs, including every Java print statement.
-export const outputs: Record<ComparisonTopic, Record<Lang, string>> = {
+export const outputs: Record<ComparisonTopic, Record<Exclude<Lang, "cpp">, string> & { cpp?: string }> = {
   variables: { python: "80", go: "80", rust: "80", java: "80" },
   loops: { python: "6", go: "6", rust: "6", java: "6" },
   functions: {
@@ -59,7 +59,7 @@ export const notes = {
   },
 };
 
-const pitfalls: Record<ComparisonTopic, Record<Lang, string>> = {
+const pitfalls: Record<ComparisonTopic, Record<Exclude<Lang, "cpp">, string> & { cpp?: string }> = {
   variables: {
     python: "Writing int price here fails. Use price = 40.",
     go: "Using = alone needs an existing name. Use price := 40 to create it.",
@@ -86,7 +86,8 @@ const pitfalls: Record<ComparisonTopic, Record<Lang, string>> = {
   },
 };
 
-export function transferTip(topic: ComparisonTopic, from: Lang, to: Lang) {
+export function transferTip(topic: ComparisonTopic, from: Lang, target: Lang) {
+  const to = target as Exclude<Lang, "cpp">; // C++ is not offered for comparison yet
   if (topic === "loops" && from === "python") return "Do not copy Python’s stop value 4. " + notes[to].loops;
   if (topic === "loops" && to === "python") return "Using 3 as the stop would skip the last turn. " + notes.python.loops;
   if (topic === "variables" && from === "go") return "Do not use := here. " + notes[to].variables;

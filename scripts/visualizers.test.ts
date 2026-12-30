@@ -177,7 +177,7 @@ for (const topic of TOPICS) {
 }
 
 test("flow coverage and input limits", () => {
-  for (const lang of LANGS) {
+  for (const lang of LANGS.filter(l => l !== "cpp")) {
     assert.equal(visualizerFor("functions", lang), "flow");
     const usesSwitch = lang === "java" || lang === "go";
     assert.equal(visualizerFor("switch", lang), usesSwitch ? "flow" : null);

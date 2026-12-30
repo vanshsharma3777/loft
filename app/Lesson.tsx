@@ -5,7 +5,7 @@ import { TOPICS, type Lang } from "../lib/content";
 import { names, examples, languages } from "../lib/content";
 import {useRouter} from "next/navigation";
 import Link from "next/link";
-const files = { python: "py", go: "go", rust: "rs", java: "java" };
+const files = { python: "py", go: "go", rust: "rs", java: "java", cpp: "cpp" };
 const traces: Record<string, string[]> = {
   oop:["Create account","balance = 0","Deposit 50 → 50","Ignore −10 → 50"],
   variables: ["price = 40", "qty = 2", "40 × 2 → 80"],

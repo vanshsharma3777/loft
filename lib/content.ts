@@ -68,7 +68,7 @@ import { interfaces } from "./content/java/interfaces";
 import { exceptions } from "./content/java/exceptions";
 import { threads } from "./content/java/threads";
 import { conditions } from "./content/common/conditions";
-export const LANGS = ["python", "go", "rust", "java"] as const;
+export const LANGS = ["python", "go", "rust", "java", "cpp"] as const;
 export type Lang = (typeof LANGS)[number];
 type Line = [code: string, explain: string];
 export interface Topic {
@@ -89,6 +89,8 @@ export interface Topic {
 
 import { rustTrack } from "./content/rust/track";
 
+import { cppTrack } from "./content/cpp/track";
+
 export const lessonSources: Topic[] = [variables, loops, recursion, concurrency, borrowing, oop, conditions,
   functions, listsDictionaries, match, switchCase, structsInterfaces, structsTraits,
   constructors, encapsulation, staticMembers, methodOverloading, inheritance,
@@ -103,7 +105,7 @@ export const lessonSources: Topic[] = [variables, loops, recursion, concurrency,
   goLoops, goFunctions, goRecursion, goListsAndDictionaries,
   goPointers, goMethods, goEmbedding, goGenerics,
   goErrors, goDefer, goPanicAndRecover, goMutexAndWaitgroup,
-  goSelect, goContext, goPackages, goTesting, ...rustTrack];
+  goSelect, goContext, goPackages, goTesting, ...rustTrack, ...cppTrack];
 
 // Preserve the topic order and combined code used by comparison and old shares.
 // Server-only challenge data must never be imported into this client-safe view.
@@ -126,7 +128,7 @@ export const COMBINED = {
   task: "Read the number of items first, then one whole-number price per line. Add the prices. If the total is over 500, subtract one tenth of the total, dropping the remainder. Print only the final amount.",
 };
 export const findTopic = (id: string) => TOPICS.find((t) => t.id === id);
-export const names = {java:"Java",go:"Go",python:"Python",rust:"Rust"};
+export const names = {cpp:"C++",java:"Java",go:"Go",python:"Python",rust:"Rust"};
 export const languages=Object.keys(names) as Lang[];
 export { javaLoops };
 export function examples(topic:Topic,lang:Lang){

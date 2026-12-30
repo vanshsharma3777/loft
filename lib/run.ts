@@ -9,6 +9,7 @@ const LANGUAGE_ID: Record<Lang, number> = {
   go: 107, // Go 1.23
   rust: 108, // Rust 1.85
   java: 91, // JDK 17
+  cpp: 105, // C++ (GCC 14)
 };
 
 const HINTS: [RegExp, string][] = [
@@ -79,7 +80,7 @@ async function submit(language: Lang, code: string, stdin: string) {
   const diagnostics = [decode(result.compile_output), decode(result.stderr), decode(result.message)]
     .filter(Boolean).join("\n");
   const stderr = ok ? decode(result.stderr) : diagnostics || description;
-  const line = stderr.match(/\b(?:main|prog|source)\.(?:go|rs|java):(\d+)/i)?.[1]
+  const line = stderr.match(/\b(?:main|prog|source)\.(?:go|rs|java|cpp):(\d+)/i)?.[1]
     ?? [...stderr.matchAll(/\.py", line (\d+)/g)].pop()?.[1];
   const hint = ok ? null : id === 5 ? "Your program took too long. Check for a loop that never ends."
     : HINTS.find(([re]) => re.test(stderr))?.[1]

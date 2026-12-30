@@ -129,7 +129,8 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
   const level = info[id]?.[0];
   const [line, choose] = useState(0);
   const visual = visualizerFor(id, lang);
-  const compare = hasComparison(id) && available.length > 1;
+  const comparable = available.filter(l => l !== "cpp");
+  const compare = lang !== "cpp" && hasComparison(id) && comparable.length > 1;
   const sections = [
     ["overview", "Overview"], ["why", "Why it exists"], ["how", "How it works"],
     ["predict", "Predict"], ...(visual ? [["visualize", "Visualizer"]] : []),
@@ -207,7 +208,7 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
         {note}
       </div>
     </>,
-    compare: compare && <Comparison key={id + lang} topic={id} available={available} lang={lang} code={code} />,
+    compare: compare && <Comparison key={id + lang} topic={id} available={comparable} lang={lang} code={code} />,
     practice: <Editor topic={id} language={lang} initial={full}/>,
     fix: <Challenge topic={id} language={lang}/>,
     mistakes: <p>{guide.mistakes}</p>,
@@ -224,7 +225,7 @@ function LessonView({ lesson, lang, neighbors, available }: Props & { neighbors:
       </p>}
       <p>{guide.description}</p>
       <div className="tags flex flex-wrap gap-[8px]">{guide.tags.split(",").map(tag=><span key={tag} className="rounded-[999px] [border:1px_solid_var(--tag-edge)] bg-(--tag-fill) px-[14px] py-[6px] text-(--tag-text) shadow-(--tag-shadow) [transition:box-shadow_.2s] supports-[backdrop-filter:blur(1px)]:bg-(--tag-glass) supports-[backdrop-filter:blur(1px)]:backdrop-blur-[12px] hover:shadow-(--tag-hover)">{tag}</span>)}</div>
-      {!compare && available.length > 1 && <LanguagePicker topic={id} lang={lang} available={available} />}
+      {!compare && lang !== "cpp" && comparable.length > 1 && <LanguagePicker topic={id} lang={lang} available={comparable} />}
     </div>
     <div className="reader grid grid-cols-[245px_minmax(0,1fr)] items-start gap-[clamp(30px,5vw,80px)] pt-[42px] [@media(max-width:1020px)]:grid-cols-[200px_minmax(0,1fr)] [@media(max-width:1020px)]:gap-[22px] compact:[display:block] compact:p-0">
       <div className="contents sticky top-[94px] max-h-[calc(100dvh-110px)] overflow-auto compact:top-[97px] compact:z-5 compact:mb-[26px] compact:[border-bottom:1px_solid_var(--edge)] compact:bg-canvas compact:py-[10px]" role="navigation" aria-label="Lesson sections">

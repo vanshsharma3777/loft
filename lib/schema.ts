@@ -51,7 +51,7 @@ export const verification = pgTable("verification", {
   ...dates(),
 }, t => [index("verification_identifier_idx").on(t.identifier)]);
 
-export const language = pgEnum("language", ["python", "go", "rust", "java"]);
+export const language = pgEnum("language", ["python", "go", "rust", "java", "cpp"]);
 export const preferences = pgTable("user_preference", {
   userId: owner().primaryKey(),
   language: language().default("python").notNull(),

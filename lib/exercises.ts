@@ -7,6 +7,7 @@ const report: Record<Lang, [before: string, inside: string, after: string]> = {
   python: ["passed = 0\n", "total += price\n    if price >= 40:\n        passed += 1", "if count > 0:\n    total //= count\nprint(total)\nprint(passed)"],
   go: ["passed := 0\n    ", "total += price\n        if price >= 40 { passed++ }", "if count > 0 { total /= count }\n    fmt.Println(total)\n    fmt.Println(passed)"],
   rust: ["let mut passed = 0;\n    ", "total += price;\n        if price >= 40 { passed += 1; }", "if count > 0 { total /= count as i64; }\n    println!(\"{}\", total);\n    println!(\"{}\", passed);"],
+  cpp: ["int passed = 0;\n    ", "total += price;\n        if (price >= 40) passed++;", "if (count > 0) total /= count;\n    std::cout << total << \"\\n\" << passed << \"\\n\";"],
   java: ["int passed = 0;\n        ", "total += price;\n            if (price >= 40) passed++;", "if (count > 0) total /= count;\n        System.out.println(total);\n        System.out.println(passed);"],
 };
 const bank: Record<Lang, string> = {
@@ -14,10 +15,11 @@ const bank: Record<Lang, string> = {
   go: "if total+price >= 0 { total += price }",
   rust: "if total + price >= 0 { total += price; }",
   java: "if (total + price >= 0) total += price;",
+  cpp: "if (total + price >= 0) total += price;",
 };
 const add = /(#|\/\/) Add this price to total\./;
 const after = /(#|\/\/) Apply the discount here\./;
-const print = /\n *(print\(total\)|fmt\.Println\(total\)|println!\("\{\}", total\);|System\.out\.println\(total\);)/;
+const print = /\n *(print\(total\)|fmt\.Println\(total\)|println!\("\{\}", total\);|System\.out\.println\(total\);|std::cout << total << "\\n";)/;
 
 export function exerciseCode(n: number, language: Lang, reveal = false) {
   if (n === 1) return shopCode(language, reveal);
@@ -26,7 +28,7 @@ export function exerciseCode(n: number, language: Lang, reveal = false) {
   const code = starter.replace(/(#|\/\/) Handle this number\./, n === 2 ? report[language][1] : bank[language]);
   if (n === 3) return code.replace(/\n *(#|\/\/) Finish the result here\./, "");
   const [before, , end] = report[language];
-  return code.replace(/(total := 0|let mut total|long total|total = 0)/, before + "$1")
+  return code.replace(/(total := 0|let mut total|long long total|long total|total = 0)/, before + "$1")
     .replace(print, "").replace(/(#|\/\/) Finish the result here\./, end);
 }
 

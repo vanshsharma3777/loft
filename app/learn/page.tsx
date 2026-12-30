@@ -16,6 +16,6 @@ export default async function Page() {
   "use cache";
   cacheLife("hours");
   return <Catalog tracks={{
-    python: track("python"), go: track("go"), java: track("java"), rust: track("rust"),
+    python: track("python"), go: track("go"), java: track("java"), rust: track("rust"), cpp: track("cpp"),
   }} />;
 }

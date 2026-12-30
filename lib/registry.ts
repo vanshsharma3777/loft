@@ -67,13 +67,14 @@ import javaBorrowing from "./challenges/java/borrowing";
 import pythonOop from "./challenges/python/oop";
 import goOop from "./challenges/go/oop";
 import { rustChallenges } from "./challenges/rust/track";
+import { cppChallenges } from "./challenges/cpp/track";
 import rustOop from "./challenges/rust/oop";
 import javaOop from "./challenges/java/oop";
 
 // Server only. Some legacy challenges have no published lesson yet.
 type Entry = { lesson?: Topic; challenge?: Challenge };
 const registry: Record<Lang, Map<string, Entry>> = {
-  python: new Map(), java: new Map(), go: new Map(), rust: new Map(),
+  python: new Map(), java: new Map(), go: new Map(), rust: new Map(), cpp: new Map(),
 };
 
 for (const lesson of lessonSources) {
@@ -153,6 +154,7 @@ register("python", "decorators", pythonDecorators);
 register("python", "threads", pythonThreads);
 register("go", "oop", goOop);
 register("rust", "oop", rustOop);
+for (const { id, ...task } of cppChallenges) register("cpp", id, task);
 for (const { id, ...task } of rustChallenges) register("rust", id, task);
 register("java", "oop", javaOop);
 register("java", "constructors", javaConstructors);
