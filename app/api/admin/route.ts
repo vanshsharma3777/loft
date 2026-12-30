@@ -5,7 +5,7 @@ import { currentUser } from "@/lib/identity";
 import { consume } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 
-export async function POST(req: Request, res: Response) {
+export async function POST(req: Request) {
   if (!(await currentUser())) {
     return NextResponse.json({ success: false, message: "Sign in first" }, { status: 401 });
   }
