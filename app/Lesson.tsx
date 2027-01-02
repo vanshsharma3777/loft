@@ -419,7 +419,7 @@ export default function Lesson({lang,index}:{lang:Lang,index:number}) {
                             : "▶  Predict & visualize"}
                       </button>
                       {!!mode && (
-                        <p>Code runs on Judge0 CE. Leave out secrets.</p>
+                        <p>Code runs on Wandbox. Leave out secrets.</p>
                       )}
                     </form>
                   )}

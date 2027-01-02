@@ -169,7 +169,7 @@ function Workspace({
           href={"/learn/" + topic + "/solution?lang=" + language}>View solution</a>
         {attempt.outcome === "solved" && <Jump to="/progress">View Progress →</Jump>}
       </div>}
-      <p>Runs on Judge0 CE. Leave out secrets.</p>
+      <p>Runs on Wandbox. Leave out secrets.</p>
     </>
     );
   }

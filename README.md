@@ -21,7 +21,7 @@ The import checks each row inside a transaction. Repeating it with unchanged inp
 3. In Google Cloud, add `https://your-domain.example/api/auth/callback/google` as an authorized redirect URI for the Web client. Replace the example origin with the exact production origin.
 4. Before promoting the deployment, run `npm run db:migrate` once from a trusted release environment with the production database URL (use a direct connection for migrations if required). Deploy, then check Google sign-in and a sample run.
 
-Code and standard input are sent to the keyless [Judge0 CE preview](https://ce.judge0.com/). Do not submit secrets. No API key is required. This shared service may throttle requests. Check its `/languages` endpoint before updating the compiler IDs in `lib/run.ts`.
+Code and standard input are sent to [Wandbox](https://wandbox.org/), a free public compile service. No API key is required. Do not submit secrets. There is no uptime guarantee.
 
 Each Run or submission counts toward a rolling minute limit of 10 per guest IP or 30 per account. A combined submission can run five tests. Challenge actions have a separate budget at the same thresholds. Vercel supplies [x-vercel-forwarded-for](https://vercel.com/docs/headers/request-headers#x-vercel-forwarded-for). Keep Vercel system environment variables enabled. Outside Vercel, set `TRUSTED_IP_HEADER` only behind a proxy that replaces that header and prevents direct access. Otherwise guests share a fallback bucket.
 

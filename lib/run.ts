@@ -1,15 +1,14 @@
-import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
 import type { Lang } from "./content";
 
-// Judge0 CE preview IDs from /languages. No API key or paid provider fallback.
-const API = "https://ce.judge0.com/submissions";
-const LANGUAGE_ID: Record<Lang, number> = {
-  python: 109, // Python 3.13
-  go: 107, // Go 1.23
-  rust: 108, // Rust 1.85
-  java: 91, // JDK 17
-  cpp: 105, // C++ (GCC 14)
+// Wandbox: a free public compile service. No API key.
+const API = "https://wandbox.org/api";
+const TARGET: Record<Lang, { language: string; prefix: string }> = {
+  python: { language: "Python", prefix: "cpython-3" },
+  go: { language: "Go", prefix: "go-" },
+  rust: { language: "Rust", prefix: "rust-" },
+  java: { language: "Java", prefix: "openjdk" },
+  cpp: { language: "C++", prefix: "gcc-" },
 };
 
 const HINTS: [RegExp, string][] = [
@@ -26,75 +25,83 @@ const HINTS: [RegExp, string][] = [
 ];
 
 export class RunnerUnavailable extends Error {
-  constructor(message = "Judge0 is unavailable. Please try again shortly.") {
+  constructor(message = "The code runner is unavailable. Please try again shortly.") {
     super(message);
   }
 }
 
+const listSchema = z.array(z.object({ name: z.string(), language: z.string() }));
 const responseSchema = z.object({
-  token: z.string().uuid().optional(),
-  status: z.object({ id: z.number().int(), description: z.string() }).optional(),
-  stdout: z.string().nullish(),
-  stderr: z.string().nullish(),
-  compile_output: z.string().nullish(),
-  message: z.string().nullish(),
+  status: z.string().nullish(),
+  signal: z.string().nullish(),
+  compiler_error: z.string().nullish(),
+  program_output: z.string().nullish(),
+  program_error: z.string().nullish(),
 });
 
-function decode(value?: string | null) {
-  return value ? Buffer.from(value, "base64").toString("utf8") : "";
-}
+let cache: z.infer<typeof listSchema> | undefined;
 
-async function request(url: string, options: RequestInit) {
-  const response = await fetch(url, { ...options, cache: "no-store" });
+async function request(path: string, options: RequestInit) {
+  const response = await fetch(API + path, { ...options, cache: "no-store" });
   if (!response.ok) {
-    // Keep user code, inputs and submission tokens out of logs.
-    console.warn("Judge0 request failed", options.method ?? "GET", response.status);
-    if (response.status === 429 || response.status === 503)
-      throw new RunnerUnavailable("Judge0 is busy. Wait a minute and try again.");
+    // Keep user code and input out of logs.
+    console.warn("Wandbox request failed", path, response.status);
+    if (response.status === 429) throw new RunnerUnavailable("The code runner is busy. Wait a minute and try again.");
     throw new RunnerUnavailable();
   }
-  return responseSchema.parse(await response.json());
+  return response.json();
+}
+
+// Newest releases first. A few are tried because one compiler can be broken.
+async function compilers(language: Lang) {
+  cache ??= listSchema.parse(await request("/list.json", { signal: AbortSignal.timeout(10_000) }));
+  const { language: name, prefix } = TARGET[language];
+  const found = cache.filter(c => c.language === name && c.name.startsWith(prefix) && !c.name.includes("head"))
+    .map(c => c.name)
+    .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
+    .slice(0, 3);
+  if (!found.length) throw new RunnerUnavailable();
+  return found;
 }
 
 async function submit(language: Lang, code: string, stdin: string) {
-  const signal = AbortSignal.timeout(30_000);
-  let result = await request(API + "?base64_encoded=true&wait=true", {
-    method: "POST", signal, headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      language_id: LANGUAGE_ID[language],
-      source_code: Buffer.from(code).toString("base64"),
-      stdin: Buffer.from(stdin).toString("base64"),
-    }),
-  });
-  // A busy server can return a token before execution finishes. Never resubmit the code.
-  const token = result.token;
-  for (let poll = 0; !result.status || result.status.id < 3; poll++) {
-    if (!token || poll >= 16) throw new RunnerUnavailable();
-    await delay(Math.min(400 * (poll + 1), 1500), undefined, { signal });
-    result = await request(API + "/" + token + "?base64_encoded=true", { signal });
+  // Wandbox saves Java as prog.java, so a public class named Main will not compile.
+  const source = language === "java" ? code.replace(/public\s+class\s+Main\b/, "class Main") : code;
+  const signal = AbortSignal.timeout(45_000);
+  let failure: unknown = new RunnerUnavailable();
+  for (const compiler of await compilers(language)) {
+    try {
+      const result = responseSchema.parse(await request("/compile.json", {
+        method: "POST", signal, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ compiler, code: source, stdin }),
+      }));
+      if (result.status == null && !result.signal) throw new RunnerUnavailable();
+      return result;
+    } catch (error) {
+      failure = error;
+      console.warn("Wandbox compiler failed", compiler);
+    }
   }
-  const { id, description } = result.status;
-  if (id === 13 || id > 14) throw new RunnerUnavailable();
-  const ok = id === 3;
-  const stdout = decode(result.stdout);
-  const diagnostics = [decode(result.compile_output), decode(result.stderr), decode(result.message)]
-    .filter(Boolean).join("\n");
-  const stderr = ok ? decode(result.stderr) : diagnostics || description;
-  const line = stderr.match(/\b(?:main|prog|source)\.(?:go|rs|java|cpp):(\d+)/i)?.[1]
-    ?? [...stderr.matchAll(/\.py", line (\d+)/g)].pop()?.[1];
-  const hint = ok ? null : id === 5 ? "Your program took too long. Check for a loop that never ends."
-    : HINTS.find(([re]) => re.test(stderr))?.[1]
-      ?? (stderr.split("\n").find(s => /error|exception/i.test(s))?.slice(0, 180)
-        || "Check that your program starts and prints a value.");
-  return { ok, stdout, stderr, line: line ? Number(line) : null, hint };
+  throw failure;
 }
 
 export async function run(language: Lang, code: string, stdin = "") {
   try {
-    return await submit(language, code, stdin);
+    const result = await submit(language, code, stdin);
+    const ok = result.status === "0" && !result.signal;
+    const stdout = result.program_output ?? "";
+    const stderr = ok ? result.program_error ?? ""
+      : [result.compiler_error, result.program_error, result.signal].filter(Boolean).join("\n");
+    const line = stderr.match(/\bprog\.(?:go|rs|java|cc|cpp):(\d+)/)?.[1]
+      ?? [...stderr.matchAll(/prog\.py", line (\d+)/g)].pop()?.[1];
+    const hint = ok ? null : result.signal ? "Your program was stopped. Check for a loop that never ends."
+      : HINTS.find(([re]) => re.test(stderr))?.[1]
+        ?? (stderr.split("\n").find(s => /error|exception/i.test(s))?.slice(0, 180)
+          || "Check that your program starts and prints a value.");
+    return { ok, stdout, stderr, line: line ? Number(line) : null, hint };
   } catch (error) {
     if (error instanceof RunnerUnavailable) throw error;
-    console.warn("Judge0 execution failed", error instanceof Error ? error.name : "Unknown error");
+    console.warn("Wandbox execution failed", error instanceof Error ? error.name : "Unknown error");
     throw new RunnerUnavailable();
   }
 }
